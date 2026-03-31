@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-pass: var(--pass);
+  --color-pass-foreground: var(--pass-foreground);
+  --color-neutral-tag: var(--neutral-tag);
+  --color-warning-tag: var(--warning-tag);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-emphasis: var(--emphasis);
+  --color-chart-price: var(--chart-price);
+  --color-chart-intrinsic: var(--chart-intrinsic);
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+  --font-mono: var(--font-mono);
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+}
+
+:root {
+  --background: #f7f9fb;
+  --foreground: #191c1e;
+  --card: #ffffff;
+  --card-foreground: #191c1e;
+  --popover: #ffffff;
+  --popover-foreground: #191c1e;
+  --primary: #191c1e;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f6;
+  --secondary-foreground: #191c1e;
+  --muted: #eef2f6;
+  --muted-foreground: #64748b;
+  --accent: #eef2f6;
+  --accent-foreground: #191c1e;
+  --destructive: #ba1a1a;
+  --border: rgba(198, 198, 205, 0.42);
+  --input: #dbe2ea;
+  --ring: rgba(25, 28, 30, 0.18);
+  --sidebar: #f1f5f9;
+  --sidebar-foreground: #0f172a;
+  --sidebar-border: rgba(198, 198, 205, 0.18);
+  --sidebar-ring: rgba(25, 28, 30, 0.18);
+  --positive: #006e2f;
+  --negative: #ba1a1a;
+  --pass: #6bff8f;
+  --pass-foreground: #0e2e18;
+  --neutral-tag: #e6e8ea;
+  --warning-tag: #ffe0b2;
+  --warning-foreground: #8a3f00;
+  --emphasis: #131b2e;
+  --chart-price: #191c1e;
+  --chart-intrinsic: #006e2f;
+  --font-sans: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-heading: "Manrope", "Inter", "Noto Sans TC", "PingFang TC", sans-serif;
+  --font-mono: "SFMono-Regular", "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #09111d;
+  --foreground: #f6f8fb;
+  --card: #101927;
+  --card-foreground: #f6f8fb;
+  --popover: #101927;
+  --popover-foreground: #f6f8fb;
+  --primary: #f6f8fb;
+  --primary-foreground: #09111d;
+  --secondary: #182334;
+  --secondary-foreground: #f6f8fb;
+  --muted: #182334;
+  --muted-foreground: #a3b2c8;
+  --accent: #182334;
+  --accent-foreground: #f6f8fb;
+  --destructive: #ff7d7d;
+  --border: rgba(148, 163, 184, 0.18);
+  --input: rgba(148, 163, 184, 0.24);
+  --ring: rgba(255, 255, 255, 0.24);
+  --sidebar: #0f1725;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-border: rgba(148, 163, 184, 0.14);
+  --sidebar-ring: rgba(255, 255, 255, 0.24);
+  --positive: #55d88d;
+  --negative: #ff8585;
+  --pass: #2f8f4a;
+  --pass-foreground: #f7fff9;
+  --neutral-tag: #1f2937;
+  --warning-tag: #3b2b13;
+  --warning-foreground: #f6c167;
+  --emphasis: #111827;
+  --chart-price: #f6f8fb;
+  --chart-intrinsic: #55d88d;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(circle at top right, rgba(255, 255, 255, 0.7), transparent 32%),
+      linear-gradient(180deg, #fbfdff 0%, #f7f9fb 24%, #f7f9fb 100%);
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at top right, rgba(37, 99, 235, 0.12), transparent 30%),
+      linear-gradient(180deg, #0d1626 0%, #09111d 24%, #09111d 100%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+
+  ::selection {
+    background: rgba(0, 110, 47, 0.18);
+  }
+}

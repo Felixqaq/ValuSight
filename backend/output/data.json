@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "updated_at": "2026-03-30T18:56:17.190155+08:00",
+    "total_stocks_scanned": 20,
+    "total_qualified": 0,
+    "taiex_index": 32518.16,
+    "vix": 31.24
+  },
+  "market_confidence": {
+    "avg_margin_of_safety": -634.93,
+    "deep_value_signal_count": 0,
+    "avg_fcf_yield": 4.14
+  },
+  "alpha_insight": {
+    "title": "Alpha 機構洞察",
+    "summary": "目前尚未出現同時符合安全邊際與風險控制條件的標的。",
+    "cta_label": "下載完整分析報告",
+    "cta_url": "/reports/latest.pdf"
+  },
+  "stocks": []
+}

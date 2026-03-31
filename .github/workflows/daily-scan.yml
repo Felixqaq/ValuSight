@@ -1,0 +1,29 @@
+name: Daily Stock Scan
+
+on:
+  schedule:
+    - cron: '0 10 * * 1-5'  # UTC 10:00 = UTC+8 18:00, 週一到週五
+  workflow_dispatch:          # 手動觸發
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+      - name: Install dependencies
+        run: cd backend && uv sync
+      - name: Run scanner
+        run: cd backend && uv run python src/main.py
+        env:
+          FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
+      - name: Commit data.json
+        run: |
+          cp backend/output/data.json frontend/public/data.json
+          cd frontend
+          git config user.name "ValuSight Bot"
+          git config user.email "bot@valusight.dev"
+          git add public/data.json
+          git diff --cached --quiet || git commit -m "chore: update data.json $(date +%Y-%m-%d)"
+          git push

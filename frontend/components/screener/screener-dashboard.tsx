@@ -1,0 +1,186 @@
+"use client"
+
+import { useDeferredValue, useState, useTransition } from "react"
+
+import { SlideOverPanel } from "@/components/detail/slide-over-panel"
+import { AlphaInsight } from "@/components/screener/alpha-insight"
+import { FilterBar } from "@/components/screener/filter-bar"
+import { MarketConfidence } from "@/components/screener/market-confidence"
+import { Pagination } from "@/components/screener/pagination"
+import { ResultsTable } from "@/components/screener/results-table"
+import type { ScreenerData, SortableStockKey, StockRecord } from "@/lib/types"
+import {
+  formatCompactNumber,
+  formatInteger,
+  formatUpdatedAt,
+  getStockDisplayName,
+} from "@/lib/utils"
+
+interface ScreenerDashboardProps {
+  data: ScreenerData
+}
+
+function sortStocks(
+  stocks: StockRecord[],
+  sortKey: SortableStockKey,
+  sortDirection: "asc" | "desc"
+) {
+  const direction = sortDirection === "asc" ? 1 : -1
+
+  return [...stocks].sort((left, right) => {
+    const leftValue = left[sortKey]
+    const rightValue = right[sortKey]
+
+    if (typeof leftValue === "number" && typeof rightValue === "number") {
+      return (leftValue - rightValue) * direction
+    }
+
+    return String(leftValue).localeCompare(String(rightValue), "zh-Hant") * direction
+  })
+}
+
+export function ScreenerDashboard({ data }: ScreenerDashboardProps) {
+  const [searchTerm, setSearchTerm] = useState("")
+  const [selectedSector, setSelectedSector] = useState("所有板塊")
+  const [minimumMarginOfSafety, setMinimumMarginOfSafety] = useState(15)
+  const [sortKey, setSortKey] = useState<SortableStockKey>("margin_of_safety")
+  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("desc")
+  const [currentPage, setCurrentPage] = useState(1)
+  const [pageSize, setPageSize] = useState(5)
+  const [selectedStock, setSelectedStock] = useState<StockRecord | null>(null)
+  const [isApplying, startTransition] = useTransition()
+  const deferredSearchTerm = useDeferredValue(searchTerm)
+
+  const sectors = [
+    "所有板塊",
+    ...Array.from(new Set(data.stocks.map((stock) => stock.sector))).sort((left, right) =>
+      left.localeCompare(right, "zh-Hant")
+    ),
+  ]
+
+  const filteredStocks = data.stocks.filter((stock) => {
+    const normalizedSearch = deferredSearchTerm.trim().toLowerCase()
+    const matchesSearch =
+      normalizedSearch.length === 0 ||
+      stock.ticker.toLowerCase().includes(normalizedSearch) ||
+      stock.name.toLowerCase().includes(normalizedSearch) ||
+      getStockDisplayName(stock.name).toLowerCase().includes(normalizedSearch)
+
+    const matchesSector =
+      selectedSector === "所有板塊" || stock.sector === selectedSector
+
+    const matchesMargin = stock.margin_of_safety >= minimumMarginOfSafety
+
+    return matchesSearch && matchesSector && matchesMargin
+  })
+
+  const sortedStocks = sortStocks(filteredStocks, sortKey, sortDirection)
+  const totalPages = Math.max(1, Math.ceil(sortedStocks.length / pageSize))
+  const currentPageSafe = Math.min(currentPage, totalPages)
+  const startOffset = (currentPageSafe - 1) * pageSize
+  const paginatedStocks = sortedStocks.slice(startOffset, startOffset + pageSize)
+  const startIndex = sortedStocks.length === 0 ? 0 : startOffset + 1
+  const endIndex = Math.min(startOffset + pageSize, sortedStocks.length)
+
+  function handleSortChange(key: SortableStockKey) {
+    if (key === sortKey) {
+      setSortDirection((current) => (current === "asc" ? "desc" : "asc"))
+      return
+    }
+
+    setSortKey(key)
+    setSortDirection(key === "ticker" || key === "name" ? "asc" : "desc")
+  }
+
+  function handleApply() {
+    startTransition(() => {
+      setCurrentPage(1)
+    })
+  }
+
+  return (
+    <>
+      <section className="space-y-8">
+        <div className="flex flex-col gap-4 rounded-xl border border-white/70 bg-white/70 p-6 shadow-sm backdrop-blur-sm">
+          <div className="space-y-2">
+            <div className="text-[12px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+              Institutional Screener
+            </div>
+            <h1 className="font-heading text-[30px] font-extrabold tracking-[-0.04em] text-[#191c1e] dark:text-white">
+              機構級價值篩選器
+            </h1>
+            <p className="max-w-2xl text-[14px] leading-7 text-muted-foreground">
+              以 NCAV、自由現金流收益率與常態化價值交叉驗證市場錯價，預設聚焦安全邊際高於 15%
+              的標的。
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-3 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              最新快照更新於 {formatUpdatedAt(data.meta.updated_at)}
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="rounded-full bg-white px-3 py-1 text-[#191c1e] shadow-sm ring-1 ring-black/5">
+                掃描 {formatCompactNumber(data.meta.total_stocks_scanned)} 檔
+              </span>
+              <span className="rounded-full bg-white px-3 py-1 text-[#191c1e] shadow-sm ring-1 ring-black/5">
+                合格 {formatInteger(data.meta.total_qualified)} 檔
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <FilterBar
+          searchTerm={searchTerm}
+          sectors={sectors}
+          selectedSector={selectedSector}
+          marginOfSafety={minimumMarginOfSafety}
+          isApplying={isApplying}
+          onSearchTermChange={setSearchTerm}
+          onSectorChange={setSelectedSector}
+          onMarginChange={setMinimumMarginOfSafety}
+          onApply={handleApply}
+        />
+
+        <ResultsTable
+          stocks={paginatedStocks}
+          sortKey={sortKey}
+          sortDirection={sortDirection}
+          selectedTicker={selectedStock?.ticker}
+          onSortChange={handleSortChange}
+          onSelectStock={setSelectedStock}
+        />
+
+        <Pagination
+          currentPage={currentPageSafe}
+          totalPages={totalPages}
+          pageSize={pageSize}
+          filteredCount={sortedStocks.length}
+          startIndex={startIndex}
+          endIndex={endIndex}
+          onPageChange={setCurrentPage}
+          onPageSizeChange={(value) => {
+            setPageSize(value)
+            setCurrentPage(1)
+          }}
+        />
+
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
+          <MarketConfidence data={data.market_confidence} />
+          <AlphaInsight data={data.alpha_insight} />
+        </div>
+      </section>
+
+      <SlideOverPanel
+        open={selectedStock !== null}
+        stock={selectedStock}
+        averageFcfYield={data.market_confidence.avg_fcf_yield}
+        onOpenChange={(open) => {
+          if (!open) {
+            setSelectedStock(null)
+          }
+        }}
+      />
+    </>
+  )
+}

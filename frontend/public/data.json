@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "updated_at": "2026-03-30T18:00:00+08:00",
+    "total_stocks_scanned": 1700,
+    "total_qualified": 5,
+    "taiex_index": 21234.5,
+    "vix": 14.2
+  },
+  "market_confidence": {
+    "avg_margin_of_safety": 24.8,
+    "deep_value_signal_count": 42,
+    "avg_fcf_yield": 7.1
+  },
+  "alpha_insight": {
+    "title": "Alpha 機構洞察",
+    "summary": "半導體與高現金流電子股正出現價格與常態化價值的再評價窗口，資金輪動同步推升深度價值訊號數量，市場對穩定自由現金流標的重新給出溢價。",
+    "cta_label": "下載完整分析報告",
+    "cta_url": "/data.json"
+  },
+  "stocks": [
+    {
+      "ticker": "2330.TW",
+      "name": "台灣積體電路製造股份有限公司",
+      "sector": "半導體",
+      "exchange": "TWSE",
+      "close_price": 580,
+      "currency": "TWD",
+      "market_cap": 15050000000000,
+      "market_cap_display": "$481.2B",
+      "week52_high": 688,
+      "week52_low": 512,
+      "ncav_per_share": 412,
+      "fcf_yield": 6.8,
+      "normalized_value": 745,
+      "margin_of_safety": 28.4,
+      "margin_of_safety_label": "+28.4% 安全邊際",
+      "is_contrarian": false,
+      "contrarian_drop_pct": -15.7,
+      "risk_tags": ["穩定自由現金流", "盈域洞察驗證"],
+      "health_checks": [
+        { "label": "流動比率 > 120%", "passed": true, "value": "154.8%" },
+        { "label": "營運現金流連 3 年正值", "passed": true, "value": "NT$ 2.3T" },
+        { "label": "負債權益比 < 40%", "passed": true, "value": "18.6%" },
+        { "label": "利息保障倍數 > 5x", "passed": true, "value": "52.4x" }
+      ],
+      "price_history": [
+        { "date": "2024-01", "price": 566, "intrinsic_value": 690 },
+        { "date": "2024-04", "price": 612, "intrinsic_value": 704 },
+        { "date": "2024-07", "price": 645, "intrinsic_value": 718 },
+        { "date": "2024-10", "price": 608, "intrinsic_value": 724 },
+        { "date": "2025-01", "price": 592, "intrinsic_value": 731 },
+        { "date": "2025-04", "price": 548, "intrinsic_value": 736 },
+        { "date": "2025-07", "price": 562, "intrinsic_value": 741 },
+        { "date": "2025-10", "price": 580, "intrinsic_value": 745 }
+      ]
+    },
+    {
+      "ticker": "2317.TW",
+      "name": "鴻海精密工業股份有限公司",
+      "sector": "電子",
+      "exchange": "TWSE",
+      "close_price": 104.5,
+      "currency": "TWD",
+      "market_cap": 1440000000000,
+      "market_cap_display": "$46.2B",
+      "week52_high": 155,
+      "week52_low": 88.5,
+      "ncav_per_share": 82.1,
+      "fcf_yield": 8.4,
+      "normalized_value": 165.2,
+      "margin_of_safety": 36.7,
+      "margin_of_safety_label": "+36.7% 安全邊際",
+      "is_contrarian": true,
+      "contrarian_drop_pct": -32.6,
+      "risk_tags": ["穩定自由現金流", "高流動性"],
+      "health_checks": [
+        { "label": "流動比率 > 120%", "passed": true, "value": "142.4%" },
+        { "label": "營運現金流連 3 年正值", "passed": true, "value": "NT$ 1.2T" },
+        { "label": "負債權益比 < 40%", "passed": false, "value": "42.1%" },
+        { "label": "利息保障倍數 > 5x", "passed": true, "value": "28.4x" }
+      ],
+      "price_history": [
+        { "date": "2024-01", "price": 118, "intrinsic_value": 154 },
+        { "date": "2024-04", "price": 128, "intrinsic_value": 157 },
+        { "date": "2024-07", "price": 136, "intrinsic_value": 160 },
+        { "date": "2024-10", "price": 121, "intrinsic_value": 161 },
+        { "date": "2025-01", "price": 112, "intrinsic_value": 162 },
+        { "date": "2025-04", "price": 98, "intrinsic_value": 163 },
+        { "date": "2025-07", "price": 101, "intrinsic_value": 164 },
+        { "date": "2025-10", "price": 104.5, "intrinsic_value": 165.2 }
+      ]
+    },
+    {
+      "ticker": "2882.TW",
+      "name": "國泰金融控股股份有限公司",
+      "sector": "金融",
+      "exchange": "TWSE",
+      "close_price": 55.1,
+      "currency": "TWD",
+      "market_cap": 832000000000,
+      "market_cap_display": "$26.6B",
+      "week52_high": 63.7,
+      "week52_low": 46.5,
+      "ncav_per_share": 61.3,
+      "fcf_yield": 7.6,
+      "normalized_value": 72.4,
+      "margin_of_safety": 21.4,
+      "margin_of_safety_label": "+21.4% 安全邊際",
+      "is_contrarian": false,
+      "contrarian_drop_pct": -10.9,
+      "risk_tags": ["資本適足率穩健", "利率敏感風險"],
+      "health_checks": [
+        { "label": "流動比率 > 120%", "passed": true, "value": "136.1%" },
+        { "label": "營運現金流連 3 年正值", "passed": true, "value": "NT$ 268B" },
+        { "label": "負債權益比 < 40%", "passed": false, "value": "44.5%" },
+        { "label": "利息保障倍數 > 5x", "passed": true, "value": "11.7x" }
+      ],
+      "price_history": [
+        { "date": "2024-01", "price": 49.2, "intrinsic_value": 68.4 },
+        { "date": "2024-04", "price": 52.6, "intrinsic_value": 69.1 },
+        { "date": "2024-07", "price": 57.8, "intrinsic_value": 70.2 },
+        { "date": "2024-10", "price": 53.3, "intrinsic_value": 70.8 },
+        { "date": "2025-01", "price": 51.6, "intrinsic_value": 71.3 },
+        { "date": "2025-04", "price": 48.7, "intrinsic_value": 71.7 },
+        { "date": "2025-07", "price": 50.5, "intrinsic_value": 72.1 },
+        { "date": "2025-10", "price": 55.1, "intrinsic_value": 72.4 }
+      ]
+    },
+    {
+      "ticker": "1303.TW",
+      "name": "南亞塑膠工業股份有限公司",
+      "sector": "傳產",
+      "exchange": "TWSE",
+      "close_price": 68.4,
+      "currency": "TWD",
+      "market_cap": 542000000000,
+      "market_cap_display": "$17.3B",
+      "week52_high": 82.1,
+      "week52_low": 61.2,
+      "ncav_per_share": 75.8,
+      "fcf_yield": 9.2,
+      "normalized_value": 92.6,
+      "margin_of_safety": 26.1,
+      "margin_of_safety_label": "+26.1% 安全邊際",
+      "is_contrarian": true,
+      "contrarian_drop_pct": -24.8,
+      "risk_tags": ["高流動性", "週期性風險"],
+      "health_checks": [
+        { "label": "流動比率 > 120%", "passed": true, "value": "147.9%" },
+        { "label": "營運現金流連 3 年正值", "passed": true, "value": "NT$ 192B" },
+        { "label": "負債權益比 < 40%", "passed": true, "value": "31.4%" },
+        { "label": "利息保障倍數 > 5x", "passed": true, "value": "15.2x" }
+      ],
+      "price_history": [
+        { "date": "2024-01", "price": 78.2, "intrinsic_value": 95.1 },
+        { "date": "2024-04", "price": 74.5, "intrinsic_value": 94.3 },
+        { "date": "2024-07", "price": 72.1, "intrinsic_value": 93.9 },
+        { "date": "2024-10", "price": 69.3, "intrinsic_value": 93.4 },
+        { "date": "2025-01", "price": 66.8, "intrinsic_value": 93.1 },
+        { "date": "2025-04", "price": 64.7, "intrinsic_value": 92.9 },
+        { "date": "2025-07", "price": 65.9, "intrinsic_value": 92.7 },
+        { "date": "2025-10", "price": 68.4, "intrinsic_value": 92.6 }
+      ]
+    },
+    {
+      "ticker": "6472.TW",
+      "name": "保瑞藥業股份有限公司",
+      "sector": "生技",
+      "exchange": "TWSE",
+      "close_price": 714,
+      "currency": "TWD",
+      "market_cap": 78100000000,
+      "market_cap_display": "$2.5B",
+      "week52_high": 865,
+      "week52_low": 620,
+      "ncav_per_share": 648,
+      "fcf_yield": 10.1,
+      "normalized_value": 902,
+      "margin_of_safety": 20.8,
+      "margin_of_safety_label": "+20.8% 安全邊際",
+      "is_contrarian": false,
+      "contrarian_drop_pct": -17.6,
+      "risk_tags": ["盈域洞察驗證", "研發波動風險"],
+      "health_checks": [
+        { "label": "流動比率 > 120%", "passed": true, "value": "129.5%" },
+        { "label": "營運現金流連 3 年正值", "passed": true, "value": "NT$ 18.4B" },
+        { "label": "負債權益比 < 40%", "passed": true, "value": "36.8%" },
+        { "label": "利息保障倍數 > 5x", "passed": false, "value": "4.8x" }
+      ],
+      "price_history": [
+        { "date": "2024-01", "price": 758, "intrinsic_value": 884 },
+        { "date": "2024-04", "price": 802, "intrinsic_value": 891 },
+        { "date": "2024-07", "price": 824, "intrinsic_value": 896 },
+        { "date": "2024-10", "price": 771, "intrinsic_value": 898 },
+        { "date": "2025-01", "price": 736, "intrinsic_value": 899 },
+        { "date": "2025-04", "price": 688, "intrinsic_value": 900 },
+        { "date": "2025-07", "price": 701, "intrinsic_value": 901 },
+        { "date": "2025-10", "price": 714, "intrinsic_value": 902 }
+      ]
+    }
+  ]
+}
