@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useMemo, useState } from "react"
 
 import type {
   FinancialStatementRow,
@@ -30,31 +30,35 @@ interface MetricDefinition {
   label: string
   keys: string[]
   digits?: number
+  compact?: boolean
 }
 
 const statementMetricMap: Record<StatementKey, MetricDefinition[]> = {
   income_statement: [
-    { label: "營業收入", keys: ["Revenue"] },
-    { label: "營業利益", keys: ["OperatingIncome"] },
-    { label: "EPS", keys: ["EPS"], digits: 2 },
+    { label: "營業收入", keys: ["Revenue"], compact: true },
+    { label: "營業利益", keys: ["OperatingIncome"], compact: true },
+    { label: "EPS", keys: ["EPS"], digits: 2, compact: false },
   ],
   balance_sheet: [
-    { label: "資產總額", keys: ["TotalAssets"] },
-    { label: "負債總額", keys: ["Liabilities"] },
-    { label: "現金及約當現金", keys: ["CashAndCashEquivalents"] },
+    { label: "資產總額", keys: ["TotalAssets"], compact: true },
+    { label: "負債總額", keys: ["Liabilities"], compact: true },
+    { label: "現金及約當現金", keys: ["CashAndCashEquivalents"], compact: true },
   ],
   cash_flow_statement: [
     {
       label: "營業活動現金流",
       keys: ["CashFlowsFromOperatingActivities", "NetCashInflowFromOperatingActivities"],
+      compact: true,
     },
     {
       label: "投資活動現金流",
       keys: ["CashProvidedByInvestingActivities"],
+      compact: true,
     },
     {
       label: "期末現金",
       keys: ["CashBalancesEndOfPeriod"],
+      compact: true,
     },
   ],
 }
@@ -82,6 +86,32 @@ function formatMetricDelta(
   return `${prefix}${formatNumber(delta, digits)}`
 }
 
+function formatCompactMoney(value: number | null) {
+  if (value === null) {
+    return "—"
+  }
+
+  const prefix = value < 0 ? "-" : ""
+  const absoluteValue = Math.abs(value)
+
+  if (absoluteValue >= 100_000_000) {
+    return `${prefix}${formatNumber(absoluteValue / 100_000_000, 1)} 億`
+  }
+
+  return `${prefix}${formatNumber(absoluteValue, 0)}`
+}
+
+function formatCompactMoneyDelta(current: number | null, previous: number | null) {
+  if (current === null || previous === null) {
+    return null
+  }
+
+  const delta = current - previous
+  const prefix = delta > 0 ? "+" : ""
+
+  return `${prefix}${formatCompactMoney(delta)}`
+}
+
 function findRow(table: FinancialStatementTable, keys: string[]) {
   return table.rows.find((row) => keys.includes(row.key)) ?? null
 }
@@ -93,7 +123,7 @@ function MetricCard({
   latestPeriod,
 }: {
   label: string
-  value: number | null
+  value: string
   change: string | null
   latestPeriod: string
 }) {
@@ -103,7 +133,7 @@ function MetricCard({
         {label}
       </div>
       <div className="mt-2 font-heading text-[20px] font-bold text-[#191c1e] dark:text-white">
-        {formatMaybeNumber(value)}
+        {value}
       </div>
       <div className="mt-2 flex items-center justify-between gap-2 text-[12px]">
         <span className="text-muted-foreground">最新期 {latestPeriod}</span>
@@ -226,39 +256,33 @@ export function FinancialStatements({ data }: FinancialStatementsProps) {
     )
   }, [data])
 
-  const [activeStatement, setActiveStatement] = useState<StatementKey | null>(
+  const [selectedStatement, setSelectedStatement] = useState<StatementKey | null>(
     statements[0]?.key ?? null
   )
 
-  useEffect(() => {
-    if (!statements.length) {
-      setActiveStatement(null)
-      return
-    }
-
-    if (!activeStatement || !statements.some((statement) => statement.key === activeStatement)) {
-      setActiveStatement(statements[0].key)
-    }
-  }, [activeStatement, statements])
-
-  if (!statements.length || !activeStatement) {
+  if (!statements.length) {
     return null
   }
 
   const currentStatement =
-    statements.find((statement) => statement.key === activeStatement) ?? statements[0]
+    statements.find((statement) => statement.key === selectedStatement) ?? statements[0]
   const latestColumnIndex = currentStatement.table.periods.length - 1
   const previousColumnIndex = Math.max(0, latestColumnIndex - 1)
   const metricDefinitions = statementMetricMap[currentStatement.key]
   const metrics = metricDefinitions.map((metric) => {
     const row = findRow(currentStatement.table, metric.keys)
-    const value = row?.values[latestColumnIndex] ?? null
+    const rawValue = row?.values[latestColumnIndex] ?? null
     const previousValue = row?.values[previousColumnIndex] ?? null
 
     return {
       label: metric.label,
-      value,
-      change: formatMetricDelta(value, previousValue, metric.digits ?? 0),
+      value: metric.compact === false
+        ? formatMaybeNumber(rawValue, metric.digits ?? 0)
+        : formatCompactMoney(rawValue),
+      change:
+        metric.compact === false
+          ? formatMetricDelta(rawValue, previousValue, metric.digits ?? 0)
+          : formatCompactMoneyDelta(rawValue, previousValue),
     }
   })
 
@@ -289,10 +313,10 @@ export function FinancialStatements({ data }: FinancialStatementsProps) {
             <button
               key={statement.key}
               type="button"
-              onClick={() => setActiveStatement(statement.key)}
+              onClick={() => setSelectedStatement(statement.key)}
               className={cn(
                 "inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[12px] font-semibold transition",
-                statement.key === activeStatement
+                statement.key === currentStatement.key
                   ? "border-[#191c1e] bg-[#191c1e] text-white shadow-sm"
                   : "border-black/5 bg-white text-[#191c1e] hover:border-[#191c1e]/15"
               )}
@@ -301,7 +325,7 @@ export function FinancialStatements({ data }: FinancialStatementsProps) {
               <span
                 className={cn(
                   "rounded-full px-2 py-0.5 text-[10px] tracking-[0.12em] uppercase",
-                  statement.key === activeStatement
+                  statement.key === currentStatement.key
                     ? "bg-white/15 text-white"
                     : "bg-muted text-muted-foreground"
                 )}
