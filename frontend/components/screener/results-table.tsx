@@ -3,6 +3,7 @@
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import {
   Table,
   TableBody,
@@ -24,8 +25,10 @@ interface ResultsTableProps {
   stocks: StockRecord[]
   sortKey: SortableStockKey
   sortDirection: "asc" | "desc"
+  featuredStock?: StockRecord | null
   selectedTicker?: string
   onSortChange: (key: SortableStockKey) => void
+  onOpenFeaturedStock?: () => void
   onSelectStock: (stock: StockRecord) => void
 }
 
@@ -50,8 +53,10 @@ export function ResultsTable({
   stocks,
   sortKey,
   sortDirection,
+  featuredStock,
   selectedTicker,
   onSortChange,
+  onOpenFeaturedStock,
   onSelectStock,
 }: ResultsTableProps) {
   function renderSortIcon(key: SortableStockKey) {
@@ -106,8 +111,26 @@ export function ResultsTable({
         <TableBody>
           {stocks.length === 0 ? (
             <TableRow className="hover:bg-transparent">
-              <TableCell colSpan={8} className="px-4 py-10 text-center text-sm text-muted-foreground">
-                沒有符合目前篩選條件的股票。
+              <TableCell colSpan={8} className="px-4 py-10">
+                <div className="flex flex-col items-center gap-3 text-center">
+                  <div className="text-sm text-muted-foreground">
+                    沒有符合目前篩選條件的股票。
+                  </div>
+                  {featuredStock && onOpenFeaturedStock ? (
+                    <>
+                      <div className="max-w-md text-sm text-muted-foreground">
+                        目前仍可直接開啟 featured pilot，檢查完整財務報表、月營收與估值明細。
+                      </div>
+                      <Button
+                        type="button"
+                        onClick={onOpenFeaturedStock}
+                        className="bg-[#191c1e] text-white hover:bg-[#2b3134]"
+                      >
+                        查看 {featuredStock.stock_id} 財報明細
+                      </Button>
+                    </>
+                  ) : null}
+                </div>
               </TableCell>
             </TableRow>
           ) : (

@@ -203,8 +203,14 @@ export function ScreenerDashboard({ data }: ScreenerDashboardProps) {
           stocks={paginatedStocks}
           sortKey={sortKey}
           sortDirection={sortDirection}
+          featuredStock={featuredStock}
           selectedTicker={selectedStock?.ticker}
           onSortChange={handleSortChange}
+          onOpenFeaturedStock={() => {
+            if (featuredStock) {
+              setSelectedStock(featuredStock)
+            }
+          }}
           onSelectStock={setSelectedStock}
         />
 
