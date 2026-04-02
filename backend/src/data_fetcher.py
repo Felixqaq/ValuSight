@@ -15,6 +15,7 @@ LOGGER = logging.getLogger(__name__)
 
 TWSE_OPENAPI_URL = "https://openapi.twse.com.tw/v1"
 TPEX_OPENAPI_URL = "https://www.tpex.org.tw/openapi/v1"
+FINMIND_API_URL = "https://api.finmindtrade.com/api/v4/data"
 INSECURE_OPENAPI_HOSTS = frozenset({"openapi.twse.com.tw", "www.tpex.org.tw"})
 RETRY_DELAYS_SECONDS: tuple[float, ...] = (1.0, 2.0, 4.0)
 DEFAULT_PRICE_BATCH_SIZE = 100
@@ -68,6 +69,7 @@ FINANCIAL_COLUMNS = [
     "operating_cash_flow_year_3",
 ]
 VALUATION_COLUMNS = ["stock_id", "pe_ratio", "pb_ratio", "dividend_yield"]
+PILOT_DETAIL_COLUMNS = ["financial_statements", "monthly_revenue"]
 
 STOCK_UNIVERSE_ENDPOINTS: tuple[dict[str, str], ...] = (
     {
@@ -293,6 +295,37 @@ def _fetch_openapi_dataset(
     return _retry_call(operation, operation_name=f"OpenAPI {path}")
 
 
+def _fetch_finmind_dataset(
+    dataset: str,
+    *,
+    data_id: str,
+    start_date: str,
+    session: requests.Session | None = None,
+) -> pd.DataFrame:
+    request_session = session or requests.Session()
+
+    def operation() -> pd.DataFrame:
+        response = request_session.get(
+            FINMIND_API_URL,
+            params={
+                "dataset": dataset,
+                "data_id": data_id,
+                "start_date": start_date,
+            },
+            timeout=DEFAULT_REQUEST_TIMEOUT_SECONDS,
+        )
+        response.raise_for_status()
+        payload = response.json()
+        data = payload.get("data")
+        if not isinstance(data, list):
+            raise RuntimeError(
+                f"Unexpected FinMind payload for {dataset}: {type(payload)!r}"
+            )
+        return pd.DataFrame(data)
+
+    return _retry_call(operation, operation_name=f"FinMind {dataset} {data_id}")
+
+
 def _to_text(value: Any) -> str | None:
     if value is None or pd.isna(value):
         return None
@@ -399,6 +432,267 @@ def _annualize_eps(eps_raw: float | None, season: int | None) -> float | None:
     if season in {1, 2, 3}:
         return eps_raw * (4.0 / float(season))
     return eps_raw
+
+
+def _quarter_from_report_date(value: pd.Timestamp | Any) -> int | None:
+    timestamp = pd.to_datetime(value, errors="coerce")
+    if pd.isna(timestamp):
+        return None
+    return ((int(timestamp.month) - 1) // 3) + 1
+
+
+def _prepare_finmind_statement_frame(raw: pd.DataFrame) -> pd.DataFrame:
+    if raw.empty:
+        return pd.DataFrame(columns=["date", "stock_id", "type", "value", "origin_name"])
+
+    prepared = raw.copy()
+    prepared["date"] = pd.to_datetime(prepared["date"], errors="coerce")
+    prepared = prepared.dropna(subset=["date"]).copy()
+    prepared["type"] = prepared["type"].map(_to_text)
+    prepared["origin_name"] = prepared["origin_name"].map(_to_text)
+    prepared["value"] = prepared["value"].map(_to_float)
+    prepared = prepared.dropna(subset=["type"]).copy()
+    prepared = prepared[~prepared["type"].str.endswith("_per", na=False)]
+    return prepared.sort_values(["date", "type"]).reset_index(drop=True)
+
+
+def _extract_finmind_latest_value(
+    raw: pd.DataFrame,
+    *,
+    candidate_types: Sequence[str],
+    candidate_names: Sequence[str] = (),
+) -> tuple[pd.Timestamp | pd.NaT, float | None]:
+    if raw.empty:
+        return pd.NaT, None
+
+    frame = _prepare_finmind_statement_frame(raw)
+    if frame.empty:
+        return pd.NaT, None
+
+    latest_date = frame["date"].max()
+    mask = frame["type"].isin(candidate_types)
+    if candidate_names:
+        mask = mask | frame["origin_name"].isin(candidate_names)
+
+    latest_match = frame[mask & frame["date"].eq(latest_date)]
+    if not latest_match.empty:
+        return latest_date, _to_float(latest_match.iloc[-1]["value"])
+
+    any_match = frame[mask]
+    if any_match.empty:
+        return latest_date, None
+    latest_row = any_match.sort_values("date").iloc[-1]
+    return pd.to_datetime(latest_row["date"], errors="coerce"), _to_float(latest_row["value"])
+
+
+def _build_finmind_statement_table(raw: pd.DataFrame, *, title: str) -> dict[str, Any] | None:
+    frame = _prepare_finmind_statement_frame(raw)
+    if frame.empty:
+        return None
+
+    periods = [
+        timestamp.strftime("%Y-%m-%d")
+        for timestamp in frame["date"].drop_duplicates().sort_values().tolist()
+    ]
+    order_lookup = {
+        statement_type: index
+        for index, statement_type in enumerate(frame["type"].drop_duplicates().tolist())
+    }
+    labels = frame.drop_duplicates("type").set_index("type")["origin_name"].to_dict()
+    pivot = frame.pivot_table(index="type", columns="date", values="value", aggfunc="last")
+    pivot = pivot.reindex(sorted(pivot.index, key=lambda value: order_lookup.get(value, 0)))
+    pivot = pivot.sort_index(axis=1)
+
+    rows = [
+        {
+            "key": str(statement_type),
+            "label": labels.get(statement_type) or str(statement_type),
+            "values": [
+                None if pd.isna(value) else float(value)
+                for value in pivot.loc[statement_type].tolist()
+            ],
+        }
+        for statement_type in pivot.index
+    ]
+
+    return {
+        "title": title,
+        "periods": periods,
+        "rows": rows,
+    }
+
+
+def _build_finmind_monthly_revenue(raw: pd.DataFrame) -> list[dict[str, Any]]:
+    if raw.empty:
+        return []
+
+    frame = raw.copy()
+    frame["date"] = pd.to_datetime(frame["date"], errors="coerce")
+    frame["revenue"] = frame["revenue"].map(_to_float)
+    frame["revenue_year"] = frame["revenue_year"].map(_to_int)
+    frame["revenue_month"] = frame["revenue_month"].map(_to_int)
+    frame = frame.dropna(subset=["date"]).sort_values("date")
+
+    return [
+        {
+            "date": pd.to_datetime(row["date"]).strftime("%Y-%m-%d"),
+            "revenue": _to_float(row.get("revenue")),
+            "revenue_year": _to_int(row.get("revenue_year")),
+            "revenue_month": _to_int(row.get("revenue_month")),
+        }
+        for _, row in frame.iterrows()
+    ]
+
+
+def _fetch_finmind_pilot_financial_detail(
+    stock_id: str,
+    *,
+    session: requests.Session | None = None,
+    start_date: str | None = None,
+) -> pd.DataFrame:
+    normalized_stock_id = _to_text(stock_id)
+    if normalized_stock_id is None or COMMON_STOCK_ID_PATTERN.fullmatch(normalized_stock_id) is None:
+        return pd.DataFrame(columns=["stock_id", *FINANCIAL_COLUMNS[1:], *PILOT_DETAIL_COLUMNS])
+
+    start_date = start_date or (
+        pd.Timestamp.now("UTC").normalize().replace(month=1, day=1) - pd.DateOffset(years=1)
+    ).strftime("%Y-%m-%d")
+    request_session = session or requests.Session()
+
+    income_raw = _fetch_finmind_dataset(
+        "TaiwanStockFinancialStatements",
+        data_id=normalized_stock_id,
+        start_date=start_date,
+        session=request_session,
+    )
+    balance_raw = _fetch_finmind_dataset(
+        "TaiwanStockBalanceSheet",
+        data_id=normalized_stock_id,
+        start_date=start_date,
+        session=request_session,
+    )
+    cash_raw = _fetch_finmind_dataset(
+        "TaiwanStockCashFlowsStatement",
+        data_id=normalized_stock_id,
+        start_date=start_date,
+        session=request_session,
+    )
+    revenue_raw = _fetch_finmind_dataset(
+        "TaiwanStockMonthRevenue",
+        data_id=normalized_stock_id,
+        start_date=start_date,
+        session=request_session,
+    )
+
+    income_date, operating_income = _extract_finmind_latest_value(
+        income_raw,
+        candidate_types=("OperatingIncome",),
+    )
+    _, eps_raw = _extract_finmind_latest_value(
+        income_raw,
+        candidate_types=("EPS",),
+    )
+    _, finance_costs = _extract_finmind_latest_value(
+        income_raw,
+        candidate_types=("FinanceCosts", "InterestExpense"),
+        candidate_names=("財務成本淨額", "利息費用"),
+    )
+    if finance_costs is None:
+        _, finance_costs = _extract_finmind_latest_value(
+            cash_raw,
+            candidate_types=("InterestExpense",),
+            candidate_names=("利息費用",),
+        )
+    balance_date, current_assets = _extract_finmind_latest_value(
+        balance_raw,
+        candidate_types=("CurrentAssets",),
+        candidate_names=("流動資產合計", "流動資產"),
+    )
+    _, current_liabilities = _extract_finmind_latest_value(
+        balance_raw,
+        candidate_types=("CurrentLiabilities",),
+        candidate_names=("流動負債合計", "流動負債"),
+    )
+    _, total_liabilities = _extract_finmind_latest_value(
+        balance_raw,
+        candidate_types=("Liabilities", "TotalLiabilities"),
+        candidate_names=("負債總額", "負債總計"),
+    )
+    _, shareholder_equity = _extract_finmind_latest_value(
+        balance_raw,
+        candidate_types=("Equity", "EquityAttributableToOwnersOfParent"),
+        candidate_names=("權益總額", "歸屬於母公司業主之權益合計"),
+    )
+    cash_date, operating_cash_flow = _extract_finmind_latest_value(
+        cash_raw,
+        candidate_types=(
+            "CashFlowsFromOperatingActivities",
+            "NetCashInflowFromOperatingActivities",
+        ),
+        candidate_names=("營業活動之淨現金流入（流出）", "營業活動之淨現金流入"),
+    )
+    _, capital_expenditure_raw = _extract_finmind_latest_value(
+        cash_raw,
+        candidate_types=("PropertyAndPlantAndEquipment",),
+        candidate_names=("取得不動產、廠房及設備",),
+    )
+
+    latest_report_date = pd.concat(
+        [
+            pd.Series(
+                [
+                    pd.to_datetime(income_date, errors="coerce"),
+                    pd.to_datetime(balance_date, errors="coerce"),
+                    pd.to_datetime(cash_date, errors="coerce"),
+                ]
+            )
+        ],
+        axis=1,
+    ).max(axis=1).max()
+    report_date = (
+        pd.to_datetime(latest_report_date, errors="coerce").strftime("%Y-%m-%d")
+        if pd.notna(latest_report_date)
+        else None
+    )
+
+    row = {
+        "stock_id": normalized_stock_id,
+        "report_date": report_date,
+        "current_assets": current_assets,
+        "current_liabilities": current_liabilities,
+        "total_liabilities": total_liabilities,
+        "shareholder_equity": shareholder_equity,
+        "shares_outstanding": None,
+        "operating_income": operating_income,
+        "finance_costs": finance_costs,
+        "eps_year_1": _annualize_eps(eps_raw, _quarter_from_report_date(income_date)),
+        "eps_year_2": None,
+        "eps_year_3": None,
+        "eps_year_4": None,
+        "eps_year_5": None,
+        "operating_cash_flow": operating_cash_flow,
+        "capital_expenditure": abs(capital_expenditure_raw) if capital_expenditure_raw is not None else None,
+        "operating_cash_flow_year_1": None,
+        "operating_cash_flow_year_2": None,
+        "operating_cash_flow_year_3": None,
+        "financial_statements": {
+            "income_statement": _build_finmind_statement_table(
+                income_raw,
+                title="近一年綜合損益表",
+            ),
+            "balance_sheet": _build_finmind_statement_table(
+                balance_raw,
+                title="近一年資產負債表",
+            ),
+            "cash_flow_statement": _build_finmind_statement_table(
+                cash_raw,
+                title="近一年現金流量表",
+            ),
+        },
+        "monthly_revenue": _build_finmind_monthly_revenue(revenue_raw),
+    }
+
+    return pd.DataFrame([row])
 
 
 def _normalize_stock_universe_frame(raw: pd.DataFrame, *, source: dict[str, str]) -> pd.DataFrame:
@@ -715,10 +1009,11 @@ def fetch_financials(
     stock_info: pd.DataFrame | None = None,
     *,
     session: requests.Session | None = None,
+    pilot_stock_id: str | None = None,
 ) -> pd.DataFrame:
     universe = stock_info.copy() if stock_info is not None else fetch_stock_universe(session=session)
     if universe.empty:
-        return pd.DataFrame(columns=FINANCIAL_COLUMNS)
+        return pd.DataFrame(columns=[*FINANCIAL_COLUMNS, *PILOT_DETAIL_COLUMNS])
 
     request_session = session or requests.Session()
     balance_frames: list[pd.DataFrame] = []
@@ -821,12 +1116,48 @@ def fetch_financials(
     financials["operating_cash_flow_year_1"] = None
     financials["operating_cash_flow_year_2"] = None
     financials["operating_cash_flow_year_3"] = None
+    financials["financial_statements"] = None
+    financials["monthly_revenue"] = None
+
+    if pilot_stock_id is not None and not universe[universe["stock_id"] == pilot_stock_id].empty:
+        try:
+            pilot_frame = _fetch_finmind_pilot_financial_detail(
+                pilot_stock_id,
+                session=request_session,
+            )
+        except Exception as exc:  # noqa: BLE001
+            LOGGER.warning("Failed to fetch FinMind pilot details for %s: %s", pilot_stock_id, exc)
+            pilot_frame = pd.DataFrame(columns=["stock_id", *FINANCIAL_COLUMNS[1:], *PILOT_DETAIL_COLUMNS])
+
+        if not pilot_frame.empty:
+            financials = financials.merge(
+                pilot_frame,
+                on="stock_id",
+                how="left",
+                suffixes=("", "__pilot"),
+            )
+            for column in FINANCIAL_COLUMNS[1:]:
+                pilot_column = f"{column}__pilot"
+                if pilot_column in financials.columns:
+                    financials[column] = financials[pilot_column].combine_first(financials[column])
+                    financials = financials.drop(columns=pilot_column)
+            for column in PILOT_DETAIL_COLUMNS:
+                pilot_column = f"{column}__pilot"
+                if pilot_column in financials.columns:
+                    financials[column] = financials[pilot_column].where(
+                        financials[pilot_column].notna(),
+                        financials[column],
+                    )
+                    financials = financials.drop(columns=pilot_column)
 
     for column in FINANCIAL_COLUMNS:
         if column not in financials.columns:
             financials[column] = None
+    for column in PILOT_DETAIL_COLUMNS:
+        if column not in financials.columns:
+            financials[column] = None
 
-    return financials[FINANCIAL_COLUMNS].sort_values("stock_id").reset_index(drop=True)
+    return financials[[*FINANCIAL_COLUMNS, *PILOT_DETAIL_COLUMNS]].sort_values("stock_id").reset_index(drop=True)
 
 
 def fetch_valuation_metrics(

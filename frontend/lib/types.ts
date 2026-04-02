@@ -31,6 +31,31 @@ export interface PriceHistoryPoint {
   intrinsic_value: number
 }
 
+export interface FinancialStatementRow {
+  key: string
+  label: string
+  values: Array<number | null>
+}
+
+export interface FinancialStatementTable {
+  title: string
+  periods: string[]
+  rows: FinancialStatementRow[]
+}
+
+export interface FinancialStatements {
+  income_statement: FinancialStatementTable | null
+  balance_sheet: FinancialStatementTable | null
+  cash_flow_statement: FinancialStatementTable | null
+}
+
+export interface MonthlyRevenuePoint {
+  date: string
+  revenue: number | null
+  revenue_year: number | null
+  revenue_month: number | null
+}
+
 export interface CompanyDetails {
   stock_id: string
   full_name: string
@@ -91,6 +116,8 @@ export interface StockRecord {
   risk_tags: string[]
   health_checks: HealthCheck[]
   price_history: PriceHistoryPoint[]
+  financial_statements?: FinancialStatements | null
+  monthly_revenue?: MonthlyRevenuePoint[]
   company_details: CompanyDetails
   valuation_details: ValuationDetails
 }
@@ -99,6 +126,7 @@ export interface ScreenerData {
   meta: ScreenerMeta
   market_confidence: MarketConfidence
   alpha_insight: AlphaInsight
+  featured_stock?: StockRecord | null
   stocks: StockRecord[]
 }
 

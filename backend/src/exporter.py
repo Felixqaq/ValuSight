@@ -161,6 +161,8 @@ def _serialize_stock_row(row: pd.Series) -> dict[str, Any]:
         "risk_tags": row.get("risk_tags") or [],
         "health_checks": row.get("health_checks") or [],
         "price_history": row.get("price_history") or [],
+        "financial_statements": row.get("financial_statements"),
+        "monthly_revenue": row.get("monthly_revenue") or [],
         "company_details": {
             "stock_id": stock_id,
             "full_name": row["stock_name"],
@@ -204,12 +206,18 @@ def export_data(
     frame: pd.DataFrame,
     output_path: Path,
     *,
+    featured_stock_id: str | None = None,
     market_indicators: dict[str, float | None] | None = None,
     updated_at: datetime | None = None,
 ) -> dict[str, Any]:
     market_indicators = market_indicators or {}
     qualified = frame[frame["qualified"]].sort_values("margin_of_safety", ascending=False).copy()
     timestamp = updated_at or datetime.now().astimezone()
+    featured_payload = None
+    if featured_stock_id is not None and "stock_id" in frame.columns:
+        featured = frame[frame["stock_id"] == featured_stock_id]
+        if not featured.empty:
+            featured_payload = _serialize_stock_row(featured.iloc[0])
 
     payload = {
         "meta": {
@@ -221,6 +229,7 @@ def export_data(
         },
         "market_confidence": build_market_confidence(frame),
         "alpha_insight": build_alpha_insight(frame),
+        "featured_stock": featured_payload,
         "stocks": [_serialize_stock_row(row) for _, row in qualified.iterrows()],
     }
 

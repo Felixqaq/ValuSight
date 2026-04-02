@@ -4,7 +4,9 @@ import { X } from "lucide-react"
 
 import { CompanyDetails } from "@/components/detail/company-details"
 import { DetailFooter } from "@/components/detail/detail-footer"
+import { FinancialStatements } from "@/components/detail/financial-statements"
 import { HealthChecklist } from "@/components/detail/health-checklist"
+import { MonthlyRevenue } from "@/components/detail/monthly-revenue"
 import { PriceChart } from "@/components/detail/price-chart"
 import { ValuationDetails } from "@/components/detail/valuation-details"
 import { ValuationSummary } from "@/components/detail/valuation-summary"
@@ -117,6 +119,8 @@ export function SlideOverPanel({
                 currency={stock.currency}
               />
               <CompanyDetails data={getFallbackCompanyDetails(stock)} />
+              <FinancialStatements data={stock.financial_statements} />
+              <MonthlyRevenue data={stock.monthly_revenue} />
               <PriceChart history={stock.price_history} currency={stock.currency} />
               <HealthChecklist items={stock.health_checks} />
             </div>

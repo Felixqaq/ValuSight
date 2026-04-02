@@ -50,6 +50,7 @@ export function ScreenerDashboard({ data }: ScreenerDashboardProps) {
   const [selectedStock, setSelectedStock] = useState<StockRecord | null>(null)
   const [isApplying, startTransition] = useTransition()
   const deferredSearchTerm = useDeferredValue(searchTerm)
+  const featuredStock = data.featured_stock ?? null
 
   const sectors = [
     "所有板塊",
@@ -101,6 +102,31 @@ export function ScreenerDashboard({ data }: ScreenerDashboardProps) {
   return (
     <>
       <section className="space-y-8">
+        {featuredStock ? (
+          <div className="rounded-xl border border-amber-200/70 bg-amber-50/70 p-5 shadow-sm">
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div className="space-y-2">
+                <div className="text-[12px] font-semibold tracking-[0.16em] text-amber-700 uppercase">
+                  Pilot 驗證樣本
+                </div>
+                <div className="font-heading text-[24px] font-extrabold tracking-[-0.03em] text-[#191c1e] dark:text-white">
+                  {featuredStock.ticker} - {getStockDisplayName(featuredStock.name)}
+                </div>
+                <p className="max-w-2xl text-[14px] leading-7 text-muted-foreground">
+                  這張卡片會固定保留 pilot 樣本的入口，即使它尚未進入 qualified 清單，也能直接打開檢查完整財報與月營收。
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedStock(featuredStock)}
+                className="inline-flex items-center justify-center rounded-full bg-[#191c1e] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2b2f34]"
+              >
+                查看 {featuredStock.stock_id} 財報明細
+              </button>
+            </div>
+          </div>
+        ) : null}
+
         <div className="flex flex-col gap-4 rounded-xl border border-white/70 bg-white/70 p-6 shadow-sm backdrop-blur-sm">
           <div className="grid gap-6 xl:grid-cols-[minmax(0,1.08fr)_minmax(360px,0.92fr)]">
             <div className="space-y-6">

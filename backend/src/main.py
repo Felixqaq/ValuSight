@@ -25,13 +25,22 @@ LOGGER = logging.getLogger(__name__)
 DEFAULT_OUTPUT_PATH = Path(__file__).resolve().parent.parent / "output" / "data.json"
 
 
-def run_pipeline(*, limit: int | None = None, output_path: Path = DEFAULT_OUTPUT_PATH) -> dict[str, Any]:
+def run_pipeline(
+    *,
+    limit: int | None = None,
+    output_path: Path = DEFAULT_OUTPUT_PATH,
+    stock_id: str | None = None,
+    featured_stock_id: str | None = None,
+) -> dict[str, Any]:
     stock_universe = fetch_stock_universe()
+    if stock_id is not None:
+        stock_universe = stock_universe[stock_universe["stock_id"] == stock_id].reset_index(drop=True)
     if limit is not None:
         stock_universe = stock_universe.head(limit).reset_index(drop=True)
 
     price_frame = fetch_prices(stock_universe)
-    financial_frame = fetch_financials(stock_universe)
+    active_featured_stock_id = featured_stock_id or stock_id
+    financial_frame = fetch_financials(stock_universe, pilot_stock_id=active_featured_stock_id)
     valuation_metrics_frame = fetch_valuation_metrics()
     history_frame = fetch_price_history(stock_universe)
 
@@ -46,12 +55,29 @@ def run_pipeline(*, limit: int | None = None, output_path: Path = DEFAULT_OUTPUT
     )
 
     market_indicators = fetch_market_indicators()
-    return export_data(screened, output_path, market_indicators=market_indicators)
+    return export_data(
+        screened,
+        output_path,
+        market_indicators=market_indicators,
+        featured_stock_id=active_featured_stock_id,
+    )
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Run the ValuSight backend data pipeline.")
     parser.add_argument("--limit", type=int, default=None, help="Only process the first N stocks.")
+    parser.add_argument(
+        "--stock-id",
+        type=str,
+        default=None,
+        help="Only process a single stock by stock_id (for pilot verification).",
+    )
+    parser.add_argument(
+        "--featured-stock-id",
+        type=str,
+        default=None,
+        help="Emit a featured stock payload even if that stock is not qualified.",
+    )
     parser.add_argument(
         "--output",
         type=Path,
@@ -69,7 +95,12 @@ def main() -> int:
     args = build_parser().parse_args()
 
     try:
-        payload = run_pipeline(limit=args.limit, output_path=args.output)
+        payload = run_pipeline(
+            limit=args.limit,
+            output_path=args.output,
+            stock_id=args.stock_id,
+            featured_stock_id=args.featured_stock_id,
+        )
     except Exception as exc:  # noqa: BLE001
         LOGGER.exception("Pipeline failed; previous data.json remains untouched: %s", exc)
         return 1
