@@ -1,9 +1,14 @@
 from __future__ import annotations
 
-import pytest
 import pandas as pd
+import pytest
 
-from src.valuation import apply_valuation_models
+from src.valuation import (
+    apply_valuation_models,
+    calculate_fcf_yield,
+    calculate_ncav,
+    calculate_normalized_earnings,
+)
 
 
 def test_apply_valuation_models_uses_spec_formulas() -> None:
@@ -36,3 +41,63 @@ def test_apply_valuation_models_uses_spec_formulas() -> None:
     assert row["normalized_eps"] == pytest.approx(3.0)
     assert row["normalized_value"] == pytest.approx(30.0)
     assert row["margin_of_safety"] == pytest.approx(83.3333333333)
+
+
+def test_calculate_normalized_earnings_uses_latest_eps_when_history_is_missing() -> None:
+    frame = pd.DataFrame(
+        [
+            {
+                "close_price": 20.0,
+                "eps_year_1": 4.2,
+                "eps_year_2": None,
+                "eps_year_3": None,
+                "eps_year_4": None,
+                "eps_year_5": None,
+            }
+        ]
+    )
+
+    valued = calculate_normalized_earnings(frame)
+    row = valued.iloc[0]
+
+    assert row["normalized_eps"] == pytest.approx(4.2)
+    assert row["normalized_value"] == pytest.approx(42.0)
+
+
+def test_calculate_fcf_yield_handles_missing_cash_flow_without_raising() -> None:
+    frame = pd.DataFrame(
+        [
+            {
+                "operating_cash_flow": None,
+                "capital_expenditure": 50.0,
+                "market_cap": 1000.0,
+            }
+        ]
+    )
+
+    valued = calculate_fcf_yield(frame)
+    row = valued.iloc[0]
+
+    assert pd.isna(row["fcf"])
+    assert pd.isna(row["fcf_yield"])
+    assert bool(row["fcf_is_undervalued"]) is False
+
+
+def test_calculate_ncav_handles_missing_current_assets_without_raising() -> None:
+    frame = pd.DataFrame(
+        [
+            {
+                "current_assets": None,
+                "total_liabilities": 200.0,
+                "shares_outstanding": 100.0,
+                "close_price": 5.0,
+            }
+        ]
+    )
+
+    valued = calculate_ncav(frame)
+    row = valued.iloc[0]
+
+    assert pd.isna(row["ncav_per_share"])
+    assert pd.isna(row["ncav_discount"])
+    assert bool(row["ncav_is_undervalued"]) is False

@@ -12,8 +12,10 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Slider } from "@/components/ui/slider"
+import { cn } from "@/lib/utils"
 
 interface FilterBarProps {
+  className?: string
   searchTerm: string
   sectors: string[]
   selectedSector: string
@@ -26,6 +28,7 @@ interface FilterBarProps {
 }
 
 export function FilterBar({
+  className,
   searchTerm,
   sectors,
   selectedSector,
@@ -37,7 +40,7 @@ export function FilterBar({
   onApply,
 }: FilterBarProps) {
   return (
-    <section className="rounded-xl bg-card p-6 shadow-sm ring-1 ring-black/5">
+    <section className={cn("rounded-xl bg-card p-6 shadow-sm ring-1 ring-black/5", className)}>
       <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-end">
           <div className="w-full xl:w-[352px]">

@@ -31,7 +31,46 @@ export interface PriceHistoryPoint {
   intrinsic_value: number
 }
 
+export interface CompanyDetails {
+  stock_id: string
+  full_name: string
+  ticker: string
+  exchange: string
+  sector: string
+  report_date: string | null
+  shares_outstanding: number | null
+  market_cap: number | null
+  market_cap_display: string | null
+  close_price: number | null
+  week52_high: number | null
+  week52_low: number | null
+  pe_ratio: number | null
+  pb_ratio: number | null
+  dividend_yield: number | null
+}
+
+export interface ValuationDetails {
+  normalized_formula: string
+  normalized_eps_formula: string
+  normalized_eps: number | null
+  latest_annualized_eps: number | null
+  defensive_pe_ratio: number | null
+  normalized_value: number | null
+  normalized_discount: number | null
+  pe_ratio: number | null
+  pb_ratio: number | null
+  dividend_yield: number | null
+  ncav_formula: string
+  current_assets: number | null
+  total_liabilities: number | null
+  shares_outstanding: number | null
+  ncav_per_share: number | null
+  fcf: number | null
+  fcf_yield: number | null
+}
+
 export interface StockRecord {
+  stock_id: string
   ticker: string
   name: string
   sector: string
@@ -52,6 +91,8 @@ export interface StockRecord {
   risk_tags: string[]
   health_checks: HealthCheck[]
   price_history: PriceHistoryPoint[]
+  company_details: CompanyDetails
+  valuation_details: ValuationDetails
 }
 
 export interface ScreenerData {

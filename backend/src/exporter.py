@@ -33,6 +33,25 @@ def _format_market_cap(value: Any) -> str | None:
     return f"${cleaned:,.0f}"
 
 
+def _clean_text(value: Any) -> str | None:
+    if value is None or pd.isna(value):
+        return None
+    text = str(value).strip()
+    return text or None
+
+
+def _derive_stock_id(row: pd.Series) -> str | None:
+    stock_id = _clean_text(row.get("stock_id"))
+    if stock_id is not None:
+        return stock_id
+
+    ticker = _clean_text(row.get("ticker"))
+    if ticker is None:
+        return None
+
+    return ticker.split(".", 1)[0]
+
+
 def build_price_history_map(
     price_history: pd.DataFrame,
     stocks: pd.DataFrame,
@@ -106,20 +125,35 @@ def build_alpha_insight(frame: pd.DataFrame) -> dict[str, str]:
 
 
 def _serialize_stock_row(row: pd.Series) -> dict[str, Any]:
+    stock_id = _derive_stock_id(row)
+    shares_outstanding = _clean_number(row.get("shares_outstanding"))
+    normalized_eps = _clean_number(row.get("normalized_eps"), digits=2)
+    normalized_value = _clean_number(row.get("normalized_value"), digits=2)
+    normalized_discount = _clean_number(row.get("normalized_discount"), digits=2)
+    latest_eps = _clean_number(row.get("eps_year_1"), digits=2)
+    pe_ratio = _clean_number(row.get("pe_ratio"), digits=2)
+    pb_ratio = _clean_number(row.get("pb_ratio"), digits=2)
+    dividend_yield = _clean_number(row.get("dividend_yield"), digits=2)
+    current_assets = _clean_number(row.get("current_assets"))
+    total_liabilities = _clean_number(row.get("total_liabilities"))
+    ncav_per_share = _clean_number(row.get("ncav_per_share"), digits=2)
+    market_cap = _clean_number(row.get("market_cap"))
+
     return {
+        "stock_id": stock_id,
         "ticker": row["ticker"],
         "name": row["stock_name"],
         "sector": row["sector"],
         "exchange": row["exchange"],
         "close_price": _clean_number(row.get("close_price"), digits=2),
         "currency": "TWD",
-        "market_cap": _clean_number(row.get("market_cap")),
+        "market_cap": market_cap,
         "market_cap_display": _format_market_cap(row.get("market_cap")),
         "week52_high": _clean_number(row.get("week52_high"), digits=2),
         "week52_low": _clean_number(row.get("week52_low"), digits=2),
-        "ncav_per_share": _clean_number(row.get("ncav_per_share"), digits=2),
+        "ncav_per_share": ncav_per_share,
         "fcf_yield": _clean_number(row.get("fcf_yield"), digits=2),
-        "normalized_value": _clean_number(row.get("normalized_value"), digits=2),
+        "normalized_value": normalized_value,
         "margin_of_safety": _clean_number(row.get("margin_of_safety"), digits=2),
         "margin_of_safety_label": row.get("margin_of_safety_label"),
         "is_contrarian": bool(row.get("is_contrarian")),
@@ -127,6 +161,42 @@ def _serialize_stock_row(row: pd.Series) -> dict[str, Any]:
         "risk_tags": row.get("risk_tags") or [],
         "health_checks": row.get("health_checks") or [],
         "price_history": row.get("price_history") or [],
+        "company_details": {
+            "stock_id": stock_id,
+            "full_name": row["stock_name"],
+            "ticker": row["ticker"],
+            "exchange": row["exchange"],
+            "sector": row["sector"],
+            "report_date": _clean_text(row.get("report_date")),
+            "shares_outstanding": shares_outstanding,
+            "market_cap": market_cap,
+            "market_cap_display": _format_market_cap(row.get("market_cap")),
+            "close_price": _clean_number(row.get("close_price"), digits=2),
+            "week52_high": _clean_number(row.get("week52_high"), digits=2),
+            "week52_low": _clean_number(row.get("week52_low"), digits=2),
+            "pe_ratio": pe_ratio,
+            "pb_ratio": pb_ratio,
+            "dividend_yield": dividend_yield,
+        },
+        "valuation_details": {
+            "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+            "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+            "normalized_eps": normalized_eps,
+            "latest_annualized_eps": latest_eps,
+            "defensive_pe_ratio": 10.0,
+            "normalized_value": normalized_value,
+            "normalized_discount": normalized_discount,
+            "pe_ratio": pe_ratio,
+            "pb_ratio": pb_ratio,
+            "dividend_yield": dividend_yield,
+            "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+            "current_assets": current_assets,
+            "total_liabilities": total_liabilities,
+            "shares_outstanding": shares_outstanding,
+            "ncav_per_share": ncav_per_share,
+            "fcf": _clean_number(row.get("fcf")),
+            "fcf_yield": _clean_number(row.get("fcf_yield"), digits=2),
+        },
     }
 
 

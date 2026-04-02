@@ -102,45 +102,76 @@ export function ScreenerDashboard({ data }: ScreenerDashboardProps) {
     <>
       <section className="space-y-8">
         <div className="flex flex-col gap-4 rounded-xl border border-white/70 bg-white/70 p-6 shadow-sm backdrop-blur-sm">
-          <div className="space-y-2">
-            <div className="text-[12px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
-              Institutional Screener
-            </div>
-            <h1 className="font-heading text-[30px] font-extrabold tracking-[-0.04em] text-[#191c1e] dark:text-white">
-              機構級價值篩選器
-            </h1>
-            <p className="max-w-2xl text-[14px] leading-7 text-muted-foreground">
-              以 NCAV、自由現金流收益率與常態化價值交叉驗證市場錯價，預設聚焦安全邊際高於 15%
-              的標的。
-            </p>
-          </div>
+          <div className="grid gap-6 xl:grid-cols-[minmax(0,1.08fr)_minmax(360px,0.92fr)]">
+            <div className="space-y-6">
+              <div className="space-y-2">
+                <div className="text-[12px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+                  Institutional Screener
+                </div>
+                <h1 className="font-heading text-[30px] font-extrabold tracking-[-0.04em] text-[#191c1e] dark:text-white">
+                  機構級價值篩選器
+                </h1>
+                <p className="max-w-2xl text-[14px] leading-7 text-muted-foreground">
+                  概覽與篩選現在整合在同一個工作區，先看市場掃描摘要，再直接調整條件篩出高安全邊際標的。
+                </p>
+              </div>
 
-          <div className="flex flex-col gap-3 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              最新快照更新於 {formatUpdatedAt(data.meta.updated_at)}
+              <div className="flex flex-col gap-3 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  最新快照更新於 {formatUpdatedAt(data.meta.updated_at)}
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="rounded-full bg-white px-3 py-1 text-[#191c1e] shadow-sm ring-1 ring-black/5">
+                    掃描 {formatCompactNumber(data.meta.total_stocks_scanned)} 檔
+                  </span>
+                  <span className="rounded-full bg-white px-3 py-1 text-[#191c1e] shadow-sm ring-1 ring-black/5">
+                    合格 {formatInteger(data.meta.total_qualified)} 檔
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-3">
+                <div className="rounded-2xl border border-black/5 bg-white px-4 py-4 shadow-xs">
+                  <div className="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                    掃描總量
+                  </div>
+                  <div className="mt-3 font-heading text-[28px] font-extrabold tracking-[-0.03em] text-[#191c1e]">
+                    {formatCompactNumber(data.meta.total_stocks_scanned)}
+                  </div>
+                </div>
+                <div className="rounded-2xl border border-black/5 bg-white px-4 py-4 shadow-xs">
+                  <div className="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                    合格標的
+                  </div>
+                  <div className="mt-3 font-heading text-[28px] font-extrabold tracking-[-0.03em] text-[#191c1e]">
+                    {formatInteger(data.meta.total_qualified)}
+                  </div>
+                </div>
+                <div className="rounded-2xl border border-black/5 bg-white px-4 py-4 shadow-xs">
+                  <div className="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                    平均安全邊際
+                  </div>
+                  <div className="mt-3 font-heading text-[28px] font-extrabold tracking-[-0.03em] text-positive">
+                    {data.market_confidence.avg_margin_of_safety.toFixed(2)}%
+                  </div>
+                </div>
+              </div>
             </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="rounded-full bg-white px-3 py-1 text-[#191c1e] shadow-sm ring-1 ring-black/5">
-                掃描 {formatCompactNumber(data.meta.total_stocks_scanned)} 檔
-              </span>
-              <span className="rounded-full bg-white px-3 py-1 text-[#191c1e] shadow-sm ring-1 ring-black/5">
-                合格 {formatInteger(data.meta.total_qualified)} 檔
-              </span>
-            </div>
+
+            <FilterBar
+              className="h-full border border-black/5 bg-[#f6f1e8]/90 shadow-none"
+              searchTerm={searchTerm}
+              sectors={sectors}
+              selectedSector={selectedSector}
+              marginOfSafety={minimumMarginOfSafety}
+              isApplying={isApplying}
+              onSearchTermChange={setSearchTerm}
+              onSectorChange={setSelectedSector}
+              onMarginChange={setMinimumMarginOfSafety}
+              onApply={handleApply}
+            />
           </div>
         </div>
-
-        <FilterBar
-          searchTerm={searchTerm}
-          sectors={sectors}
-          selectedSector={selectedSector}
-          marginOfSafety={minimumMarginOfSafety}
-          isApplying={isApplying}
-          onSearchTermChange={setSearchTerm}
-          onSectorChange={setSelectedSector}
-          onMarginChange={setMinimumMarginOfSafety}
-          onApply={handleApply}
-        />
 
         <ResultsTable
           stocks={paginatedStocks}

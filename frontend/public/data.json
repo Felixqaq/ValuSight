@@ -1,202 +1,5380 @@
 {
   "meta": {
-    "updated_at": "2026-03-30T18:00:00+08:00",
-    "total_stocks_scanned": 1700,
-    "total_qualified": 5,
-    "taiex_index": 21234.5,
-    "vix": 14.2
+    "updated_at": "2026-03-31T17:04:20.257438+08:00",
+    "total_stocks_scanned": 1955,
+    "total_qualified": 21,
+    "taiex_index": 31722.99,
+    "vix": 28.93
   },
   "market_confidence": {
-    "avg_margin_of_safety": 24.8,
-    "deep_value_signal_count": 42,
-    "avg_fcf_yield": 7.1
+    "avg_margin_of_safety": -220543.02,
+    "deep_value_signal_count": 21,
+    "avg_fcf_yield": 0.0
   },
   "alpha_insight": {
     "title": "Alpha 機構洞察",
-    "summary": "半導體與高現金流電子股正出現價格與常態化價值的再評價窗口，資金輪動同步推升深度價值訊號數量，市場對穩定自由現金流標的重新給出溢價。",
+    "summary": "14 板塊目前累積 5 檔通過篩選，平均安全邊際約 39.7%，顯示股價與內在價值出現明顯背離。",
     "cta_label": "下載完整分析報告",
-    "cta_url": "/data.json"
+    "cta_url": "/reports/latest.pdf"
   },
   "stocks": [
     {
-      "ticker": "2330.TW",
-      "name": "台灣積體電路製造股份有限公司",
-      "sector": "半導體",
-      "exchange": "TWSE",
-      "close_price": 580,
+      "stock_id": "4523",
+      "ticker": "4523.TWO",
+      "name": "永彰科技股份有限公司",
+      "sector": "05",
+      "exchange": "TPEX",
+      "close_price": 29.3,
       "currency": "TWD",
-      "market_cap": 15050000000000,
-      "market_cap_display": "$481.2B",
-      "week52_high": 688,
-      "week52_low": 512,
-      "ncav_per_share": 412,
-      "fcf_yield": 6.8,
-      "normalized_value": 745,
-      "margin_of_safety": 28.4,
-      "margin_of_safety_label": "+28.4% 安全邊際",
+      "market_cap": 1903005650.4478455,
+      "market_cap_display": "$1.9B",
+      "week52_high": 40.1,
+      "week52_low": 26.85,
+      "ncav_per_share": 0.01,
+      "fcf_yield": null,
+      "normalized_value": 222.6,
+      "margin_of_safety": 86.84,
+      "margin_of_safety_label": "+86.8% 安全邊際",
       "is_contrarian": false,
-      "contrarian_drop_pct": -15.7,
-      "risk_tags": ["穩定自由現金流", "盈域洞察驗證"],
+      "contrarian_drop_pct": -26.93,
+      "risk_tags": [
+        "高流動性"
+      ],
       "health_checks": [
-        { "label": "流動比率 > 120%", "passed": true, "value": "154.8%" },
-        { "label": "營運現金流連 3 年正值", "passed": true, "value": "NT$ 2.3T" },
-        { "label": "負債權益比 < 40%", "passed": true, "value": "18.6%" },
-        { "label": "利息保障倍數 > 5x", "passed": true, "value": "52.4x" }
+        {
+          "label": "流動比率 >= 150%",
+          "passed": true,
+          "value": "236.7%"
+        },
+        {
+          "label": "營運現金流連 3 年正值",
+          "passed": false,
+          "value": "N/A"
+        },
+        {
+          "label": "負債權益比 <= 200%",
+          "passed": true,
+          "value": "42.6%"
+        },
+        {
+          "label": "利息保障倍數 > 5x",
+          "passed": false,
+          "value": "N/A"
+        }
       ],
       "price_history": [
-        { "date": "2024-01", "price": 566, "intrinsic_value": 690 },
-        { "date": "2024-04", "price": 612, "intrinsic_value": 704 },
-        { "date": "2024-07", "price": 645, "intrinsic_value": 718 },
-        { "date": "2024-10", "price": 608, "intrinsic_value": 724 },
-        { "date": "2025-01", "price": 592, "intrinsic_value": 731 },
-        { "date": "2025-04", "price": 548, "intrinsic_value": 736 },
-        { "date": "2025-07", "price": 562, "intrinsic_value": 741 },
-        { "date": "2025-10", "price": 580, "intrinsic_value": 745 }
-      ]
+        {
+          "date": "2021-03",
+          "price": 31.35,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2021-06",
+          "price": 27.7,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2021-09",
+          "price": 28.95,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2021-12",
+          "price": 27.35,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2022-03",
+          "price": 27.7,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2022-06",
+          "price": 28.2,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2022-09",
+          "price": 32.8,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2022-12",
+          "price": 44.2,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2023-03",
+          "price": 41.3,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2023-06",
+          "price": 46.0,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2023-07",
+          "price": 46.0,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2023-09",
+          "price": 46.7,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2023-10",
+          "price": 46.7,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2023-11",
+          "price": 46.7,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2023-12",
+          "price": 39.0,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2024-01",
+          "price": 39.0,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2024-02",
+          "price": 39.0,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2024-03",
+          "price": 53.2,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2024-04",
+          "price": 53.2,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2024-05",
+          "price": 53.2,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2024-06",
+          "price": 46.85,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2024-07",
+          "price": 46.85,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2024-08",
+          "price": 46.85,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2024-09",
+          "price": 38.2,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2024-10",
+          "price": 38.2,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2024-11",
+          "price": 38.2,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2024-12",
+          "price": 37.1,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2025-01",
+          "price": 37.1,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2025-02",
+          "price": 37.1,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2025-03",
+          "price": 34.6,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2025-04",
+          "price": 34.6,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2025-05",
+          "price": 34.6,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2025-06",
+          "price": 33.8,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2025-07",
+          "price": 33.8,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2025-08",
+          "price": 33.8,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2025-09",
+          "price": 28.95,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2025-10",
+          "price": 28.95,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2025-11",
+          "price": 28.95,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2025-12",
+          "price": 34.8,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2026-01",
+          "price": 34.8,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2026-02",
+          "price": 34.8,
+          "intrinsic_value": 222.6
+        },
+        {
+          "date": "2026-03",
+          "price": 29.3,
+          "intrinsic_value": 222.6
+        }
+      ],
+      "company_details": {
+        "stock_id": "4523",
+        "full_name": "永彰科技股份有限公司",
+        "ticker": "4523.TWO",
+        "exchange": "TPEX",
+        "sector": "05",
+        "report_date": "2026-03-31",
+        "shares_outstanding": 64949000.0,
+        "market_cap": 1903005650.4478455,
+        "market_cap_display": "$1.9B",
+        "close_price": 29.3,
+        "week52_high": 40.1,
+        "week52_low": 26.85,
+        "pe_ratio": 1.36,
+        "pb_ratio": 0.9,
+        "dividend_yield": 8.75
+      },
+      "valuation_details": {
+        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+        "normalized_eps": 22.26,
+        "latest_annualized_eps": 22.26,
+        "defensive_pe_ratio": 10.0,
+        "normalized_value": 222.6,
+        "normalized_discount": 86.84,
+        "pe_ratio": 1.36,
+        "pb_ratio": 0.9,
+        "dividend_yield": 8.75,
+        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+        "current_assets": 1778155.0,
+        "total_liabilities": 931102.0,
+        "shares_outstanding": 64949000.0,
+        "ncav_per_share": 0.01,
+        "fcf": null,
+        "fcf_yield": null
+      }
     },
     {
-      "ticker": "2317.TW",
-      "name": "鴻海精密工業股份有限公司",
-      "sector": "電子",
-      "exchange": "TWSE",
-      "close_price": 104.5,
+      "stock_id": "2718",
+      "ticker": "2718.TWO",
+      "name": "全心投資控股股份有限公司",
+      "sector": "14",
+      "exchange": "TPEX",
+      "close_price": 46.8,
       "currency": "TWD",
-      "market_cap": 1440000000000,
-      "market_cap_display": "$46.2B",
-      "week52_high": 155,
-      "week52_low": 88.5,
-      "ncav_per_share": 82.1,
-      "fcf_yield": 8.4,
-      "normalized_value": 165.2,
-      "margin_of_safety": 36.7,
-      "margin_of_safety_label": "+36.7% 安全邊際",
+      "market_cap": 4098556733.1848145,
+      "market_cap_display": "$4.1B",
+      "week52_high": 68.5,
+      "week52_low": 43.25,
+      "ncav_per_share": 0.04,
+      "fcf_yield": null,
+      "normalized_value": 169.4,
+      "margin_of_safety": 72.37,
+      "margin_of_safety_label": "+72.4% 安全邊際",
       "is_contrarian": true,
-      "contrarian_drop_pct": -32.6,
-      "risk_tags": ["穩定自由現金流", "高流動性"],
+      "contrarian_drop_pct": -31.68,
+      "risk_tags": [
+        "高流動性",
+        "絕佳逆向機會"
+      ],
       "health_checks": [
-        { "label": "流動比率 > 120%", "passed": true, "value": "142.4%" },
-        { "label": "營運現金流連 3 年正值", "passed": true, "value": "NT$ 1.2T" },
-        { "label": "負債權益比 < 40%", "passed": false, "value": "42.1%" },
-        { "label": "利息保障倍數 > 5x", "passed": true, "value": "28.4x" }
+        {
+          "label": "流動比率 >= 150%",
+          "passed": true,
+          "value": "456.5%"
+        },
+        {
+          "label": "營運現金流連 3 年正值",
+          "passed": false,
+          "value": "N/A"
+        },
+        {
+          "label": "負債權益比 <= 200%",
+          "passed": true,
+          "value": "26.1%"
+        },
+        {
+          "label": "利息保障倍數 > 5x",
+          "passed": false,
+          "value": "N/A"
+        }
       ],
       "price_history": [
-        { "date": "2024-01", "price": 118, "intrinsic_value": 154 },
-        { "date": "2024-04", "price": 128, "intrinsic_value": 157 },
-        { "date": "2024-07", "price": 136, "intrinsic_value": 160 },
-        { "date": "2024-10", "price": 121, "intrinsic_value": 161 },
-        { "date": "2025-01", "price": 112, "intrinsic_value": 162 },
-        { "date": "2025-04", "price": 98, "intrinsic_value": 163 },
-        { "date": "2025-07", "price": 101, "intrinsic_value": 164 },
-        { "date": "2025-10", "price": 104.5, "intrinsic_value": 165.2 }
-      ]
+        {
+          "date": "2021-03",
+          "price": 28.05,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2021-06",
+          "price": 28.05,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2021-09",
+          "price": 30.3,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2021-12",
+          "price": 35.0,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2022-03",
+          "price": 33.3,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2022-06",
+          "price": 34.0,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2022-09",
+          "price": 34.2,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2022-12",
+          "price": 35.2,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2023-03",
+          "price": 47.45,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2023-06",
+          "price": 46.0,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2023-09",
+          "price": 50.1,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2023-12",
+          "price": 72.9,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2024-01",
+          "price": 72.9,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2024-03",
+          "price": 91.7,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2024-04",
+          "price": 91.7,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2024-06",
+          "price": 124.5,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2024-07",
+          "price": 124.5,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2024-09",
+          "price": 92.4,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2024-10",
+          "price": 92.4,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2024-12",
+          "price": 81.2,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2025-01",
+          "price": 81.2,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2025-03",
+          "price": 51.6,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2025-04",
+          "price": 51.6,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2025-06",
+          "price": 54.7,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2025-07",
+          "price": 54.7,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2025-09",
+          "price": 57.1,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2025-10",
+          "price": 57.1,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2025-12",
+          "price": 50.1,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2026-01",
+          "price": 50.1,
+          "intrinsic_value": 169.4
+        },
+        {
+          "date": "2026-03",
+          "price": 46.8,
+          "intrinsic_value": 169.4
+        }
+      ],
+      "company_details": {
+        "stock_id": "2718",
+        "full_name": "全心投資控股股份有限公司",
+        "ticker": "2718.TWO",
+        "exchange": "TPEX",
+        "sector": "14",
+        "report_date": "2026-03-31",
+        "shares_outstanding": 87576000.0,
+        "market_cap": 4098556733.1848145,
+        "market_cap_display": "$4.1B",
+        "close_price": 46.8,
+        "week52_high": 68.5,
+        "week52_low": 43.25,
+        "pe_ratio": 2.82,
+        "pb_ratio": 0.66,
+        "dividend_yield": 6.32
+      },
+      "valuation_details": {
+        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+        "normalized_eps": 16.94,
+        "latest_annualized_eps": 16.94,
+        "defensive_pe_ratio": 10.0,
+        "normalized_value": 169.4,
+        "normalized_discount": 72.37,
+        "pe_ratio": 2.82,
+        "pb_ratio": 0.66,
+        "dividend_yield": 6.32,
+        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+        "current_assets": 5268823.0,
+        "total_liabilities": 1635557.0,
+        "shares_outstanding": 87576000.0,
+        "ncav_per_share": 0.04,
+        "fcf": null,
+        "fcf_yield": null
+      }
     },
     {
-      "ticker": "2882.TW",
-      "name": "國泰金融控股股份有限公司",
-      "sector": "金融",
+      "stock_id": "2102",
+      "ticker": "2102.TW",
+      "name": "泰豐輪胎股份有限公司",
+      "sector": "11",
       "exchange": "TWSE",
-      "close_price": 55.1,
+      "close_price": 19.55,
       "currency": "TWD",
-      "market_cap": 832000000000,
-      "market_cap_display": "$26.6B",
-      "week52_high": 63.7,
-      "week52_low": 46.5,
-      "ncav_per_share": 61.3,
-      "fcf_yield": 7.6,
-      "normalized_value": 72.4,
-      "margin_of_safety": 21.4,
-      "margin_of_safety_label": "+21.4% 安全邊際",
+      "market_cap": 9253585635.728474,
+      "market_cap_display": "$9.3B",
+      "week52_high": 22.25,
+      "week52_low": 14.6,
+      "ncav_per_share": 0.0,
+      "fcf_yield": null,
+      "normalized_value": 62.8,
+      "margin_of_safety": 68.87,
+      "margin_of_safety_label": "+68.9% 安全邊際",
       "is_contrarian": false,
-      "contrarian_drop_pct": -10.9,
-      "risk_tags": ["資本適足率穩健", "利率敏感風險"],
+      "contrarian_drop_pct": -12.13,
+      "risk_tags": [
+        "高流動性"
+      ],
       "health_checks": [
-        { "label": "流動比率 > 120%", "passed": true, "value": "136.1%" },
-        { "label": "營運現金流連 3 年正值", "passed": true, "value": "NT$ 268B" },
-        { "label": "負債權益比 < 40%", "passed": false, "value": "44.5%" },
-        { "label": "利息保障倍數 > 5x", "passed": true, "value": "11.7x" }
+        {
+          "label": "流動比率 >= 150%",
+          "passed": true,
+          "value": "1077.2%"
+        },
+        {
+          "label": "營運現金流連 3 年正值",
+          "passed": false,
+          "value": "N/A"
+        },
+        {
+          "label": "負債權益比 <= 200%",
+          "passed": true,
+          "value": "27.3%"
+        },
+        {
+          "label": "利息保障倍數 > 5x",
+          "passed": false,
+          "value": "N/A"
+        }
       ],
       "price_history": [
-        { "date": "2024-01", "price": 49.2, "intrinsic_value": 68.4 },
-        { "date": "2024-04", "price": 52.6, "intrinsic_value": 69.1 },
-        { "date": "2024-07", "price": 57.8, "intrinsic_value": 70.2 },
-        { "date": "2024-10", "price": 53.3, "intrinsic_value": 70.8 },
-        { "date": "2025-01", "price": 51.6, "intrinsic_value": 71.3 },
-        { "date": "2025-04", "price": 48.7, "intrinsic_value": 71.7 },
-        { "date": "2025-07", "price": 50.5, "intrinsic_value": 72.1 },
-        { "date": "2025-10", "price": 55.1, "intrinsic_value": 72.4 }
-      ]
+        {
+          "date": "2021-03",
+          "price": 27.2,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2021-05",
+          "price": 27.2,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2021-06",
+          "price": 28.1,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2021-08",
+          "price": 28.1,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2021-09",
+          "price": 26.15,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2021-11",
+          "price": 26.15,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2021-12",
+          "price": 27.25,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2022-02",
+          "price": 27.25,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2022-03",
+          "price": 24.5,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2022-05",
+          "price": 24.5,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2022-06",
+          "price": 21.45,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2022-08",
+          "price": 21.45,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2022-09",
+          "price": 21.45,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2022-11",
+          "price": 21.45,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2022-12",
+          "price": 21.7,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2023-02",
+          "price": 21.7,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2023-03",
+          "price": 20.5,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2023-05",
+          "price": 20.5,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2023-06",
+          "price": 17.45,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2023-08",
+          "price": 17.45,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2023-09",
+          "price": 18.35,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2023-11",
+          "price": 18.35,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2023-12",
+          "price": 18.6,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2024-02",
+          "price": 18.6,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2024-03",
+          "price": 21.25,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2024-05",
+          "price": 21.25,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2024-06",
+          "price": 21.75,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2024-08",
+          "price": 21.75,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2024-09",
+          "price": 21.75,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2024-11",
+          "price": 21.75,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2024-12",
+          "price": 18.55,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2025-02",
+          "price": 18.55,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2025-03",
+          "price": 20.65,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2025-05",
+          "price": 20.65,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2025-06",
+          "price": 20.2,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2025-08",
+          "price": 20.2,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2025-09",
+          "price": 19.85,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2025-11",
+          "price": 19.85,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2025-12",
+          "price": 20.85,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2026-02",
+          "price": 20.85,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2026-03",
+          "price": 19.55,
+          "intrinsic_value": 62.8
+        },
+        {
+          "date": "2026-03",
+          "price": 19.55,
+          "intrinsic_value": 62.8
+        }
+      ],
+      "company_details": {
+        "stock_id": "2102",
+        "full_name": "泰豐輪胎股份有限公司",
+        "ticker": "2102.TW",
+        "exchange": "TWSE",
+        "sector": "11",
+        "report_date": "2026-03-31",
+        "shares_outstanding": 473329207.0,
+        "market_cap": 9253585635.728474,
+        "market_cap_display": "$9.3B",
+        "close_price": 19.55,
+        "week52_high": 22.25,
+        "week52_low": 14.6,
+        "pe_ratio": 3.07,
+        "pb_ratio": 0.92,
+        "dividend_yield": null
+      },
+      "valuation_details": {
+        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+        "normalized_eps": 6.28,
+        "latest_annualized_eps": 6.28,
+        "defensive_pe_ratio": 10.0,
+        "normalized_value": 62.8,
+        "normalized_discount": 68.87,
+        "pe_ratio": 3.07,
+        "pb_ratio": 0.92,
+        "dividend_yield": null,
+        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+        "current_assets": 3443464.0,
+        "total_liabilities": 2637644.0,
+        "shares_outstanding": 473329207.0,
+        "ncav_per_share": 0.0,
+        "fcf": null,
+        "fcf_yield": null
+      }
     },
     {
-      "ticker": "1303.TW",
-      "name": "南亞塑膠工業股份有限公司",
-      "sector": "傳產",
+      "stock_id": "3708",
+      "ticker": "3708.TW",
+      "name": "上緯國際投資控股股份有限公司",
+      "sector": "35",
       "exchange": "TWSE",
-      "close_price": 68.4,
+      "close_price": 119.0,
       "currency": "TWD",
-      "market_cap": 542000000000,
-      "market_cap_display": "$17.3B",
-      "week52_high": 82.1,
-      "week52_low": 61.2,
-      "ncav_per_share": 75.8,
-      "fcf_yield": 9.2,
-      "normalized_value": 92.6,
-      "margin_of_safety": 26.1,
-      "margin_of_safety_label": "+26.1% 安全邊際",
+      "market_cap": 11574795967.0,
+      "market_cap_display": "$11.6B",
+      "week52_high": 155.5,
+      "week52_low": 55.5,
+      "ncav_per_share": 0.04,
+      "fcf_yield": null,
+      "normalized_value": 355.7,
+      "margin_of_safety": 66.54,
+      "margin_of_safety_label": "+66.5% 安全邊際",
+      "is_contrarian": false,
+      "contrarian_drop_pct": -23.47,
+      "risk_tags": [
+        "高流動性"
+      ],
+      "health_checks": [
+        {
+          "label": "流動比率 >= 150%",
+          "passed": true,
+          "value": "256.0%"
+        },
+        {
+          "label": "營運現金流連 3 年正值",
+          "passed": false,
+          "value": "N/A"
+        },
+        {
+          "label": "負債權益比 <= 200%",
+          "passed": true,
+          "value": "22.7%"
+        },
+        {
+          "label": "利息保障倍數 > 5x",
+          "passed": false,
+          "value": "N/A"
+        }
+      ],
+      "price_history": [
+        {
+          "date": "2021-03",
+          "price": 117.5,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2021-06",
+          "price": 91.5,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2021-09",
+          "price": 88.2,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2021-12",
+          "price": 91.9,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2022-03",
+          "price": 131.0,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2022-06",
+          "price": 102.0,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2022-08",
+          "price": 102.0,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2022-09",
+          "price": 98.2,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2022-11",
+          "price": 98.2,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2022-12",
+          "price": 109.5,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2023-02",
+          "price": 109.5,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2023-03",
+          "price": 94.6,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2023-05",
+          "price": 94.6,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2023-06",
+          "price": 91.7,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2023-08",
+          "price": 91.7,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2023-09",
+          "price": 96.6,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2023-11",
+          "price": 96.6,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2023-12",
+          "price": 115.5,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2024-02",
+          "price": 115.5,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2024-03",
+          "price": 128.0,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2024-05",
+          "price": 128.0,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2024-06",
+          "price": 112.5,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2024-08",
+          "price": 112.5,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2024-09",
+          "price": 95.0,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2024-11",
+          "price": 95.0,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2024-12",
+          "price": 86.5,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2025-02",
+          "price": 86.5,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2025-03",
+          "price": 81.9,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2025-05",
+          "price": 81.9,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2025-06",
+          "price": 144.0,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2025-08",
+          "price": 144.0,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2025-09",
+          "price": 108.0,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2025-11",
+          "price": 108.0,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2025-12",
+          "price": 121.5,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2026-02",
+          "price": 121.5,
+          "intrinsic_value": 355.7
+        },
+        {
+          "date": "2026-03",
+          "price": 119.0,
+          "intrinsic_value": 355.7
+        }
+      ],
+      "company_details": {
+        "stock_id": "3708",
+        "full_name": "上緯國際投資控股股份有限公司",
+        "ticker": "3708.TW",
+        "exchange": "TWSE",
+        "sector": "35",
+        "report_date": "2026-03-31",
+        "shares_outstanding": 97267193.0,
+        "market_cap": 11574795967.0,
+        "market_cap_display": "$11.6B",
+        "close_price": 119.0,
+        "week52_high": 155.5,
+        "week52_low": 55.5,
+        "pe_ratio": 3.38,
+        "pb_ratio": 0.84,
+        "dividend_yield": 4.74
+      },
+      "valuation_details": {
+        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+        "normalized_eps": 35.57,
+        "latest_annualized_eps": 35.57,
+        "defensive_pe_ratio": 10.0,
+        "normalized_value": 355.7,
+        "normalized_discount": 66.54,
+        "pe_ratio": 3.38,
+        "pb_ratio": 0.84,
+        "dividend_yield": 4.74,
+        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+        "current_assets": 7553968.0,
+        "total_liabilities": 3463345.0,
+        "shares_outstanding": 97267193.0,
+        "ncav_per_share": 0.04,
+        "fcf": null,
+        "fcf_yield": null
+      }
+    },
+    {
+      "stock_id": "3609",
+      "ticker": "3609.TWO",
+      "name": "三一東林科技股份有限公司",
+      "sector": "28",
+      "exchange": "TPEX",
+      "close_price": 27.2,
+      "currency": "TWD",
+      "market_cap": 1045007355.7116661,
+      "market_cap_display": "$1.0B",
+      "week52_high": 53.4,
+      "week52_low": 27.2,
+      "ncav_per_share": 0.01,
+      "fcf_yield": null,
+      "normalized_value": 64.2,
+      "margin_of_safety": 57.63,
+      "margin_of_safety_label": "+57.6% 安全邊際",
       "is_contrarian": true,
-      "contrarian_drop_pct": -24.8,
-      "risk_tags": ["高流動性", "週期性風險"],
+      "contrarian_drop_pct": -49.06,
+      "risk_tags": [
+        "高流動性",
+        "絕佳逆向機會"
+      ],
       "health_checks": [
-        { "label": "流動比率 > 120%", "passed": true, "value": "147.9%" },
-        { "label": "營運現金流連 3 年正值", "passed": true, "value": "NT$ 192B" },
-        { "label": "負債權益比 < 40%", "passed": true, "value": "31.4%" },
-        { "label": "利息保障倍數 > 5x", "passed": true, "value": "15.2x" }
+        {
+          "label": "流動比率 >= 150%",
+          "passed": true,
+          "value": "177.0%"
+        },
+        {
+          "label": "營運現金流連 3 年正值",
+          "passed": false,
+          "value": "N/A"
+        },
+        {
+          "label": "負債權益比 <= 200%",
+          "passed": true,
+          "value": "97.8%"
+        },
+        {
+          "label": "利息保障倍數 > 5x",
+          "passed": false,
+          "value": "N/A"
+        }
       ],
       "price_history": [
-        { "date": "2024-01", "price": 78.2, "intrinsic_value": 95.1 },
-        { "date": "2024-04", "price": 74.5, "intrinsic_value": 94.3 },
-        { "date": "2024-07", "price": 72.1, "intrinsic_value": 93.9 },
-        { "date": "2024-10", "price": 69.3, "intrinsic_value": 93.4 },
-        { "date": "2025-01", "price": 66.8, "intrinsic_value": 93.1 },
-        { "date": "2025-04", "price": 64.7, "intrinsic_value": 92.9 },
-        { "date": "2025-07", "price": 65.9, "intrinsic_value": 92.7 },
-        { "date": "2025-10", "price": 68.4, "intrinsic_value": 92.6 }
-      ]
+        {
+          "date": "2021-03",
+          "price": 31.35,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2021-06",
+          "price": 44.2,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2021-09",
+          "price": 51.1,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2021-12",
+          "price": 60.9,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2022-01",
+          "price": 60.9,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2022-03",
+          "price": 54.5,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2022-04",
+          "price": 54.5,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2022-06",
+          "price": 49.7,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2022-07",
+          "price": 49.7,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2022-09",
+          "price": 45.0,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2022-10",
+          "price": 45.0,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2022-12",
+          "price": 45.5,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2023-01",
+          "price": 45.5,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2023-03",
+          "price": 46.9,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2023-04",
+          "price": 46.9,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2023-06",
+          "price": 43.05,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2023-07",
+          "price": 43.05,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2023-09",
+          "price": 36.25,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2023-10",
+          "price": 36.25,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2023-12",
+          "price": 28.7,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2024-01",
+          "price": 28.7,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2024-03",
+          "price": 48.9,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2024-04",
+          "price": 48.9,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2024-06",
+          "price": 36.5,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2024-07",
+          "price": 36.5,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2024-09",
+          "price": 34.7,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2024-10",
+          "price": 34.7,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2024-12",
+          "price": 51.9,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2025-01",
+          "price": 51.9,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2025-03",
+          "price": 41.1,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2025-04",
+          "price": 41.1,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2025-06",
+          "price": 42.5,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2025-07",
+          "price": 42.5,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2025-09",
+          "price": 45.0,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2025-10",
+          "price": 45.0,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2025-12",
+          "price": 35.1,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2026-01",
+          "price": 35.1,
+          "intrinsic_value": 64.2
+        },
+        {
+          "date": "2026-03",
+          "price": 27.2,
+          "intrinsic_value": 64.2
+        }
+      ],
+      "company_details": {
+        "stock_id": "3609",
+        "full_name": "三一東林科技股份有限公司",
+        "ticker": "3609.TWO",
+        "exchange": "TPEX",
+        "sector": "28",
+        "report_date": "2026-03-31",
+        "shares_outstanding": 38419387.0,
+        "market_cap": 1045007355.7116661,
+        "market_cap_display": "$1.0B",
+        "close_price": 27.2,
+        "week52_high": 53.4,
+        "week52_low": 27.2,
+        "pe_ratio": 4.42,
+        "pb_ratio": 2.08,
+        "dividend_yield": 0.0
+      },
+      "valuation_details": {
+        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+        "normalized_eps": 6.42,
+        "latest_annualized_eps": 6.42,
+        "defensive_pe_ratio": 10.0,
+        "normalized_value": 64.2,
+        "normalized_discount": 57.63,
+        "pe_ratio": 4.42,
+        "pb_ratio": 2.08,
+        "dividend_yield": 0.0,
+        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+        "current_assets": 723628.0,
+        "total_liabilities": 510477.0,
+        "shares_outstanding": 38419387.0,
+        "ncav_per_share": 0.01,
+        "fcf": null,
+        "fcf_yield": null
+      }
     },
     {
-      "ticker": "6472.TW",
-      "name": "保瑞藥業股份有限公司",
-      "sector": "生技",
-      "exchange": "TWSE",
-      "close_price": 714,
+      "stock_id": "4303",
+      "ticker": "4303.TWO",
+      "name": "信立化學工業股份有限公司",
+      "sector": "03",
+      "exchange": "TPEX",
+      "close_price": 54.8,
       "currency": "TWD",
-      "market_cap": 78100000000,
-      "market_cap_display": "$2.5B",
-      "week52_high": 865,
-      "week52_low": 620,
-      "ncav_per_share": 648,
-      "fcf_yield": 10.1,
-      "normalized_value": 902,
-      "margin_of_safety": 20.8,
-      "margin_of_safety_label": "+20.8% 安全邊際",
-      "is_contrarian": false,
-      "contrarian_drop_pct": -17.6,
-      "risk_tags": ["盈域洞察驗證", "研發波動風險"],
+      "market_cap": 5184371299.421871,
+      "market_cap_display": "$5.2B",
+      "week52_high": 83.5,
+      "week52_low": 46.83,
+      "ncav_per_share": 0.01,
+      "fcf_yield": null,
+      "normalized_value": 111.5,
+      "margin_of_safety": 50.85,
+      "margin_of_safety_label": "+50.9% 安全邊際",
+      "is_contrarian": true,
+      "contrarian_drop_pct": -34.37,
+      "risk_tags": [
+        "高流動性",
+        "絕佳逆向機會"
+      ],
       "health_checks": [
-        { "label": "流動比率 > 120%", "passed": true, "value": "129.5%" },
-        { "label": "營運現金流連 3 年正值", "passed": true, "value": "NT$ 18.4B" },
-        { "label": "負債權益比 < 40%", "passed": true, "value": "36.8%" },
-        { "label": "利息保障倍數 > 5x", "passed": false, "value": "4.8x" }
+        {
+          "label": "流動比率 >= 150%",
+          "passed": true,
+          "value": "247.4%"
+        },
+        {
+          "label": "營運現金流連 3 年正值",
+          "passed": false,
+          "value": "N/A"
+        },
+        {
+          "label": "負債權益比 <= 200%",
+          "passed": true,
+          "value": "23.9%"
+        },
+        {
+          "label": "利息保障倍數 > 5x",
+          "passed": false,
+          "value": "N/A"
+        }
       ],
       "price_history": [
-        { "date": "2024-01", "price": 758, "intrinsic_value": 884 },
-        { "date": "2024-04", "price": 802, "intrinsic_value": 891 },
-        { "date": "2024-07", "price": 824, "intrinsic_value": 896 },
-        { "date": "2024-10", "price": 771, "intrinsic_value": 898 },
-        { "date": "2025-01", "price": 736, "intrinsic_value": 899 },
-        { "date": "2025-04", "price": 688, "intrinsic_value": 900 },
-        { "date": "2025-07", "price": 701, "intrinsic_value": 901 },
-        { "date": "2025-10", "price": 714, "intrinsic_value": 902 }
-      ]
+        {
+          "date": "2021-03",
+          "price": 15.04,
+          "intrinsic_value": 111.5
+        },
+        {
+          "date": "2021-06",
+          "price": 13.42,
+          "intrinsic_value": 111.5
+        },
+        {
+          "date": "2021-09",
+          "price": 23.96,
+          "intrinsic_value": 111.5
+        },
+        {
+          "date": "2021-12",
+          "price": 20.33,
+          "intrinsic_value": 111.5
+        },
+        {
+          "date": "2022-03",
+          "price": 22.29,
+          "intrinsic_value": 111.5
+        },
+        {
+          "date": "2022-06",
+          "price": 17.5,
+          "intrinsic_value": 111.5
+        },
+        {
+          "date": "2022-09",
+          "price": 13.62,
+          "intrinsic_value": 111.5
+        },
+        {
+          "date": "2022-12",
+          "price": 14.62,
+          "intrinsic_value": 111.5
+        },
+        {
+          "date": "2023-03",
+          "price": 15.42,
+          "intrinsic_value": 111.5
+        },
+        {
+          "date": "2023-06",
+          "price": 15.42,
+          "intrinsic_value": 111.5
+        },
+        {
+          "date": "2023-09",
+          "price": 16.33,
+          "intrinsic_value": 111.5
+        },
+        {
+          "date": "2023-12",
+          "price": 38.54,
+          "intrinsic_value": 111.5
+        },
+        {
+          "date": "2024-03",
+          "price": 40.21,
+          "intrinsic_value": 111.5
+        },
+        {
+          "date": "2024-06",
+          "price": 44.33,
+          "intrinsic_value": 111.5
+        },
+        {
+          "date": "2024-09",
+          "price": 42.33,
+          "intrinsic_value": 111.5
+        },
+        {
+          "date": "2024-12",
+          "price": 51.92,
+          "intrinsic_value": 111.5
+        },
+        {
+          "date": "2025-03",
+          "price": 67.17,
+          "intrinsic_value": 111.5
+        },
+        {
+          "date": "2025-06",
+          "price": 67.8,
+          "intrinsic_value": 111.5
+        },
+        {
+          "date": "2025-09",
+          "price": 66.3,
+          "intrinsic_value": 111.5
+        },
+        {
+          "date": "2025-12",
+          "price": 56.4,
+          "intrinsic_value": 111.5
+        },
+        {
+          "date": "2026-03",
+          "price": 54.8,
+          "intrinsic_value": 111.5
+        }
+      ],
+      "company_details": {
+        "stock_id": "4303",
+        "full_name": "信立化學工業股份有限公司",
+        "ticker": "4303.TWO",
+        "exchange": "TPEX",
+        "sector": "03",
+        "report_date": "2026-03-31",
+        "shares_outstanding": 94605317.0,
+        "market_cap": 5184371299.421871,
+        "market_cap_display": "$5.2B",
+        "close_price": 54.8,
+        "week52_high": 83.5,
+        "week52_low": 46.83,
+        "pe_ratio": 5.07,
+        "pb_ratio": 1.53,
+        "dividend_yield": 8.85
+      },
+      "valuation_details": {
+        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+        "normalized_eps": 11.15,
+        "latest_annualized_eps": 11.15,
+        "defensive_pe_ratio": 10.0,
+        "normalized_value": 111.5,
+        "normalized_discount": 50.85,
+        "pe_ratio": 5.07,
+        "pb_ratio": 1.53,
+        "dividend_yield": 8.85,
+        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+        "current_assets": 1613908.0,
+        "total_liabilities": 835073.0,
+        "shares_outstanding": 94605317.0,
+        "ncav_per_share": 0.01,
+        "fcf": null,
+        "fcf_yield": null
+      }
+    },
+    {
+      "stock_id": "2915",
+      "ticker": "2915.TW",
+      "name": "潤泰全球股份有限公司",
+      "sector": "18",
+      "exchange": "TWSE",
+      "close_price": 46.85,
+      "currency": "TWD",
+      "market_cap": 51737332783.14328,
+      "market_cap_display": "$51.7B",
+      "week52_high": 60.3,
+      "week52_low": 46.0,
+      "ncav_per_share": -0.01,
+      "fcf_yield": null,
+      "normalized_value": 92.9,
+      "margin_of_safety": 49.57,
+      "margin_of_safety_label": "+49.6% 安全邊際",
+      "is_contrarian": false,
+      "contrarian_drop_pct": -22.31,
+      "risk_tags": [
+        "高流動性"
+      ],
+      "health_checks": [
+        {
+          "label": "流動比率 >= 150%",
+          "passed": true,
+          "value": "416.7%"
+        },
+        {
+          "label": "營運現金流連 3 年正值",
+          "passed": false,
+          "value": "N/A"
+        },
+        {
+          "label": "負債權益比 <= 200%",
+          "passed": true,
+          "value": "12.9%"
+        },
+        {
+          "label": "利息保障倍數 > 5x",
+          "passed": false,
+          "value": "N/A"
+        }
+      ],
+      "price_history": [
+        {
+          "date": "2021-03",
+          "price": 62.04,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2021-06",
+          "price": 83.07,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2021-09",
+          "price": 97.29,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2021-10",
+          "price": 97.29,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2021-12",
+          "price": 111.89,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2022-01",
+          "price": 111.89,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2022-03",
+          "price": 82.8,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2022-04",
+          "price": 82.8,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2022-06",
+          "price": 63.63,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2022-07",
+          "price": 63.63,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2022-09",
+          "price": 66.3,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2022-10",
+          "price": 66.3,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2022-12",
+          "price": 67.6,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2023-01",
+          "price": 67.6,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2023-03",
+          "price": 57.0,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2023-04",
+          "price": 57.0,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2023-06",
+          "price": 62.3,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2023-07",
+          "price": 62.3,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2023-09",
+          "price": 63.0,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2023-10",
+          "price": 63.0,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2023-12",
+          "price": 59.2,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2024-01",
+          "price": 59.2,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2024-03",
+          "price": 68.3,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2024-04",
+          "price": 68.3,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2024-06",
+          "price": 81.3,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2024-07",
+          "price": 81.3,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2024-09",
+          "price": 77.4,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2024-10",
+          "price": 77.4,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2024-12",
+          "price": 69.3,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2025-01",
+          "price": 69.3,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2025-03",
+          "price": 50.5,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2025-04",
+          "price": 50.5,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2025-06",
+          "price": 54.1,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2025-07",
+          "price": 54.1,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2025-09",
+          "price": 54.8,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2025-10",
+          "price": 54.8,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2025-12",
+          "price": 53.2,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2026-01",
+          "price": 53.2,
+          "intrinsic_value": 92.9
+        },
+        {
+          "date": "2026-03",
+          "price": 46.85,
+          "intrinsic_value": 92.9
+        }
+      ],
+      "company_details": {
+        "stock_id": "2915",
+        "full_name": "潤泰全球股份有限公司",
+        "ticker": "2915.TW",
+        "exchange": "TWSE",
+        "sector": "18",
+        "report_date": "2026-03-31",
+        "shares_outstanding": 1104318772.0,
+        "market_cap": 51737332783.14328,
+        "market_cap_display": "$51.7B",
+        "close_price": 46.85,
+        "week52_high": 60.3,
+        "week52_low": 46.0,
+        "pe_ratio": 5.18,
+        "pb_ratio": 0.49,
+        "dividend_yield": 4.04
+      },
+      "valuation_details": {
+        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+        "normalized_eps": 9.29,
+        "latest_annualized_eps": 9.29,
+        "defensive_pe_ratio": 10.0,
+        "normalized_value": 92.9,
+        "normalized_discount": 49.57,
+        "pe_ratio": 5.18,
+        "pb_ratio": 0.49,
+        "dividend_yield": 4.04,
+        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+        "current_assets": 5600366.0,
+        "total_liabilities": 13262076.0,
+        "shares_outstanding": 1104318772.0,
+        "ncav_per_share": -0.01,
+        "fcf": null,
+        "fcf_yield": null
+      }
+    },
+    {
+      "stock_id": "6596",
+      "ticker": "6596.TWO",
+      "name": "寬宏藝術經紀股份有限公司",
+      "sector": "32",
+      "exchange": "TPEX",
+      "close_price": 100.0,
+      "currency": "TWD",
+      "market_cap": 3800000000.0,
+      "market_cap_display": "$3.8B",
+      "week52_high": 181.0,
+      "week52_low": 73.7,
+      "ncav_per_share": 0.02,
+      "fcf_yield": null,
+      "normalized_value": 188.3,
+      "margin_of_safety": 46.89,
+      "margin_of_safety_label": "+46.9% 安全邊際",
+      "is_contrarian": true,
+      "contrarian_drop_pct": -44.75,
+      "risk_tags": [
+        "高流動性",
+        "絕佳逆向機會"
+      ],
+      "health_checks": [
+        {
+          "label": "流動比率 >= 150%",
+          "passed": true,
+          "value": "165.6%"
+        },
+        {
+          "label": "營運現金流連 3 年正值",
+          "passed": false,
+          "value": "N/A"
+        },
+        {
+          "label": "負債權益比 <= 200%",
+          "passed": true,
+          "value": "82.8%"
+        },
+        {
+          "label": "利息保障倍數 > 5x",
+          "passed": false,
+          "value": "N/A"
+        }
+      ],
+      "price_history": [
+        {
+          "date": "2021-03",
+          "price": 50.02,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2021-06",
+          "price": 47.27,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2021-09",
+          "price": 48.35,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2021-12",
+          "price": 48.25,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2022-03",
+          "price": 45.05,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2022-06",
+          "price": 45.69,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2022-09",
+          "price": 41.6,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2022-12",
+          "price": 45.15,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2023-03",
+          "price": 51.3,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2023-06",
+          "price": 50.71,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2023-09",
+          "price": 54.2,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2023-10",
+          "price": 54.2,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2023-12",
+          "price": 52.5,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2024-01",
+          "price": 52.5,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2024-03",
+          "price": 72.3,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2024-04",
+          "price": 72.3,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2024-06",
+          "price": 77.5,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2024-07",
+          "price": 77.5,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2024-09",
+          "price": 73.7,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2024-10",
+          "price": 73.7,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2024-12",
+          "price": 90.2,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2025-01",
+          "price": 90.2,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2025-03",
+          "price": 126.0,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2025-04",
+          "price": 126.0,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2025-06",
+          "price": 171.0,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2025-07",
+          "price": 171.0,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2025-09",
+          "price": 140.0,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2025-10",
+          "price": 140.0,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2025-12",
+          "price": 144.5,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2026-01",
+          "price": 144.5,
+          "intrinsic_value": 188.3
+        },
+        {
+          "date": "2026-03",
+          "price": 100.0,
+          "intrinsic_value": 188.3
+        }
+      ],
+      "company_details": {
+        "stock_id": "6596",
+        "full_name": "寬宏藝術經紀股份有限公司",
+        "ticker": "6596.TWO",
+        "exchange": "TPEX",
+        "sector": "32",
+        "report_date": "2026-03-31",
+        "shares_outstanding": 38000000.0,
+        "market_cap": 3800000000.0,
+        "market_cap_display": "$3.8B",
+        "close_price": 100.0,
+        "week52_high": 181.0,
+        "week52_low": 73.7,
+        "pe_ratio": 5.63,
+        "pb_ratio": 2.42,
+        "dividend_yield": 17.64
+      },
+      "valuation_details": {
+        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+        "normalized_eps": 18.83,
+        "latest_annualized_eps": 18.83,
+        "defensive_pe_ratio": 10.0,
+        "normalized_value": 188.3,
+        "normalized_discount": 46.89,
+        "pe_ratio": 5.63,
+        "pb_ratio": 2.42,
+        "dividend_yield": 17.64,
+        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+        "current_assets": 2267004.0,
+        "total_liabilities": 1376559.0,
+        "shares_outstanding": 38000000.0,
+        "ncav_per_share": 0.02,
+        "fcf": null,
+        "fcf_yield": null
+      }
+    },
+    {
+      "stock_id": "2498",
+      "ticker": "2498.TW",
+      "name": "宏達國際電子股份有限公司",
+      "sector": "27",
+      "exchange": "TWSE",
+      "close_price": 39.2,
+      "currency": "TWD",
+      "market_cap": 32772027209.03347,
+      "market_cap_display": "$32.8B",
+      "week52_high": 76.9,
+      "week52_low": 31.65,
+      "ncav_per_share": 0.0,
+      "fcf_yield": null,
+      "normalized_value": 72.1,
+      "margin_of_safety": 45.63,
+      "margin_of_safety_label": "+45.6% 安全邊際",
+      "is_contrarian": true,
+      "contrarian_drop_pct": -49.02,
+      "risk_tags": [
+        "高流動性",
+        "絕佳逆向機會"
+      ],
+      "health_checks": [
+        {
+          "label": "流動比率 >= 150%",
+          "passed": true,
+          "value": "152.5%"
+        },
+        {
+          "label": "營運現金流連 3 年正值",
+          "passed": false,
+          "value": "N/A"
+        },
+        {
+          "label": "負債權益比 <= 200%",
+          "passed": true,
+          "value": "44.6%"
+        },
+        {
+          "label": "利息保障倍數 > 5x",
+          "passed": false,
+          "value": "N/A"
+        }
+      ],
+      "price_history": [
+        {
+          "date": "2021-03",
+          "price": 37.05,
+          "intrinsic_value": 72.1
+        },
+        {
+          "date": "2021-06",
+          "price": 35.55,
+          "intrinsic_value": 72.1
+        },
+        {
+          "date": "2021-09",
+          "price": 77.5,
+          "intrinsic_value": 72.1
+        },
+        {
+          "date": "2021-12",
+          "price": 57.9,
+          "intrinsic_value": 72.1
+        },
+        {
+          "date": "2022-03",
+          "price": 50.0,
+          "intrinsic_value": 72.1
+        },
+        {
+          "date": "2022-06",
+          "price": 62.3,
+          "intrinsic_value": 72.1
+        },
+        {
+          "date": "2022-09",
+          "price": 57.6,
+          "intrinsic_value": 72.1
+        },
+        {
+          "date": "2022-12",
+          "price": 65.4,
+          "intrinsic_value": 72.1
+        },
+        {
+          "date": "2023-03",
+          "price": 61.8,
+          "intrinsic_value": 72.1
+        },
+        {
+          "date": "2023-06",
+          "price": 52.8,
+          "intrinsic_value": 72.1
+        },
+        {
+          "date": "2023-09",
+          "price": 50.2,
+          "intrinsic_value": 72.1
+        },
+        {
+          "date": "2023-12",
+          "price": 48.75,
+          "intrinsic_value": 72.1
+        },
+        {
+          "date": "2024-03",
+          "price": 43.6,
+          "intrinsic_value": 72.1
+        },
+        {
+          "date": "2024-06",
+          "price": 44.5,
+          "intrinsic_value": 72.1
+        },
+        {
+          "date": "2024-09",
+          "price": 45.1,
+          "intrinsic_value": 72.1
+        },
+        {
+          "date": "2024-12",
+          "price": 46.35,
+          "intrinsic_value": 72.1
+        },
+        {
+          "date": "2025-03",
+          "price": 38.85,
+          "intrinsic_value": 72.1
+        },
+        {
+          "date": "2025-06",
+          "price": 70.4,
+          "intrinsic_value": 72.1
+        },
+        {
+          "date": "2025-09",
+          "price": 49.95,
+          "intrinsic_value": 72.1
+        },
+        {
+          "date": "2025-12",
+          "price": 45.4,
+          "intrinsic_value": 72.1
+        },
+        {
+          "date": "2026-03",
+          "price": 39.2,
+          "intrinsic_value": 72.1
+        }
+      ],
+      "company_details": {
+        "stock_id": "2498",
+        "full_name": "宏達國際電子股份有限公司",
+        "ticker": "2498.TW",
+        "exchange": "TWSE",
+        "sector": "27",
+        "report_date": "2026-03-31",
+        "shares_outstanding": 836021086.0,
+        "market_cap": 32772027209.03347,
+        "market_cap_display": "$32.8B",
+        "close_price": 39.2,
+        "week52_high": 76.9,
+        "week52_low": 31.65,
+        "pe_ratio": 5.55,
+        "pb_ratio": 1.26,
+        "dividend_yield": null
+      },
+      "valuation_details": {
+        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+        "normalized_eps": 7.21,
+        "latest_annualized_eps": 7.21,
+        "defensive_pe_ratio": 10.0,
+        "normalized_value": 72.1,
+        "normalized_discount": 45.63,
+        "pe_ratio": 5.55,
+        "pb_ratio": 1.26,
+        "dividend_yield": null,
+        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+        "current_assets": 14429472.0,
+        "total_liabilities": 11858018.0,
+        "shares_outstanding": 836021086.0,
+        "ncav_per_share": 0.0,
+        "fcf": null,
+        "fcf_yield": null
+      }
+    },
+    {
+      "stock_id": "1608",
+      "ticker": "1608.TW",
+      "name": "華榮電線電纜股份有限公司",
+      "sector": "06",
+      "exchange": "TWSE",
+      "close_price": 31.15,
+      "currency": "TWD",
+      "market_cap": 19710894470.516064,
+      "market_cap_display": "$19.7B",
+      "week52_high": 41.9,
+      "week52_low": 18.95,
+      "ncav_per_share": 0.0,
+      "fcf_yield": null,
+      "normalized_value": 55.0,
+      "margin_of_safety": 43.36,
+      "margin_of_safety_label": "+43.4% 安全邊際",
+      "is_contrarian": false,
+      "contrarian_drop_pct": -25.66,
+      "risk_tags": [
+        "高流動性"
+      ],
+      "health_checks": [
+        {
+          "label": "流動比率 >= 150%",
+          "passed": true,
+          "value": "182.8%"
+        },
+        {
+          "label": "營運現金流連 3 年正值",
+          "passed": false,
+          "value": "N/A"
+        },
+        {
+          "label": "負債權益比 <= 200%",
+          "passed": true,
+          "value": "60.7%"
+        },
+        {
+          "label": "利息保障倍數 > 5x",
+          "passed": false,
+          "value": "N/A"
+        }
+      ],
+      "price_history": [
+        {
+          "date": "2021-03",
+          "price": 28.05,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2021-06",
+          "price": 25.2,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2021-09",
+          "price": 21.55,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2021-12",
+          "price": 21.4,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2022-01",
+          "price": 21.4,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2022-03",
+          "price": 19.1,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2022-04",
+          "price": 19.1,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2022-06",
+          "price": 15.1,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2022-07",
+          "price": 15.1,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2022-09",
+          "price": 14.8,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2022-10",
+          "price": 14.8,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2022-12",
+          "price": 15.6,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2023-01",
+          "price": 15.6,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2023-03",
+          "price": 22.9,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2023-04",
+          "price": 22.9,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2023-06",
+          "price": 20.5,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2023-07",
+          "price": 20.5,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2023-09",
+          "price": 20.05,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2023-10",
+          "price": 20.05,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2023-12",
+          "price": 22.75,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2024-01",
+          "price": 22.75,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2024-03",
+          "price": 37.9,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2024-04",
+          "price": 37.9,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2024-06",
+          "price": 33.65,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2024-07",
+          "price": 33.65,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2024-09",
+          "price": 28.6,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2024-10",
+          "price": 28.6,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2024-12",
+          "price": 29.1,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2025-01",
+          "price": 29.1,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2025-03",
+          "price": 24.1,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2025-04",
+          "price": 24.1,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2025-06",
+          "price": 30.25,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2025-07",
+          "price": 30.25,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2025-09",
+          "price": 34.6,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2025-10",
+          "price": 34.6,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2025-12",
+          "price": 36.3,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2026-01",
+          "price": 36.3,
+          "intrinsic_value": 55.0
+        },
+        {
+          "date": "2026-03",
+          "price": 31.15,
+          "intrinsic_value": 55.0
+        }
+      ],
+      "company_details": {
+        "stock_id": "1608",
+        "full_name": "華榮電線電纜股份有限公司",
+        "ticker": "1608.TW",
+        "exchange": "TWSE",
+        "sector": "06",
+        "report_date": "2026-03-31",
+        "shares_outstanding": 632773506.0,
+        "market_cap": 19710894470.516064,
+        "market_cap_display": "$19.7B",
+        "close_price": 31.15,
+        "week52_high": 41.9,
+        "week52_low": 18.95,
+        "pe_ratio": 5.77,
+        "pb_ratio": 1.41,
+        "dividend_yield": 6.3
+      },
+      "valuation_details": {
+        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+        "normalized_eps": 5.5,
+        "latest_annualized_eps": 5.5,
+        "defensive_pe_ratio": 10.0,
+        "normalized_value": 55.0,
+        "normalized_discount": 43.36,
+        "pe_ratio": 5.77,
+        "pb_ratio": 1.41,
+        "dividend_yield": 6.3,
+        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+        "current_assets": 8873080.0,
+        "total_liabilities": 5811185.0,
+        "shares_outstanding": 632773506.0,
+        "ncav_per_share": 0.0,
+        "fcf": null,
+        "fcf_yield": null
+      }
+    },
+    {
+      "stock_id": "9949",
+      "ticker": "9949.TWO",
+      "name": "琉園股份有限公司",
+      "sector": "32",
+      "exchange": "TPEX",
+      "close_price": 32.85,
+      "currency": "TWD",
+      "market_cap": 1446495808.8104248,
+      "market_cap_display": "$1.4B",
+      "week52_high": 33.0,
+      "week52_low": 16.25,
+      "ncav_per_share": 0.01,
+      "fcf_yield": null,
+      "normalized_value": 52.9,
+      "margin_of_safety": 37.9,
+      "margin_of_safety_label": "+37.9% 安全邊際",
+      "is_contrarian": false,
+      "contrarian_drop_pct": -0.45,
+      "risk_tags": [
+        "高流動性"
+      ],
+      "health_checks": [
+        {
+          "label": "流動比率 >= 150%",
+          "passed": true,
+          "value": "686.0%"
+        },
+        {
+          "label": "營運現金流連 3 年正值",
+          "passed": false,
+          "value": "N/A"
+        },
+        {
+          "label": "負債權益比 <= 200%",
+          "passed": true,
+          "value": "17.8%"
+        },
+        {
+          "label": "利息保障倍數 > 5x",
+          "passed": false,
+          "value": "N/A"
+        }
+      ],
+      "price_history": [
+        {
+          "date": "2021-03",
+          "price": 11.0,
+          "intrinsic_value": 52.9
+        },
+        {
+          "date": "2021-06",
+          "price": 10.8,
+          "intrinsic_value": 52.9
+        },
+        {
+          "date": "2021-09",
+          "price": 11.6,
+          "intrinsic_value": 52.9
+        },
+        {
+          "date": "2021-12",
+          "price": 13.0,
+          "intrinsic_value": 52.9
+        },
+        {
+          "date": "2022-03",
+          "price": 17.9,
+          "intrinsic_value": 52.9
+        },
+        {
+          "date": "2022-06",
+          "price": 19.4,
+          "intrinsic_value": 52.9
+        },
+        {
+          "date": "2022-09",
+          "price": 18.3,
+          "intrinsic_value": 52.9
+        },
+        {
+          "date": "2022-12",
+          "price": 21.7,
+          "intrinsic_value": 52.9
+        },
+        {
+          "date": "2023-03",
+          "price": 14.95,
+          "intrinsic_value": 52.9
+        },
+        {
+          "date": "2023-06",
+          "price": 12.95,
+          "intrinsic_value": 52.9
+        },
+        {
+          "date": "2023-09",
+          "price": 15.75,
+          "intrinsic_value": 52.9
+        },
+        {
+          "date": "2023-12",
+          "price": 18.3,
+          "intrinsic_value": 52.9
+        },
+        {
+          "date": "2024-03",
+          "price": 23.95,
+          "intrinsic_value": 52.9
+        },
+        {
+          "date": "2024-06",
+          "price": 23.55,
+          "intrinsic_value": 52.9
+        },
+        {
+          "date": "2024-09",
+          "price": 25.7,
+          "intrinsic_value": 52.9
+        },
+        {
+          "date": "2024-12",
+          "price": 23.35,
+          "intrinsic_value": 52.9
+        },
+        {
+          "date": "2025-03",
+          "price": 18.65,
+          "intrinsic_value": 52.9
+        },
+        {
+          "date": "2025-06",
+          "price": 17.3,
+          "intrinsic_value": 52.9
+        },
+        {
+          "date": "2025-09",
+          "price": 25.1,
+          "intrinsic_value": 52.9
+        },
+        {
+          "date": "2025-12",
+          "price": 28.25,
+          "intrinsic_value": 52.9
+        },
+        {
+          "date": "2026-03",
+          "price": 32.85,
+          "intrinsic_value": 52.9
+        }
+      ],
+      "company_details": {
+        "stock_id": "9949",
+        "full_name": "琉園股份有限公司",
+        "ticker": "9949.TWO",
+        "exchange": "TPEX",
+        "sector": "32",
+        "report_date": "2026-03-31",
+        "shares_outstanding": 44033360.0,
+        "market_cap": 1446495808.8104248,
+        "market_cap_display": "$1.4B",
+        "close_price": 32.85,
+        "week52_high": 33.0,
+        "week52_low": 16.25,
+        "pe_ratio": 5.68,
+        "pb_ratio": 2.31,
+        "dividend_yield": 7.32
+      },
+      "valuation_details": {
+        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+        "normalized_eps": 5.29,
+        "latest_annualized_eps": 5.29,
+        "defensive_pe_ratio": 10.0,
+        "normalized_value": 52.9,
+        "normalized_discount": 37.9,
+        "pe_ratio": 5.68,
+        "pb_ratio": 2.31,
+        "dividend_yield": 7.32,
+        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+        "current_assets": 553746.0,
+        "total_liabilities": 101970.0,
+        "shares_outstanding": 44033360.0,
+        "ncav_per_share": 0.01,
+        "fcf": null,
+        "fcf_yield": null
+      }
+    },
+    {
+      "stock_id": "2603",
+      "ticker": "2603.TW",
+      "name": "長榮海運股份有限公司",
+      "sector": "15",
+      "exchange": "TWSE",
+      "close_price": 199.5,
+      "currency": "TWD",
+      "market_cap": 431926077702.0,
+      "market_cap_display": "$431.9B",
+      "week52_high": 265.0,
+      "week52_low": 171.0,
+      "ncav_per_share": -0.03,
+      "fcf_yield": null,
+      "normalized_value": 316.8,
+      "margin_of_safety": 37.03,
+      "margin_of_safety_label": "+37.0% 安全邊際",
+      "is_contrarian": false,
+      "contrarian_drop_pct": -24.72,
+      "risk_tags": [
+        "高流動性"
+      ],
+      "health_checks": [
+        {
+          "label": "流動比率 >= 150%",
+          "passed": true,
+          "value": "159.7%"
+        },
+        {
+          "label": "營運現金流連 3 年正值",
+          "passed": false,
+          "value": "N/A"
+        },
+        {
+          "label": "負債權益比 <= 200%",
+          "passed": true,
+          "value": "54.6%"
+        },
+        {
+          "label": "利息保障倍數 > 5x",
+          "passed": false,
+          "value": "N/A"
+        }
+      ],
+      "price_history": [
+        {
+          "date": "2021-03",
+          "price": 246.5,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2021-06",
+          "price": 340.0,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2021-09",
+          "price": 311.25,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2021-12",
+          "price": 358.75,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2022-02",
+          "price": 358.75,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2022-03",
+          "price": 351.25,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2022-05",
+          "price": 351.25,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2022-06",
+          "price": 220.75,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2022-08",
+          "price": 220.75,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2022-09",
+          "price": 163.0,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2022-11",
+          "price": 163.0,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2022-12",
+          "price": 157.0,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2023-02",
+          "price": 157.0,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2023-03",
+          "price": 153.0,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2023-05",
+          "price": 153.0,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2023-06",
+          "price": 106.5,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2023-08",
+          "price": 106.5,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2023-09",
+          "price": 112.0,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2023-11",
+          "price": 112.0,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2023-12",
+          "price": 165.5,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2024-02",
+          "price": 165.5,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2024-03",
+          "price": 210.5,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2024-05",
+          "price": 210.5,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2024-06",
+          "price": 188.0,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2024-08",
+          "price": 188.0,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2024-09",
+          "price": 217.0,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2024-10",
+          "price": 217.0,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2024-11",
+          "price": 217.0,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2024-12",
+          "price": 216.0,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2025-01",
+          "price": 216.0,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2025-02",
+          "price": 216.0,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2025-03",
+          "price": 244.5,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2025-04",
+          "price": 244.5,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2025-05",
+          "price": 244.5,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2025-06",
+          "price": 185.5,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2025-07",
+          "price": 185.5,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2025-08",
+          "price": 185.5,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2025-09",
+          "price": 179.5,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2025-10",
+          "price": 179.5,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2025-11",
+          "price": 179.5,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2025-12",
+          "price": 197.0,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2026-01",
+          "price": 197.0,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2026-02",
+          "price": 197.0,
+          "intrinsic_value": 316.8
+        },
+        {
+          "date": "2026-03",
+          "price": 199.5,
+          "intrinsic_value": 316.8
+        }
+      ],
+      "company_details": {
+        "stock_id": "2603",
+        "full_name": "長榮海運股份有限公司",
+        "ticker": "2603.TW",
+        "exchange": "TWSE",
+        "sector": "15",
+        "report_date": "2026-03-31",
+        "shares_outstanding": 2165042996.0,
+        "market_cap": 431926077702.0,
+        "market_cap_display": "$431.9B",
+        "close_price": 199.5,
+        "week52_high": 265.0,
+        "week52_low": 171.0,
+        "pe_ratio": 6.42,
+        "pb_ratio": 0.78,
+        "dividend_yield": 7.86
+      },
+      "valuation_details": {
+        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+        "normalized_eps": 31.68,
+        "latest_annualized_eps": 31.68,
+        "defensive_pe_ratio": 10.0,
+        "normalized_value": 316.8,
+        "normalized_discount": 37.03,
+        "pe_ratio": 6.42,
+        "pb_ratio": 0.78,
+        "dividend_yield": 7.86,
+        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+        "current_assets": 233728195.0,
+        "total_liabilities": 308108445.0,
+        "shares_outstanding": 2165042996.0,
+        "ncav_per_share": -0.03,
+        "fcf": null,
+        "fcf_yield": null
+      }
+    },
+    {
+      "stock_id": "9945",
+      "ticker": "9945.TW",
+      "name": "潤泰創新國際股份有限公司",
+      "sector": "20",
+      "exchange": "TWSE",
+      "close_price": 24.85,
+      "currency": "TWD",
+      "market_cap": 70678994472.08577,
+      "market_cap_display": "$70.7B",
+      "week52_high": 36.0,
+      "week52_low": 24.5,
+      "ncav_per_share": -0.01,
+      "fcf_yield": null,
+      "normalized_value": 39.3,
+      "margin_of_safety": 36.77,
+      "margin_of_safety_label": "+36.8% 安全邊際",
+      "is_contrarian": true,
+      "contrarian_drop_pct": -30.97,
+      "risk_tags": [
+        "高流動性",
+        "絕佳逆向機會"
+      ],
+      "health_checks": [
+        {
+          "label": "流動比率 >= 150%",
+          "passed": true,
+          "value": "205.8%"
+        },
+        {
+          "label": "營運現金流連 3 年正值",
+          "passed": false,
+          "value": "N/A"
+        },
+        {
+          "label": "負債權益比 <= 200%",
+          "passed": true,
+          "value": "85.4%"
+        },
+        {
+          "label": "利息保障倍數 > 5x",
+          "passed": false,
+          "value": "N/A"
+        }
+      ],
+      "price_history": [
+        {
+          "date": "2021-03",
+          "price": 27.78,
+          "intrinsic_value": 39.3
+        },
+        {
+          "date": "2021-06",
+          "price": 36.67,
+          "intrinsic_value": 39.3
+        },
+        {
+          "date": "2021-09",
+          "price": 47.56,
+          "intrinsic_value": 39.3
+        },
+        {
+          "date": "2021-12",
+          "price": 53.04,
+          "intrinsic_value": 39.3
+        },
+        {
+          "date": "2022-03",
+          "price": 57.11,
+          "intrinsic_value": 39.3
+        },
+        {
+          "date": "2022-06",
+          "price": 46.74,
+          "intrinsic_value": 39.3
+        },
+        {
+          "date": "2022-09",
+          "price": 51.28,
+          "intrinsic_value": 39.3
+        },
+        {
+          "date": "2022-12",
+          "price": 49.39,
+          "intrinsic_value": 39.3
+        },
+        {
+          "date": "2023-03",
+          "price": 38.78,
+          "intrinsic_value": 39.3
+        },
+        {
+          "date": "2023-06",
+          "price": 40.94,
+          "intrinsic_value": 39.3
+        },
+        {
+          "date": "2023-09",
+          "price": 35.8,
+          "intrinsic_value": 39.3
+        },
+        {
+          "date": "2023-12",
+          "price": 36.35,
+          "intrinsic_value": 39.3
+        },
+        {
+          "date": "2024-03",
+          "price": 44.6,
+          "intrinsic_value": 39.3
+        },
+        {
+          "date": "2024-06",
+          "price": 49.25,
+          "intrinsic_value": 39.3
+        },
+        {
+          "date": "2024-09",
+          "price": 44.8,
+          "intrinsic_value": 39.3
+        },
+        {
+          "date": "2024-12",
+          "price": 42.5,
+          "intrinsic_value": 39.3
+        },
+        {
+          "date": "2025-03",
+          "price": 29.9,
+          "intrinsic_value": 39.3
+        },
+        {
+          "date": "2025-06",
+          "price": 30.15,
+          "intrinsic_value": 39.3
+        },
+        {
+          "date": "2025-09",
+          "price": 30.15,
+          "intrinsic_value": 39.3
+        },
+        {
+          "date": "2025-12",
+          "price": 29.5,
+          "intrinsic_value": 39.3
+        },
+        {
+          "date": "2026-03",
+          "price": 24.85,
+          "intrinsic_value": 39.3
+        }
+      ],
+      "company_details": {
+        "stock_id": "9945",
+        "full_name": "潤泰創新國際股份有限公司",
+        "ticker": "9945.TW",
+        "exchange": "TWSE",
+        "sector": "20",
+        "report_date": "2026-03-31",
+        "shares_outstanding": 2844225086.0,
+        "market_cap": 70678994472.08577,
+        "market_cap_display": "$70.7B",
+        "close_price": 24.85,
+        "week52_high": 36.0,
+        "week52_low": 24.5,
+        "pe_ratio": 6.56,
+        "pb_ratio": 0.69,
+        "dividend_yield": 4.44
+      },
+      "valuation_details": {
+        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+        "normalized_eps": 3.93,
+        "latest_annualized_eps": 3.93,
+        "defensive_pe_ratio": 10.0,
+        "normalized_value": 39.3,
+        "normalized_discount": 36.77,
+        "pe_ratio": 6.56,
+        "pb_ratio": 0.69,
+        "dividend_yield": 4.44,
+        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+        "current_assets": 57602917.0,
+        "total_liabilities": 86477477.0,
+        "shares_outstanding": 2844225086.0,
+        "ncav_per_share": -0.01,
+        "fcf": null,
+        "fcf_yield": null
+      }
+    },
+    {
+      "stock_id": "5519",
+      "ticker": "5519.TW",
+      "name": "隆大營建事業股份有限公司",
+      "sector": "14",
+      "exchange": "TWSE",
+      "close_price": 32.85,
+      "currency": "TWD",
+      "market_cap": 7200627028.531647,
+      "market_cap_display": "$7.2B",
+      "week52_high": 37.45,
+      "week52_low": 27.2,
+      "ncav_per_share": 0.02,
+      "fcf_yield": null,
+      "normalized_value": 49.6,
+      "margin_of_safety": 33.77,
+      "margin_of_safety_label": "+33.8% 安全邊際",
+      "is_contrarian": false,
+      "contrarian_drop_pct": -12.28,
+      "risk_tags": [
+        "高流動性"
+      ],
+      "health_checks": [
+        {
+          "label": "流動比率 >= 150%",
+          "passed": true,
+          "value": "384.8%"
+        },
+        {
+          "label": "營運現金流連 3 年正值",
+          "passed": false,
+          "value": "N/A"
+        },
+        {
+          "label": "負債權益比 <= 200%",
+          "passed": true,
+          "value": "137.7%"
+        },
+        {
+          "label": "利息保障倍數 > 5x",
+          "passed": false,
+          "value": "N/A"
+        }
+      ],
+      "price_history": [
+        {
+          "date": "2021-03",
+          "price": 22.05,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2021-06",
+          "price": 20.1,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2021-09",
+          "price": 20.95,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2021-12",
+          "price": 23.0,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2022-03",
+          "price": 22.1,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2022-06",
+          "price": 21.8,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2022-09",
+          "price": 22.7,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2022-11",
+          "price": 22.7,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2022-12",
+          "price": 23.35,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2023-02",
+          "price": 23.35,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2023-03",
+          "price": 24.65,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2023-05",
+          "price": 24.65,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2023-06",
+          "price": 22.45,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2023-08",
+          "price": 22.45,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2023-09",
+          "price": 29.2,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2023-11",
+          "price": 29.2,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2023-12",
+          "price": 35.0,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2024-02",
+          "price": 35.0,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2024-03",
+          "price": 43.65,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2024-05",
+          "price": 43.65,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2024-06",
+          "price": 47.6,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2024-08",
+          "price": 47.6,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2024-09",
+          "price": 35.95,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2024-11",
+          "price": 35.95,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2024-12",
+          "price": 34.15,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2025-02",
+          "price": 34.15,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2025-03",
+          "price": 35.4,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2025-05",
+          "price": 35.4,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2025-06",
+          "price": 27.75,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2025-08",
+          "price": 27.75,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2025-09",
+          "price": 32.95,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2025-11",
+          "price": 32.95,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2025-12",
+          "price": 32.35,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2026-02",
+          "price": 32.35,
+          "intrinsic_value": 49.6
+        },
+        {
+          "date": "2026-03",
+          "price": 32.85,
+          "intrinsic_value": 49.6
+        }
+      ],
+      "company_details": {
+        "stock_id": "5519",
+        "full_name": "隆大營建事業股份有限公司",
+        "ticker": "5519.TW",
+        "exchange": "TWSE",
+        "sector": "14",
+        "report_date": "2026-03-31",
+        "shares_outstanding": 219197180.0,
+        "market_cap": 7200627028.531647,
+        "market_cap_display": "$7.2B",
+        "close_price": 32.85,
+        "week52_high": 37.45,
+        "week52_low": 27.2,
+        "pe_ratio": 6.67,
+        "pb_ratio": 1.17,
+        "dividend_yield": 11.48
+      },
+      "valuation_details": {
+        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+        "normalized_eps": 4.96,
+        "latest_annualized_eps": 4.96,
+        "defensive_pe_ratio": 10.0,
+        "normalized_value": 49.6,
+        "normalized_discount": 33.77,
+        "pe_ratio": 6.67,
+        "pb_ratio": 1.17,
+        "dividend_yield": 11.48,
+        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+        "current_assets": 14029435.0,
+        "total_liabilities": 8564105.0,
+        "shares_outstanding": 219197180.0,
+        "ncav_per_share": 0.02,
+        "fcf": null,
+        "fcf_yield": null
+      }
+    },
+    {
+      "stock_id": "2323",
+      "ticker": "2323.TW",
+      "name": "中環股份有限公司",
+      "sector": "26",
+      "exchange": "TWSE",
+      "close_price": 10.65,
+      "currency": "TWD",
+      "market_cap": 11601559277.646591,
+      "market_cap_display": "$11.6B",
+      "week52_high": 13.1,
+      "week52_low": 6.67,
+      "ncav_per_share": 0.01,
+      "fcf_yield": null,
+      "normalized_value": 15.8,
+      "margin_of_safety": 32.59,
+      "margin_of_safety_label": "+32.6% 安全邊際",
+      "is_contrarian": false,
+      "contrarian_drop_pct": -18.7,
+      "risk_tags": [
+        "高流動性"
+      ],
+      "health_checks": [
+        {
+          "label": "流動比率 >= 150%",
+          "passed": true,
+          "value": "337.9%"
+        },
+        {
+          "label": "營運現金流連 3 年正值",
+          "passed": false,
+          "value": "N/A"
+        },
+        {
+          "label": "負債權益比 <= 200%",
+          "passed": true,
+          "value": "48.0%"
+        },
+        {
+          "label": "利息保障倍數 > 5x",
+          "passed": false,
+          "value": "N/A"
+        }
+      ],
+      "price_history": [
+        {
+          "date": "2021-03",
+          "price": 10.9,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2021-06",
+          "price": 10.64,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2021-09",
+          "price": 9.19,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2021-12",
+          "price": 11.49,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2022-03",
+          "price": 9.61,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2022-06",
+          "price": 8.55,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2022-09",
+          "price": 7.17,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2022-12",
+          "price": 8.03,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2023-03",
+          "price": 11.8,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2023-06",
+          "price": 12.5,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2023-09",
+          "price": 10.9,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2023-10",
+          "price": 10.9,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2023-11",
+          "price": 10.9,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2023-12",
+          "price": 10.9,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2024-01",
+          "price": 10.9,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2024-02",
+          "price": 10.9,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2024-03",
+          "price": 12.95,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2024-04",
+          "price": 12.95,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2024-05",
+          "price": 12.95,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2024-06",
+          "price": 13.25,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2024-07",
+          "price": 13.25,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2024-08",
+          "price": 13.25,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2024-09",
+          "price": 11.25,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2024-10",
+          "price": 11.25,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2024-11",
+          "price": 11.25,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2024-12",
+          "price": 10.05,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2025-01",
+          "price": 10.05,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2025-02",
+          "price": 10.05,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2025-03",
+          "price": 8.24,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2025-04",
+          "price": 8.24,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2025-05",
+          "price": 8.24,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2025-06",
+          "price": 8.97,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2025-07",
+          "price": 8.97,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2025-08",
+          "price": 8.97,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2025-09",
+          "price": 9.46,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2025-10",
+          "price": 9.46,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2025-11",
+          "price": 9.46,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2025-12",
+          "price": 11.25,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2026-01",
+          "price": 11.25,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2026-02",
+          "price": 11.25,
+          "intrinsic_value": 15.8
+        },
+        {
+          "date": "2026-03",
+          "price": 10.65,
+          "intrinsic_value": 15.8
+        }
+      ],
+      "company_details": {
+        "stock_id": "2323",
+        "full_name": "中環股份有限公司",
+        "ticker": "2323.TW",
+        "exchange": "TWSE",
+        "sector": "26",
+        "report_date": "2026-03-31",
+        "shares_outstanding": 1089348328.0,
+        "market_cap": 11601559277.646591,
+        "market_cap_display": "$11.6B",
+        "close_price": 10.65,
+        "week52_high": 13.1,
+        "week52_low": 6.67,
+        "pe_ratio": 7.06,
+        "pb_ratio": 0.63,
+        "dividend_yield": 1.79
+      },
+      "valuation_details": {
+        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+        "normalized_eps": 1.58,
+        "latest_annualized_eps": 1.58,
+        "defensive_pe_ratio": 10.0,
+        "normalized_value": 15.8,
+        "normalized_discount": 32.59,
+        "pe_ratio": 7.06,
+        "pb_ratio": 0.63,
+        "dividend_yield": 1.79,
+        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+        "current_assets": 18093228.0,
+        "total_liabilities": 9234883.0,
+        "shares_outstanding": 1089348328.0,
+        "ncav_per_share": 0.01,
+        "fcf": null,
+        "fcf_yield": null
+      }
+    },
+    {
+      "stock_id": "2528",
+      "ticker": "2528.TW",
+      "name": "皇普建設股份有限公司",
+      "sector": "14",
+      "exchange": "TWSE",
+      "close_price": 25.05,
+      "currency": "TWD",
+      "market_cap": 10872362667.214085,
+      "market_cap_display": "$10.9B",
+      "week52_high": 39.67,
+      "week52_low": 24.95,
+      "ncav_per_share": 0.02,
+      "fcf_yield": null,
+      "normalized_value": 36.5,
+      "margin_of_safety": 31.37,
+      "margin_of_safety_label": "+31.4% 安全邊際",
+      "is_contrarian": true,
+      "contrarian_drop_pct": -36.85,
+      "risk_tags": [
+        "高流動性",
+        "絕佳逆向機會"
+      ],
+      "health_checks": [
+        {
+          "label": "流動比率 >= 150%",
+          "passed": true,
+          "value": "188.6%"
+        },
+        {
+          "label": "營運現金流連 3 年正值",
+          "passed": false,
+          "value": "N/A"
+        },
+        {
+          "label": "負債權益比 <= 200%",
+          "passed": true,
+          "value": "184.7%"
+        },
+        {
+          "label": "利息保障倍數 > 5x",
+          "passed": false,
+          "value": "N/A"
+        }
+      ],
+      "price_history": [
+        {
+          "date": "2021-03",
+          "price": 21.24,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2021-06",
+          "price": 20.76,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2021-09",
+          "price": 20.52,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2021-12",
+          "price": 20.48,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2022-02",
+          "price": 20.48,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2022-03",
+          "price": 19.05,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2022-05",
+          "price": 19.05,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2022-06",
+          "price": 18.38,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2022-08",
+          "price": 18.38,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2022-09",
+          "price": 16.95,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2022-11",
+          "price": 16.95,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2022-12",
+          "price": 16.86,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2023-02",
+          "price": 16.86,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2023-03",
+          "price": 24.71,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2023-05",
+          "price": 24.71,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2023-06",
+          "price": 26.95,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2023-08",
+          "price": 26.95,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2023-09",
+          "price": 28.95,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2023-11",
+          "price": 28.95,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2023-12",
+          "price": 36.67,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2024-02",
+          "price": 36.67,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2024-03",
+          "price": 46.86,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2024-05",
+          "price": 46.86,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2024-06",
+          "price": 43.14,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2024-08",
+          "price": 43.14,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2024-09",
+          "price": 40.48,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2024-10",
+          "price": 40.48,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2024-11",
+          "price": 40.48,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2024-12",
+          "price": 46.81,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2025-01",
+          "price": 46.81,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2025-02",
+          "price": 46.81,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2025-03",
+          "price": 34.62,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2025-04",
+          "price": 34.62,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2025-05",
+          "price": 34.62,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2025-06",
+          "price": 28.25,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2025-07",
+          "price": 28.25,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2025-08",
+          "price": 28.25,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2025-09",
+          "price": 30.35,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2025-10",
+          "price": 30.35,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2025-11",
+          "price": 30.35,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2025-12",
+          "price": 28.55,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2026-01",
+          "price": 28.55,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2026-02",
+          "price": 28.55,
+          "intrinsic_value": 36.5
+        },
+        {
+          "date": "2026-03",
+          "price": 25.05,
+          "intrinsic_value": 36.5
+        }
+      ],
+      "company_details": {
+        "stock_id": "2528",
+        "full_name": "皇普建設股份有限公司",
+        "ticker": "2528.TW",
+        "exchange": "TWSE",
+        "sector": "14",
+        "report_date": "2026-03-31",
+        "shares_outstanding": 434026467.0,
+        "market_cap": 10872362667.214085,
+        "market_cap_display": "$10.9B",
+        "close_price": 25.05,
+        "week52_high": 39.67,
+        "week52_low": 24.95,
+        "pe_ratio": 7.24,
+        "pb_ratio": 1.41,
+        "dividend_yield": 11.74
+      },
+      "valuation_details": {
+        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+        "normalized_eps": 3.65,
+        "latest_annualized_eps": 3.65,
+        "defensive_pe_ratio": 10.0,
+        "normalized_value": 36.5,
+        "normalized_discount": 31.37,
+        "pe_ratio": 7.24,
+        "pb_ratio": 1.41,
+        "dividend_yield": 11.74,
+        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+        "current_assets": 21655367.0,
+        "total_liabilities": 14569687.0,
+        "shares_outstanding": 434026467.0,
+        "ncav_per_share": 0.02,
+        "fcf": null,
+        "fcf_yield": null
+      }
+    },
+    {
+      "stock_id": "2615",
+      "ticker": "2615.TW",
+      "name": "萬海航運股份有限公司",
+      "sector": "15",
+      "exchange": "TWSE",
+      "close_price": 77.1,
+      "currency": "TWD",
+      "market_cap": 216353874908.46057,
+      "market_cap_display": "$216.4B",
+      "week52_high": 133.5,
+      "week52_low": 61.1,
+      "ncav_per_share": 0.0,
+      "fcf_yield": null,
+      "normalized_value": 112.1,
+      "margin_of_safety": 31.22,
+      "margin_of_safety_label": "+31.2% 安全邊際",
+      "is_contrarian": true,
+      "contrarian_drop_pct": -42.25,
+      "risk_tags": [
+        "高流動性",
+        "絕佳逆向機會"
+      ],
+      "health_checks": [
+        {
+          "label": "流動比率 >= 150%",
+          "passed": true,
+          "value": "435.6%"
+        },
+        {
+          "label": "營運現金流連 3 年正值",
+          "passed": false,
+          "value": "N/A"
+        },
+        {
+          "label": "負債權益比 <= 200%",
+          "passed": true,
+          "value": "48.5%"
+        },
+        {
+          "label": "利息保障倍數 > 5x",
+          "passed": false,
+          "value": "N/A"
+        }
+      ],
+      "price_history": [
+        {
+          "date": "2021-03",
+          "price": 114.62,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2021-06",
+          "price": 196.05,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2021-09",
+          "price": 136.09,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2021-12",
+          "price": 162.61,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2022-02",
+          "price": 162.61,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2022-03",
+          "price": 136.52,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2022-05",
+          "price": 136.52,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2022-06",
+          "price": 86.8,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2022-08",
+          "price": 86.8,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2022-09",
+          "price": 76.1,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2022-11",
+          "price": 76.1,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2022-12",
+          "price": 79.6,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2023-02",
+          "price": 79.6,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2023-03",
+          "price": 58.0,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2023-05",
+          "price": 58.0,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2023-06",
+          "price": 45.3,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2023-08",
+          "price": 45.3,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2023-09",
+          "price": 46.7,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2023-11",
+          "price": 46.7,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2023-12",
+          "price": 50.4,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2024-02",
+          "price": 50.4,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2024-03",
+          "price": 79.7,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2024-05",
+          "price": 79.7,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2024-06",
+          "price": 82.9,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2024-08",
+          "price": 82.9,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2024-09",
+          "price": 83.0,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2024-10",
+          "price": 83.0,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2024-11",
+          "price": 83.0,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2024-12",
+          "price": 84.0,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2025-01",
+          "price": 84.0,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2025-02",
+          "price": 84.0,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2025-03",
+          "price": 108.0,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2025-04",
+          "price": 108.0,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2025-05",
+          "price": 108.0,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2025-06",
+          "price": 82.8,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2025-07",
+          "price": 82.8,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2025-08",
+          "price": 82.8,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2025-09",
+          "price": 80.6,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2025-10",
+          "price": 80.6,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2025-11",
+          "price": 80.6,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2025-12",
+          "price": 76.4,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2026-01",
+          "price": 76.4,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2026-02",
+          "price": 76.4,
+          "intrinsic_value": 112.1
+        },
+        {
+          "date": "2026-03",
+          "price": 77.1,
+          "intrinsic_value": 112.1
+        }
+      ],
+      "company_details": {
+        "stock_id": "2615",
+        "full_name": "萬海航運股份有限公司",
+        "ticker": "2615.TW",
+        "exchange": "TWSE",
+        "sector": "15",
+        "report_date": "2026-03-31",
+        "shares_outstanding": 2806146293.0,
+        "market_cap": 216353874908.46057,
+        "market_cap_display": "$216.4B",
+        "close_price": 77.1,
+        "week52_high": 133.5,
+        "week52_low": 61.1,
+        "pe_ratio": 6.98,
+        "pb_ratio": 0.8,
+        "dividend_yield": 3.84
+      },
+      "valuation_details": {
+        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+        "normalized_eps": 11.21,
+        "latest_annualized_eps": 11.21,
+        "defensive_pe_ratio": 10.0,
+        "normalized_value": 112.1,
+        "normalized_discount": 31.22,
+        "pe_ratio": 6.98,
+        "pb_ratio": 0.8,
+        "dividend_yield": 3.84,
+        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+        "current_assets": 142303955.0,
+        "total_liabilities": 133506508.0,
+        "shares_outstanding": 2806146293.0,
+        "ncav_per_share": 0.0,
+        "fcf": null,
+        "fcf_yield": null
+      }
+    },
+    {
+      "stock_id": "4763",
+      "ticker": "4763.TW",
+      "name": "濟南大自然新材料股份有限公司",
+      "sector": "21",
+      "exchange": "TWSE",
+      "close_price": 42.05,
+      "currency": "TWD",
+      "market_cap": 41593616718.84098,
+      "market_cap_display": "$41.6B",
+      "week52_high": 102.0,
+      "week52_low": 40.95,
+      "ncav_per_share": 0.02,
+      "fcf_yield": null,
+      "normalized_value": 61.0,
+      "margin_of_safety": 31.07,
+      "margin_of_safety_label": "+31.1% 安全邊際",
+      "is_contrarian": true,
+      "contrarian_drop_pct": -58.77,
+      "risk_tags": [
+        "高流動性",
+        "絕佳逆向機會"
+      ],
+      "health_checks": [
+        {
+          "label": "流動比率 >= 150%",
+          "passed": true,
+          "value": "992.0%"
+        },
+        {
+          "label": "營運現金流連 3 年正值",
+          "passed": false,
+          "value": "N/A"
+        },
+        {
+          "label": "負債權益比 <= 200%",
+          "passed": true,
+          "value": "8.9%"
+        },
+        {
+          "label": "利息保障倍數 > 5x",
+          "passed": false,
+          "value": "N/A"
+        }
+      ],
+      "price_history": [
+        {
+          "date": "2021-03",
+          "price": 7.92,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2021-06",
+          "price": 7.7,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2021-09",
+          "price": 7.41,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2021-10",
+          "price": 7.41,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2021-12",
+          "price": 7.92,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2022-01",
+          "price": 7.92,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2022-02",
+          "price": 7.92,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2022-03",
+          "price": 7.81,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2022-04",
+          "price": 7.81,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2022-05",
+          "price": 7.81,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2022-06",
+          "price": 9.55,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2022-07",
+          "price": 9.55,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2022-08",
+          "price": 9.55,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2022-09",
+          "price": 12.65,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2022-10",
+          "price": 12.65,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2022-11",
+          "price": 12.65,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2022-12",
+          "price": 25.38,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2023-01",
+          "price": 25.38,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2023-02",
+          "price": 25.38,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2023-03",
+          "price": 39.46,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2023-04",
+          "price": 39.46,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2023-05",
+          "price": 39.46,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2023-06",
+          "price": 71.35,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2023-07",
+          "price": 71.35,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2023-08",
+          "price": 71.35,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2023-09",
+          "price": 77.15,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2023-10",
+          "price": 77.15,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2023-11",
+          "price": 77.15,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2023-12",
+          "price": 84.19,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2024-01",
+          "price": 84.19,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2024-02",
+          "price": 84.19,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2024-03",
+          "price": 71.93,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2024-04",
+          "price": 71.93,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2024-05",
+          "price": 71.93,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2024-06",
+          "price": 80.1,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2024-07",
+          "price": 80.1,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2024-08",
+          "price": 80.1,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2024-09",
+          "price": 88.9,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2024-10",
+          "price": 88.9,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2024-11",
+          "price": 88.9,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2024-12",
+          "price": 92.5,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2025-01",
+          "price": 92.5,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2025-02",
+          "price": 92.5,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2025-03",
+          "price": 85.9,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2025-04",
+          "price": 85.9,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2025-05",
+          "price": 85.9,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2025-06",
+          "price": 73.0,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2025-07",
+          "price": 73.0,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2025-08",
+          "price": 73.0,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2025-09",
+          "price": 55.5,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2025-10",
+          "price": 55.5,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2025-11",
+          "price": 55.5,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2025-12",
+          "price": 47.2,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2026-01",
+          "price": 47.2,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2026-02",
+          "price": 47.2,
+          "intrinsic_value": 61.0
+        },
+        {
+          "date": "2026-03",
+          "price": 42.05,
+          "intrinsic_value": 61.0
+        }
+      ],
+      "company_details": {
+        "stock_id": "4763",
+        "full_name": "濟南大自然新材料股份有限公司",
+        "ticker": "4763.TW",
+        "exchange": "TWSE",
+        "sector": "21",
+        "report_date": "2026-03-31",
+        "shares_outstanding": 989146670.0,
+        "market_cap": 41593616718.84098,
+        "market_cap_display": "$41.6B",
+        "close_price": 42.05,
+        "week52_high": 102.0,
+        "week52_low": 40.95,
+        "pe_ratio": 7.07,
+        "pb_ratio": 2.14,
+        "dividend_yield": 7.07
+      },
+      "valuation_details": {
+        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+        "normalized_eps": 6.1,
+        "latest_annualized_eps": 6.1,
+        "defensive_pe_ratio": 10.0,
+        "normalized_value": 61.0,
+        "normalized_discount": 31.07,
+        "pe_ratio": 7.07,
+        "pb_ratio": 2.14,
+        "dividend_yield": 7.07,
+        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+        "current_assets": 17516866.0,
+        "total_liabilities": 1765770.0,
+        "shares_outstanding": 989146670.0,
+        "ncav_per_share": 0.02,
+        "fcf": null,
+        "fcf_yield": null
+      }
+    },
+    {
+      "stock_id": "9904",
+      "ticker": "9904.TW",
+      "name": "寶成工業股份有限公司",
+      "sector": "37",
+      "exchange": "TWSE",
+      "close_price": 28.3,
+      "currency": "TWD",
+      "market_cap": 83394075879.67978,
+      "market_cap_display": "$83.4B",
+      "week52_high": 35.4,
+      "week52_low": 26.2,
+      "ncav_per_share": 0.01,
+      "fcf_yield": null,
+      "normalized_value": 41.0,
+      "margin_of_safety": 30.98,
+      "margin_of_safety_label": "+31.0% 安全邊際",
+      "is_contrarian": false,
+      "contrarian_drop_pct": -20.06,
+      "risk_tags": [
+        "高流動性"
+      ],
+      "health_checks": [
+        {
+          "label": "流動比率 >= 150%",
+          "passed": true,
+          "value": "189.1%"
+        },
+        {
+          "label": "營運現金流連 3 年正值",
+          "passed": false,
+          "value": "N/A"
+        },
+        {
+          "label": "負債權益比 <= 200%",
+          "passed": true,
+          "value": "93.2%"
+        },
+        {
+          "label": "利息保障倍數 > 5x",
+          "passed": false,
+          "value": "N/A"
+        }
+      ],
+      "price_history": [
+        {
+          "date": "2021-03",
+          "price": 37.65,
+          "intrinsic_value": 41.0
+        },
+        {
+          "date": "2021-06",
+          "price": 32.95,
+          "intrinsic_value": 41.0
+        },
+        {
+          "date": "2021-09",
+          "price": 32.05,
+          "intrinsic_value": 41.0
+        },
+        {
+          "date": "2021-12",
+          "price": 32.1,
+          "intrinsic_value": 41.0
+        },
+        {
+          "date": "2022-03",
+          "price": 31.3,
+          "intrinsic_value": 41.0
+        },
+        {
+          "date": "2022-06",
+          "price": 29.0,
+          "intrinsic_value": 41.0
+        },
+        {
+          "date": "2022-09",
+          "price": 32.25,
+          "intrinsic_value": 41.0
+        },
+        {
+          "date": "2022-12",
+          "price": 33.6,
+          "intrinsic_value": 41.0
+        },
+        {
+          "date": "2023-03",
+          "price": 31.65,
+          "intrinsic_value": 41.0
+        },
+        {
+          "date": "2023-06",
+          "price": 28.6,
+          "intrinsic_value": 41.0
+        },
+        {
+          "date": "2023-09",
+          "price": 30.9,
+          "intrinsic_value": 41.0
+        },
+        {
+          "date": "2023-12",
+          "price": 30.5,
+          "intrinsic_value": 41.0
+        },
+        {
+          "date": "2024-03",
+          "price": 37.45,
+          "intrinsic_value": 41.0
+        },
+        {
+          "date": "2024-06",
+          "price": 34.75,
+          "intrinsic_value": 41.0
+        },
+        {
+          "date": "2024-09",
+          "price": 40.8,
+          "intrinsic_value": 41.0
+        },
+        {
+          "date": "2024-12",
+          "price": 38.4,
+          "intrinsic_value": 41.0
+        },
+        {
+          "date": "2025-03",
+          "price": 31.2,
+          "intrinsic_value": 41.0
+        },
+        {
+          "date": "2025-06",
+          "price": 28.85,
+          "intrinsic_value": 41.0
+        },
+        {
+          "date": "2025-09",
+          "price": 30.6,
+          "intrinsic_value": 41.0
+        },
+        {
+          "date": "2025-12",
+          "price": 31.05,
+          "intrinsic_value": 41.0
+        },
+        {
+          "date": "2026-03",
+          "price": 28.3,
+          "intrinsic_value": 41.0
+        }
+      ],
+      "company_details": {
+        "stock_id": "9904",
+        "full_name": "寶成工業股份有限公司",
+        "ticker": "9904.TW",
+        "exchange": "TWSE",
+        "sector": "37",
+        "report_date": "2026-03-31",
+        "shares_outstanding": 2946787213.0,
+        "market_cap": 83394075879.67978,
+        "market_cap_display": "$83.4B",
+        "close_price": 28.3,
+        "week52_high": 35.4,
+        "week52_low": 26.2,
+        "pe_ratio": 6.96,
+        "pb_ratio": 0.6,
+        "dividend_yield": 5.95
+      },
+      "valuation_details": {
+        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+        "normalized_eps": 4.1,
+        "latest_annualized_eps": 4.1,
+        "defensive_pe_ratio": 10.0,
+        "normalized_value": 41.0,
+        "normalized_discount": 30.98,
+        "pe_ratio": 6.96,
+        "pb_ratio": 0.6,
+        "dividend_yield": 5.95,
+        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+        "current_assets": 161076170.0,
+        "total_liabilities": 131387978.0,
+        "shares_outstanding": 2946787213.0,
+        "ncav_per_share": 0.01,
+        "fcf": null,
+        "fcf_yield": null
+      }
+    },
+    {
+      "stock_id": "5511",
+      "ticker": "5511.TWO",
+      "name": "德昌營造股份有限公司",
+      "sector": "14",
+      "exchange": "TPEX",
+      "close_price": 73.9,
+      "currency": "TWD",
+      "market_cap": 8383216173.095703,
+      "market_cap_display": "$8.4B",
+      "week52_high": 75.8,
+      "week52_low": 49.0,
+      "ncav_per_share": 0.04,
+      "fcf_yield": null,
+      "normalized_value": 106.4,
+      "margin_of_safety": 30.55,
+      "margin_of_safety_label": "+30.5% 安全邊際",
+      "is_contrarian": false,
+      "contrarian_drop_pct": -2.51,
+      "risk_tags": [
+        "高流動性"
+      ],
+      "health_checks": [
+        {
+          "label": "流動比率 >= 150%",
+          "passed": true,
+          "value": "180.6%"
+        },
+        {
+          "label": "營運現金流連 3 年正值",
+          "passed": false,
+          "value": "N/A"
+        },
+        {
+          "label": "負債權益比 <= 200%",
+          "passed": true,
+          "value": "107.3%"
+        },
+        {
+          "label": "利息保障倍數 > 5x",
+          "passed": false,
+          "value": "N/A"
+        }
+      ],
+      "price_history": [
+        {
+          "date": "2021-03",
+          "price": 30.2,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2021-06",
+          "price": 29.8,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2021-09",
+          "price": 29.7,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2021-12",
+          "price": 30.7,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2022-03",
+          "price": 30.6,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2022-06",
+          "price": 29.95,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2022-09",
+          "price": 30.2,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2022-11",
+          "price": 30.2,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2022-12",
+          "price": 31.1,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2023-02",
+          "price": 31.1,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2023-03",
+          "price": 56.2,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2023-05",
+          "price": 56.2,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2023-06",
+          "price": 72.5,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2023-08",
+          "price": 72.5,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2023-09",
+          "price": 70.5,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2023-11",
+          "price": 70.5,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2023-12",
+          "price": 76.6,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2024-02",
+          "price": 76.6,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2024-03",
+          "price": 70.7,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2024-05",
+          "price": 70.7,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2024-06",
+          "price": 60.9,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2024-08",
+          "price": 60.9,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2024-09",
+          "price": 61.8,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2024-11",
+          "price": 61.8,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2024-12",
+          "price": 65.1,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2025-02",
+          "price": 65.1,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2025-03",
+          "price": 59.1,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2025-05",
+          "price": 59.1,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2025-06",
+          "price": 60.8,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2025-08",
+          "price": 60.8,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2025-09",
+          "price": 65.6,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2025-11",
+          "price": 65.6,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2025-12",
+          "price": 66.9,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2026-02",
+          "price": 66.9,
+          "intrinsic_value": 106.4
+        },
+        {
+          "date": "2026-03",
+          "price": 73.9,
+          "intrinsic_value": 106.4
+        }
+      ],
+      "company_details": {
+        "stock_id": "5511",
+        "full_name": "德昌營造股份有限公司",
+        "ticker": "5511.TWO",
+        "exchange": "TPEX",
+        "sector": "14",
+        "report_date": "2026-03-31",
+        "shares_outstanding": 113440000.0,
+        "market_cap": 8383216173.095703,
+        "market_cap_display": "$8.4B",
+        "close_price": 73.9,
+        "week52_high": 75.8,
+        "week52_low": 49.0,
+        "pe_ratio": 7.01,
+        "pb_ratio": 1.23,
+        "dividend_yield": 7.49
+      },
+      "valuation_details": {
+        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+        "normalized_eps": 10.64,
+        "latest_annualized_eps": 10.64,
+        "defensive_pe_ratio": 10.0,
+        "normalized_value": 106.4,
+        "normalized_discount": 30.55,
+        "pe_ratio": 7.01,
+        "pb_ratio": 1.23,
+        "dividend_yield": 7.49,
+        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+        "current_assets": 11668859.0,
+        "total_liabilities": 7391503.0,
+        "shares_outstanding": 113440000.0,
+        "ncav_per_share": 0.04,
+        "fcf": null,
+        "fcf_yield": null
+      }
+    },
+    {
+      "stock_id": "6171",
+      "ticker": "6171.TWO",
+      "name": "大城地產股份有限公司",
+      "sector": "14",
+      "exchange": "TPEX",
+      "close_price": 26.6,
+      "currency": "TWD",
+      "market_cap": 2660000038.1469727,
+      "market_cap_display": "$2.7B",
+      "week52_high": 40.25,
+      "week52_low": 26.35,
+      "ncav_per_share": 0.03,
+      "fcf_yield": null,
+      "normalized_value": 38.2,
+      "margin_of_safety": 30.37,
+      "margin_of_safety_label": "+30.4% 安全邊際",
+      "is_contrarian": true,
+      "contrarian_drop_pct": -33.91,
+      "risk_tags": [
+        "高流動性",
+        "絕佳逆向機會"
+      ],
+      "health_checks": [
+        {
+          "label": "流動比率 >= 150%",
+          "passed": true,
+          "value": "241.4%"
+        },
+        {
+          "label": "營運現金流連 3 年正值",
+          "passed": false,
+          "value": "N/A"
+        },
+        {
+          "label": "負債權益比 <= 200%",
+          "passed": true,
+          "value": "70.4%"
+        },
+        {
+          "label": "利息保障倍數 > 5x",
+          "passed": false,
+          "value": "N/A"
+        }
+      ],
+      "price_history": [
+        {
+          "date": "2021-03",
+          "price": 19.97,
+          "intrinsic_value": 38.2
+        },
+        {
+          "date": "2021-06",
+          "price": 20.38,
+          "intrinsic_value": 38.2
+        },
+        {
+          "date": "2021-09",
+          "price": 24.26,
+          "intrinsic_value": 38.2
+        },
+        {
+          "date": "2021-12",
+          "price": 24.87,
+          "intrinsic_value": 38.2
+        },
+        {
+          "date": "2022-03",
+          "price": 25.43,
+          "intrinsic_value": 38.2
+        },
+        {
+          "date": "2022-06",
+          "price": 26.3,
+          "intrinsic_value": 38.2
+        },
+        {
+          "date": "2022-09",
+          "price": 24.55,
+          "intrinsic_value": 38.2
+        },
+        {
+          "date": "2022-12",
+          "price": 24.7,
+          "intrinsic_value": 38.2
+        },
+        {
+          "date": "2023-03",
+          "price": 22.0,
+          "intrinsic_value": 38.2
+        },
+        {
+          "date": "2023-06",
+          "price": 21.65,
+          "intrinsic_value": 38.2
+        },
+        {
+          "date": "2023-09",
+          "price": 24.6,
+          "intrinsic_value": 38.2
+        },
+        {
+          "date": "2023-12",
+          "price": 28.7,
+          "intrinsic_value": 38.2
+        },
+        {
+          "date": "2024-03",
+          "price": 41.45,
+          "intrinsic_value": 38.2
+        },
+        {
+          "date": "2024-06",
+          "price": 52.3,
+          "intrinsic_value": 38.2
+        },
+        {
+          "date": "2024-09",
+          "price": 41.1,
+          "intrinsic_value": 38.2
+        },
+        {
+          "date": "2024-12",
+          "price": 43.3,
+          "intrinsic_value": 38.2
+        },
+        {
+          "date": "2025-03",
+          "price": 35.8,
+          "intrinsic_value": 38.2
+        },
+        {
+          "date": "2025-06",
+          "price": 31.15,
+          "intrinsic_value": 38.2
+        },
+        {
+          "date": "2025-09",
+          "price": 28.05,
+          "intrinsic_value": 38.2
+        },
+        {
+          "date": "2025-12",
+          "price": 28.0,
+          "intrinsic_value": 38.2
+        },
+        {
+          "date": "2026-03",
+          "price": 26.6,
+          "intrinsic_value": 38.2
+        }
+      ],
+      "company_details": {
+        "stock_id": "6171",
+        "full_name": "大城地產股份有限公司",
+        "ticker": "6171.TWO",
+        "exchange": "TPEX",
+        "sector": "14",
+        "report_date": "2026-03-31",
+        "shares_outstanding": 100000000.0,
+        "market_cap": 2660000038.1469727,
+        "market_cap_display": "$2.7B",
+        "close_price": 26.6,
+        "week52_high": 40.25,
+        "week52_low": 26.35,
+        "pe_ratio": 7.15,
+        "pb_ratio": 1.08,
+        "dividend_yield": 7.33
+      },
+      "valuation_details": {
+        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+        "normalized_eps": 3.82,
+        "latest_annualized_eps": 3.82,
+        "defensive_pe_ratio": 10.0,
+        "normalized_value": 38.2,
+        "normalized_discount": 30.37,
+        "pe_ratio": 7.15,
+        "pb_ratio": 1.08,
+        "dividend_yield": 7.33,
+        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+        "current_assets": 4308998.0,
+        "total_liabilities": 1785158.0,
+        "shares_outstanding": 100000000.0,
+        "ncav_per_share": 0.03,
+        "fcf": null,
+        "fcf_yield": null
+      }
     }
   ]
 }

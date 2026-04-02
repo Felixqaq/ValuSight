@@ -1,0 +1,71 @@
+{
+  "agents": [
+    {
+      "agent_id": "a5867bf68f98e7cfa",
+      "agent_type": "oh-my-claudecode:explore",
+      "started_at": "2026-04-02T06:21:25.970Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-02T06:22:12.522Z",
+      "duration_ms": 46552
+    },
+    {
+      "agent_id": "a5c0173a3f634754a",
+      "agent_type": "oh-my-claudecode:planner",
+      "started_at": "2026-04-02T06:34:12.066Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-02T06:36:31.945Z",
+      "duration_ms": 139879
+    },
+    {
+      "agent_id": "a84d3df14cd477775",
+      "agent_type": "oh-my-claudecode:architect",
+      "started_at": "2026-04-02T06:36:45.139Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-02T06:38:27.780Z",
+      "duration_ms": 102641
+    },
+    {
+      "agent_id": "afaccddc5043c6d42",
+      "agent_type": "oh-my-claudecode:critic",
+      "started_at": "2026-04-02T06:38:49.239Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-02T06:40:42.002Z",
+      "duration_ms": 112763
+    },
+    {
+      "agent_id": "a15d5bcdf50f74e4d",
+      "agent_type": "oh-my-claudecode:planner",
+      "started_at": "2026-04-02T06:41:00.510Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-02T06:44:07.642Z",
+      "duration_ms": 187132
+    },
+    {
+      "agent_id": "a79467bbbf31ad63e",
+      "agent_type": "oh-my-claudecode:architect",
+      "started_at": "2026-04-02T06:44:20.160Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-02T06:45:11.043Z",
+      "duration_ms": 50883
+    },
+    {
+      "agent_id": "a879012cb070f62ac",
+      "agent_type": "oh-my-claudecode:critic",
+      "started_at": "2026-04-02T06:45:22.904Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-02T06:46:05.325Z",
+      "duration_ms": 42421
+    }
+  ],
+  "total_spawned": 7,
+  "total_completed": 7,
+  "total_failed": 0,
+  "last_updated": "2026-04-02T06:46:05.426Z"
+}

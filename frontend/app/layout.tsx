@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
@@ -19,6 +20,16 @@ export const metadata: Metadata = {
   description: "Institutional-grade deep value screener terminal.",
 };
 
+const themeInitScript = `
+  (() => {
+    const storageKey = "value-intel-theme";
+    const stored = window.localStorage.getItem(storageKey);
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const isDark = stored ? stored === "dark" : prefersDark;
+    document.documentElement.classList.toggle("dark", isDark);
+  })();
+`;
+
 export default async function RootLayout({
   children,
 }: Readonly<{
@@ -28,6 +39,11 @@ export default async function RootLayout({
 
   return (
     <html lang="zh-Hant" suppressHydrationWarning>
+      <head>
+        <Script id="theme-init" strategy="beforeInteractive">
+          {themeInitScript}
+        </Script>
+      </head>
       <body className="min-h-screen bg-background text-foreground">
         <Sidebar />
         <TopBar meta={data.meta} />

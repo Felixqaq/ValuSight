@@ -1,53 +1,127 @@
 from __future__ import annotations
 
 import logging
-import os
+import re
 import time
-from datetime import date, timedelta
+import warnings
 from typing import Any, Callable, Sequence
 
 import pandas as pd
 import requests
+import urllib3
 import yfinance as yf
 
 LOGGER = logging.getLogger(__name__)
 
-FINMIND_API_URL = "https://api.finmindtrade.com/api/v4/data"
+TWSE_OPENAPI_URL = "https://openapi.twse.com.tw/v1"
+TPEX_OPENAPI_URL = "https://www.tpex.org.tw/openapi/v1"
+INSECURE_OPENAPI_HOSTS = frozenset({"openapi.twse.com.tw", "www.tpex.org.tw"})
 RETRY_DELAYS_SECONDS: tuple[float, ...] = (1.0, 2.0, 4.0)
 DEFAULT_PRICE_BATCH_SIZE = 100
 DEFAULT_HISTORY_BATCH_SIZE = 50
-DEFAULT_FINANCIAL_LOOKBACK_DAYS = 365 * 6
+DEFAULT_REQUEST_TIMEOUT_SECONDS = 30
 
-CURRENT_ASSET_TYPES: tuple[str, ...] = ("CurrentAssets", "TotalCurrentAssets")
-TOTAL_LIABILITY_TYPES: tuple[str, ...] = ("TotalLiabilities", "Liabilities")
-CURRENT_LIABILITY_TYPES: tuple[str, ...] = ("CurrentLiabilities", "TotalCurrentLiabilities")
-SHAREHOLDER_EQUITY_TYPES: tuple[str, ...] = (
-    "Equity",
-    "TotalEquity",
-    "EquityAttributableToOwnersOfParent",
+COMMON_STOCK_ID_PATTERN = re.compile(r"[1-9]\d{3}")
+NULL_LIKE_STRINGS = frozenset(
+    {
+        "",
+        "-",
+        "--",
+        "---",
+        "nan",
+        "n/a",
+        "na",
+        "null",
+        "none",
+    }
 )
-SHARES_OUTSTANDING_TYPES: tuple[str, ...] = (
-    "WeightedAverageNumberOfSharesOutstanding",
-    "NumberOfSharesIssued",
-    "SharesOutstanding",
+DATE_SORT_FALLBACK = pd.Timestamp("1900-01-01")
+
+UNIVERSE_COLUMNS = [
+    "stock_id",
+    "stock_name",
+    "sector",
+    "market_type",
+    "exchange",
+    "ticker",
+    "shares_issued",
+]
+FINANCIAL_COLUMNS = [
+    "stock_id",
+    "report_date",
+    "current_assets",
+    "current_liabilities",
+    "total_liabilities",
+    "shareholder_equity",
+    "shares_outstanding",
+    "operating_income",
+    "finance_costs",
+    "eps_year_1",
+    "eps_year_2",
+    "eps_year_3",
+    "eps_year_4",
+    "eps_year_5",
+    "operating_cash_flow",
+    "capital_expenditure",
+    "operating_cash_flow_year_1",
+    "operating_cash_flow_year_2",
+    "operating_cash_flow_year_3",
+]
+VALUATION_COLUMNS = ["stock_id", "pe_ratio", "pb_ratio", "dividend_yield"]
+
+STOCK_UNIVERSE_ENDPOINTS: tuple[dict[str, str], ...] = (
+    {
+        "base_url": TWSE_OPENAPI_URL,
+        "path": "/opendata/t187ap03_L",
+        "exchange": "TWSE",
+        "market_type": "twse",
+        "stock_id_column": "公司代號",
+        "stock_name_column": "公司名稱",
+        "sector_column": "產業別",
+        "shares_issued_column": "已發行普通股數或TDR原股發行股數",
+    },
+    {
+        "base_url": TPEX_OPENAPI_URL,
+        "path": "/mopsfin_t187ap03_O",
+        "exchange": "TPEX",
+        "market_type": "tpex",
+        "stock_id_column": "SecuritiesCompanyCode",
+        "stock_name_column": "CompanyName",
+        "sector_column": "SecuritiesIndustryCode",
+        "shares_issued_column": "IssueShares",
+    },
 )
-EPS_TYPES: tuple[str, ...] = ("EPS",)
-OPERATING_INCOME_TYPES: tuple[str, ...] = (
-    "OperatingIncome",
-    "OperatingProfitLoss",
-    "IncomeFromOperations",
+BALANCE_SHEET_ENDPOINTS: tuple[dict[str, str], ...] = (
+    {"base_url": TWSE_OPENAPI_URL, "path": "/opendata/t187ap07_L_ci", "industry": "general"},
+    {"base_url": TWSE_OPENAPI_URL, "path": "/opendata/t187ap07_L_basi", "industry": "financial"},
+    {"base_url": TWSE_OPENAPI_URL, "path": "/opendata/t187ap07_L_ins", "industry": "insurance"},
+    {"base_url": TPEX_OPENAPI_URL, "path": "/mopsfin_t187ap07_O_ci", "industry": "general"},
+    {"base_url": TPEX_OPENAPI_URL, "path": "/mopsfin_t187ap07_O_basi", "industry": "financial"},
 )
-FINANCE_COST_TYPES: tuple[str, ...] = ("FinanceCosts", "InterestExpense")
-OPERATING_CASH_FLOW_TYPES: tuple[str, ...] = (
-    "CashFlowsFromOperatingActivities",
-    "NetCashProvidedByUsedInOperatingActivities",
-    "NetCashFlowsFromUsedInOperatingActivities",
+INCOME_STATEMENT_ENDPOINTS: tuple[dict[str, str], ...] = (
+    {"base_url": TWSE_OPENAPI_URL, "path": "/opendata/t187ap06_L_ci", "industry": "general"},
+    {"base_url": TWSE_OPENAPI_URL, "path": "/opendata/t187ap06_L_basi", "industry": "financial"},
+    {"base_url": TWSE_OPENAPI_URL, "path": "/opendata/t187ap06_L_ins", "industry": "insurance"},
+    {"base_url": TPEX_OPENAPI_URL, "path": "/mopsfin_t187ap06_O_ci", "industry": "general"},
+    {"base_url": TPEX_OPENAPI_URL, "path": "/mopsfin_t187ap06_O_basi", "industry": "financial"},
 )
-CAPEX_TYPES: tuple[str, ...] = (
-    "PropertyAndPlantAndEquipment",
-    "AcquisitionOfPropertyPlantAndEquipment",
-    "PurchaseOfPropertyPlantAndEquipment",
-    "CapitalExpenditure",
+VALUATION_ENDPOINTS: tuple[dict[str, str], ...] = (
+    {
+        "base_url": TWSE_OPENAPI_URL,
+        "path": "/exchangeReport/BWIBBU_ALL",
+        "stock_id_column": "Code",
+        "pe_ratio_column": "PEratio",
+        "pb_ratio_column": "PBratio",
+        "dividend_yield_column": "DividendYield",
+    },
+    {
+        "base_url": TPEX_OPENAPI_URL,
+        "path": "/tpex_mainboard_peratio_analysis",
+        "stock_id_column": "SecuritiesCompanyCode",
+        "pe_ratio_column": "PriceEarningRatio",
+        "pb_ratio_column": "PriceBookRatio",
+        "dividend_yield_column": "YieldRatio",
+    },
 )
 
 
@@ -85,11 +159,6 @@ def _build_yfinance_ticker(stock_id: str, market_type: str | None) -> str:
     return f"{stock_id}{suffix}"
 
 
-def _market_type_to_exchange(market_type: str | None) -> str:
-    normalized_market = (market_type or "").strip().lower()
-    return "TWSE" if normalized_market in {"twse", "sii", "listed"} else "TPEX"
-
-
 def _standardize_download_frame(history: pd.DataFrame, tickers: Sequence[str]) -> pd.DataFrame:
     if history.empty:
         return history
@@ -117,7 +186,7 @@ def _summarize_price_history(history: pd.DataFrame, tickers: Sequence[str]) -> p
     lows = standardized.xs("Low", axis=1, level=1)
     volumes = standardized.xs("Volume", axis=1, level=1)
 
-    summary = pd.DataFrame(
+    return pd.DataFrame(
         {
             "ticker": closes.columns,
             "close_price": closes.ffill().iloc[-1].reindex(closes.columns).to_numpy(),
@@ -126,10 +195,12 @@ def _summarize_price_history(history: pd.DataFrame, tickers: Sequence[str]) -> p
             "volume": volumes.ffill().iloc[-1].reindex(closes.columns).to_numpy(),
         }
     )
-    return summary
 
 
-def _coerce_market_snapshot(fast_info: Any, info: dict[str, Any] | None = None) -> tuple[float | None, float | None]:
+def _coerce_market_snapshot(
+    fast_info: Any,
+    info: dict[str, Any] | None = None,
+) -> tuple[float | None, float | None]:
     info = info or {}
     market_cap = None
     shares = None
@@ -191,82 +262,304 @@ def _fetch_market_snapshots(tickers: Sequence[str]) -> pd.DataFrame:
     return pd.DataFrame(snapshots)
 
 
-def _finmind_headers(token: str | None) -> dict[str, str]:
-    if not token:
-        return {}
-    return {"Authorization": f"Bearer {token}"}
-
-
-def _fetch_finmind_dataset(
-    dataset: str,
+def _fetch_openapi_dataset(
+    base_url: str,
+    path: str,
     *,
-    token: str | None = None,
-    stock_id: str | None = None,
-    start_date: str | None = None,
     session: requests.Session | None = None,
 ) -> pd.DataFrame:
     request_session = session or requests.Session()
-    params: dict[str, str] = {"dataset": dataset}
-    if stock_id is not None:
-        params["data_id"] = stock_id
-    if start_date is not None:
-        params["start_date"] = start_date
+    verify_tls = not any(host in base_url for host in INSECURE_OPENAPI_HOSTS)
 
     def operation() -> pd.DataFrame:
-        response = request_session.get(
-            FINMIND_API_URL,
-            params=params,
-            headers=_finmind_headers(token),
-            timeout=30,
-        )
+        with warnings.catch_warnings():
+            if not verify_tls:
+                warnings.simplefilter("ignore", urllib3.exceptions.InsecureRequestWarning)
+            response = request_session.get(
+                f"{base_url}{path}",
+                timeout=DEFAULT_REQUEST_TIMEOUT_SECONDS,
+                verify=verify_tls,
+            )
         response.raise_for_status()
         payload = response.json()
-        if payload.get("status") not in {None, 200}:
-            raise RuntimeError(f"FinMind returned {payload.get('status')}: {payload.get('msg')}")
-        return pd.DataFrame(payload.get("data", []))
+        if isinstance(payload, list):
+            return pd.DataFrame(payload)
+        if isinstance(payload, dict):
+            if isinstance(payload.get("data"), list):
+                return pd.DataFrame(payload["data"])
+            return pd.DataFrame([payload])
+        raise RuntimeError(f"Unexpected OpenAPI payload type for {path}: {type(payload)!r}")
 
-    return _retry_call(
-        operation,
-        operation_name=f"FinMind dataset {dataset} for {stock_id or 'all'}",
-    )
+    return _retry_call(operation, operation_name=f"OpenAPI {path}")
+
+
+def _to_text(value: Any) -> str | None:
+    if value is None or pd.isna(value):
+        return None
+    text = str(value).strip()
+    if text.casefold() in NULL_LIKE_STRINGS:
+        return None
+    return text or None
+
+
+def _to_float(value: Any) -> float | None:
+    if value is None or pd.isna(value):
+        return None
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return float(value)
+
+    text = _to_text(value)
+    if text is None:
+        return None
+
+    normalized = text.replace(",", "").replace("，", "").replace("%", "")
+    if normalized.startswith("(") and normalized.endswith(")"):
+        normalized = f"-{normalized[1:-1]}"
+
+    try:
+        return float(normalized)
+    except ValueError:
+        return None
+
+
+def _to_int(value: Any) -> int | None:
+    numeric = _to_float(value)
+    if numeric is None:
+        return None
+    return int(numeric)
+
+
+def _parse_report_date(value: Any) -> pd.Timestamp:
+    text = _to_text(value)
+    if text is None:
+        return pd.NaT
+
+    normalized = text.replace(".", "/").replace("-", "/")
+    delimited_match = re.fullmatch(r"(\d{2,4})/(\d{1,2})/(\d{1,2})", normalized)
+    if delimited_match:
+        year = int(delimited_match.group(1))
+        month = int(delimited_match.group(2))
+        day = int(delimited_match.group(3))
+        if year < 1911:
+            year += 1911
+        try:
+            return pd.Timestamp(year=year, month=month, day=day)
+        except ValueError:
+            return pd.NaT
+
+    digits = re.sub(r"\D", "", text)
+    if len(digits) == 8:
+        year = int(digits[:4])
+        month = int(digits[4:6])
+        day = int(digits[6:8])
+        try:
+            return pd.Timestamp(year=year, month=month, day=day)
+        except ValueError:
+            return pd.NaT
+    if len(digits) == 7:
+        year = int(digits[:3]) + 1911
+        month = int(digits[3:5])
+        day = int(digits[5:7])
+        try:
+            return pd.Timestamp(year=year, month=month, day=day)
+        except ValueError:
+            return pd.NaT
+
+    parsed = pd.to_datetime(text, errors="coerce")
+    if pd.isna(parsed):
+        return pd.NaT
+    return parsed.normalize()
+
+
+def _first_text(row: pd.Series, candidates: Sequence[str]) -> str | None:
+    for candidate in candidates:
+        text = _to_text(row.get(candidate))
+        if text is not None:
+            return text
+    return None
+
+
+def _first_number(row: pd.Series, candidates: Sequence[str]) -> float | None:
+    for candidate in candidates:
+        numeric = _to_float(row.get(candidate))
+        if numeric is not None:
+            return numeric
+    return None
+
+
+def _numeric_column(frame: pd.DataFrame, column: str) -> pd.Series:
+    if column in frame.columns:
+        return pd.to_numeric(frame[column], errors="coerce")
+    return pd.Series(index=frame.index, dtype="float64")
+
+
+def _annualize_eps(eps_raw: float | None, season: int | None) -> float | None:
+    if eps_raw is None:
+        return None
+    if season in {1, 2, 3}:
+        return eps_raw * (4.0 / float(season))
+    return eps_raw
+
+
+def _normalize_stock_universe_frame(raw: pd.DataFrame, *, source: dict[str, str]) -> pd.DataFrame:
+    if raw.empty:
+        return pd.DataFrame(columns=UNIVERSE_COLUMNS)
+
+    rows: list[dict[str, Any]] = []
+    for _, row in raw.iterrows():
+        stock_id = _to_text(row.get(source["stock_id_column"]))
+        if stock_id is None or COMMON_STOCK_ID_PATTERN.fullmatch(stock_id) is None:
+            continue
+
+        sector = _to_text(row.get(source["sector_column"])) or "未知"
+        if "ETF" in sector.upper():
+            continue
+
+        rows.append(
+            {
+                "stock_id": stock_id,
+                "stock_name": _to_text(row.get(source["stock_name_column"])) or stock_id,
+                "sector": sector,
+                "market_type": source["market_type"],
+                "exchange": source["exchange"],
+                "ticker": _build_yfinance_ticker(stock_id, source["market_type"]),
+                "shares_issued": _to_int(row.get(source["shares_issued_column"])),
+            }
+        )
+
+    return pd.DataFrame(rows, columns=UNIVERSE_COLUMNS)
+
+
+def _normalize_balance_sheet_frame(raw: pd.DataFrame, *, industry: str) -> pd.DataFrame:
+    columns = [
+        "stock_id",
+        "report_date",
+        "current_assets",
+        "current_liabilities",
+        "total_liabilities",
+        "shareholder_equity",
+    ]
+    if raw.empty:
+        return pd.DataFrame(columns=columns)
+
+    rows: list[dict[str, Any]] = []
+    for _, row in raw.iterrows():
+        stock_id = _first_text(row, ("公司代號", "SecuritiesCompanyCode"))
+        if stock_id is None or COMMON_STOCK_ID_PATTERN.fullmatch(stock_id) is None:
+            continue
+
+        rows.append(
+            {
+                "stock_id": stock_id,
+                "report_date": _parse_report_date(_first_text(row, ("出表日期", "Date"))),
+                "current_assets": _first_number(row, ("流動資產",)) if industry == "general" else None,
+                "current_liabilities": (
+                    _first_number(row, ("流動負債",)) if industry == "general" else None
+                ),
+                "total_liabilities": _first_number(row, ("負債總額", "負債總計")),
+                "shareholder_equity": _first_number(
+                    row,
+                    (
+                        "歸屬於母公司業主之權益合計",
+                        "權益總額",
+                        "權益總計",
+                        "權益合計",
+                    ),
+                ),
+            }
+        )
+
+    return pd.DataFrame(rows, columns=columns)
+
+
+def _normalize_income_statement_frame(raw: pd.DataFrame, *, industry: str) -> pd.DataFrame:
+    columns = ["stock_id", "report_date", "operating_income", "eps_year_1"]
+    if raw.empty:
+        return pd.DataFrame(columns=columns)
+
+    rows: list[dict[str, Any]] = []
+    for _, row in raw.iterrows():
+        stock_id = _first_text(row, ("公司代號", "SecuritiesCompanyCode"))
+        if stock_id is None or COMMON_STOCK_ID_PATTERN.fullmatch(stock_id) is None:
+            continue
+
+        season = _to_int(row.get("季別"))
+        if season is None:
+            season = _to_int(row.get("Season"))
+        eps_raw = _first_number(row, ("基本每股盈餘（元）",))
+
+        rows.append(
+            {
+                "stock_id": stock_id,
+                "report_date": _parse_report_date(_first_text(row, ("出表日期", "Date"))),
+                "operating_income": (
+                    None if industry == "financial" else _first_number(row, ("營業利益（損失）",))
+                ),
+                "eps_year_1": _annualize_eps(eps_raw, season),
+            }
+        )
+
+    return pd.DataFrame(rows, columns=columns)
+
+
+def _normalize_valuation_metrics_frame(raw: pd.DataFrame, *, source: dict[str, str]) -> pd.DataFrame:
+    if raw.empty:
+        return pd.DataFrame(columns=VALUATION_COLUMNS)
+
+    rows: list[dict[str, Any]] = []
+    for _, row in raw.iterrows():
+        stock_id = _to_text(row.get(source["stock_id_column"]))
+        if stock_id is None or COMMON_STOCK_ID_PATTERN.fullmatch(stock_id) is None:
+            continue
+
+        rows.append(
+            {
+                "stock_id": stock_id,
+                "pe_ratio": _to_float(row.get(source["pe_ratio_column"])),
+                "pb_ratio": _to_float(row.get(source["pb_ratio_column"])),
+                "dividend_yield": _to_float(row.get(source["dividend_yield_column"])),
+            }
+        )
+
+    return pd.DataFrame(rows, columns=VALUATION_COLUMNS)
+
+
+def _select_latest_records(frame: pd.DataFrame) -> pd.DataFrame:
+    if frame.empty:
+        return frame
+
+    latest = frame.copy()
+    report_dates = pd.to_datetime(latest["report_date"], errors="coerce")
+    latest["_report_date_sort"] = report_dates.where(report_dates.notna(), DATE_SORT_FALLBACK)
+    latest = latest.sort_values("_report_date_sort").drop_duplicates(subset=["stock_id"], keep="last")
+    return latest.drop(columns="_report_date_sort").reset_index(drop=True)
 
 
 def fetch_stock_universe(
     *,
-    token: str | None = None,
     session: requests.Session | None = None,
 ) -> pd.DataFrame:
-    finmind_token = token or os.getenv("FINMIND_TOKEN")
-    stock_info = _fetch_finmind_dataset("TaiwanStockInfo", token=finmind_token, session=session)
-    if stock_info.empty:
-        raise RuntimeError("FinMind returned an empty TaiwanStockInfo dataset.")
+    request_session = session or requests.Session()
+    universe_frames: list[pd.DataFrame] = []
 
-    filtered = stock_info.copy()
-    filtered["stock_id"] = filtered["stock_id"].astype(str)
-    # Keep only 4-digit stock IDs (1000–9999): regular TWSE/TPEX common stocks.
-    # Excludes ETFs (00xxx), warrants (02xxxx/03xxxx), and other structured products.
-    filtered = filtered[filtered["stock_id"].str.fullmatch(r"[1-9]\d{3}", na=False)].copy()
-    if "type" in filtered.columns:
-        filtered["market_type"] = filtered["type"].fillna("").astype(str)
-    else:
-        filtered["market_type"] = ""
-    filtered["ticker"] = filtered.apply(
-        lambda row: _build_yfinance_ticker(row["stock_id"], row["market_type"]),
-        axis=1,
-    )
-    filtered["exchange"] = filtered["market_type"].map(_market_type_to_exchange)
-    if "industry_category" in filtered.columns:
-        filtered["sector"] = filtered["industry_category"].fillna("未知")
-    else:
-        filtered["sector"] = "未知"
+    for source in STOCK_UNIVERSE_ENDPOINTS:
+        try:
+            raw = _fetch_openapi_dataset(
+                source["base_url"],
+                source["path"],
+                session=request_session,
+            )
+        except Exception as exc:  # noqa: BLE001
+            LOGGER.warning("Failed to fetch stock universe from %s: %s", source["path"], exc)
+            continue
+        universe_frames.append(_normalize_stock_universe_frame(raw, source=source))
 
-    # Exclude ETFs — they lack financial statements required for value investing analysis
-    filtered = filtered[~filtered["sector"].str.contains("ETF", case=False, na=False)]
+    if not universe_frames:
+        return pd.DataFrame(columns=UNIVERSE_COLUMNS)
 
-    universe = filtered[
-        ["stock_id", "stock_name", "sector", "market_type", "exchange", "ticker"]
-    ].drop_duplicates(subset=["stock_id"])
-    return universe.sort_values("stock_id").reset_index(drop=True)
+    universe = pd.concat(universe_frames, ignore_index=True)
+    universe = universe.drop_duplicates(subset=["stock_id"]).sort_values("stock_id").reset_index(drop=True)
+    return universe
 
 
 def fetch_prices(
@@ -304,8 +597,6 @@ def fetch_prices(
                 interval="1d",
                 auto_adjust=False,
                 progress=False,
-                # Large Taiwan batches intermittently trip yfinance's local cache lock.
-                # Single-threaded downloads are slower but materially more reliable.
                 threads=False,
                 group_by="ticker",
             )
@@ -319,9 +610,7 @@ def fetch_prices(
             LOGGER.warning("Failed to fetch yfinance price batch starting at %s: %s", start, exc)
             continue
 
-        price_summary = _summarize_price_history(history, batch_tickers)
-        market_snapshots = _fetch_market_snapshots(batch_tickers)
-        price_batches.append(price_summary.merge(market_snapshots, on="ticker", how="left"))
+        price_batches.append(_summarize_price_history(history, batch_tickers))
 
     if not price_batches:
         return pd.DataFrame(
@@ -342,6 +631,15 @@ def fetch_prices(
 
     prices = pd.concat(price_batches, ignore_index=True)
     merged = universe.merge(prices, on="ticker", how="left")
+
+    shares_issued = _numeric_column(merged, "shares_issued")
+    merged["shares_outstanding_yf"] = _numeric_column(merged, "shares_outstanding_yf").fillna(
+        shares_issued
+    )
+    merged["market_cap"] = _numeric_column(merged, "market_cap").fillna(
+        _numeric_column(merged, "close_price") * shares_issued
+    )
+
     return merged[
         [
             "stock_id",
@@ -379,7 +677,6 @@ def fetch_price_history(
                 interval="3mo",
                 auto_adjust=False,
                 progress=False,
-                # Keep historical batch downloads aligned with price-batch stability.
                 threads=False,
                 group_by="ticker",
             )
@@ -414,206 +711,149 @@ def fetch_price_history(
     return history_frame
 
 
-def _pivot_statement(statement: pd.DataFrame) -> pd.DataFrame:
-    if statement.empty:
-        return pd.DataFrame()
-
-    pivoted = (
-        statement.assign(date=pd.to_datetime(statement["date"]), value=pd.to_numeric(statement["value"]))
-        .pivot_table(index="date", columns="type", values="value", aggfunc="last")
-        .sort_index()
-    )
-    return pivoted
-
-
-def _latest_report_per_year(statement: pd.DataFrame) -> pd.DataFrame:
-    if statement.empty:
-        return statement
-    yearly = (
-        statement.assign(report_year=statement.index.year)
-        .groupby("report_year", group_keys=False)
-        .tail(1)
-        .drop(columns=["report_year"])
-    )
-    return yearly
-
-
-def _first_available_value(row: pd.Series, candidates: Sequence[str]) -> float | None:
-    for candidate in candidates:
-        if candidate in row.index and pd.notna(row[candidate]):
-            return float(row[candidate])
-    return None
-
-
-def _first_available_series(frame: pd.DataFrame, candidates: Sequence[str]) -> pd.Series:
-    for candidate in candidates:
-        if candidate in frame.columns:
-            return pd.to_numeric(frame[candidate], errors="coerce")
-    return pd.Series(index=frame.index, dtype="float64")
-
-
-def _series_to_fixed_columns(values: pd.Series, *, size: int, prefix: str) -> dict[str, float | None]:
-    tail_values = values.dropna().tail(size).tolist()
-    padded_values: list[float | None] = [None] * (size - len(tail_values)) + [
-        float(value) for value in tail_values
-    ]
-    return {
-        f"{prefix}_{index + 1}": padded_values[index]
-        for index in range(size)
-    }
-
-
-def _summarize_financials(
-    stock_id: str,
-    balance_sheet: pd.DataFrame,
-    income_statement: pd.DataFrame,
-    cash_flow_statement: pd.DataFrame,
-) -> dict[str, Any]:
-    balance = _pivot_statement(balance_sheet)
-    income = _pivot_statement(income_statement)
-    cash_flow = _pivot_statement(cash_flow_statement)
-
-    latest_balance = balance.iloc[-1] if not balance.empty else pd.Series(dtype="float64")
-    latest_income = income.iloc[-1] if not income.empty else pd.Series(dtype="float64")
-    latest_cash_flow = cash_flow.iloc[-1] if not cash_flow.empty else pd.Series(dtype="float64")
-
-    yearly_income = _latest_report_per_year(income)
-    yearly_cash_flow = _latest_report_per_year(cash_flow)
-
-    eps_series = _first_available_series(yearly_income, EPS_TYPES)
-    ocf_series = _first_available_series(yearly_cash_flow, OPERATING_CASH_FLOW_TYPES)
-
-    current_assets = _first_available_value(latest_balance, CURRENT_ASSET_TYPES)
-    total_liabilities = _first_available_value(latest_balance, TOTAL_LIABILITY_TYPES)
-    current_liabilities = _first_available_value(latest_balance, CURRENT_LIABILITY_TYPES)
-    shareholder_equity = _first_available_value(latest_balance, SHAREHOLDER_EQUITY_TYPES)
-    shares_outstanding = _first_available_value(latest_income, SHARES_OUTSTANDING_TYPES)
-    operating_income = _first_available_value(latest_income, OPERATING_INCOME_TYPES)
-    finance_costs = _first_available_value(latest_income, FINANCE_COST_TYPES)
-    operating_cash_flow = _first_available_value(latest_cash_flow, OPERATING_CASH_FLOW_TYPES)
-
-    capital_expenditure_value = _first_available_value(latest_cash_flow, CAPEX_TYPES)
-    capital_expenditure = abs(capital_expenditure_value) if capital_expenditure_value is not None else None
-
-    payload: dict[str, Any] = {
-        "stock_id": stock_id,
-        "report_date": balance.index.max().isoformat() if not balance.empty else None,
-        "current_assets": current_assets,
-        "total_liabilities": total_liabilities,
-        "current_liabilities": current_liabilities,
-        "shareholder_equity": shareholder_equity,
-        "shares_outstanding": shares_outstanding,
-        "operating_income": operating_income,
-        "finance_costs": finance_costs,
-        "operating_cash_flow": operating_cash_flow,
-        "capital_expenditure": capital_expenditure,
-    }
-    payload.update(_series_to_fixed_columns(eps_series, size=5, prefix="eps_year"))
-    payload.update(_series_to_fixed_columns(ocf_series, size=3, prefix="operating_cash_flow_year"))
-    return payload
-
-
 def fetch_financials(
     stock_info: pd.DataFrame | None = None,
     *,
-    token: str | None = None,
     session: requests.Session | None = None,
 ) -> pd.DataFrame:
-    finmind_token = token or os.getenv("FINMIND_TOKEN")
-    if not finmind_token:
-        raise EnvironmentError("FINMIND_TOKEN is required to fetch financial statements.")
-
-    universe = stock_info.copy() if stock_info is not None else fetch_stock_universe(token=finmind_token)
+    universe = stock_info.copy() if stock_info is not None else fetch_stock_universe(session=session)
     if universe.empty:
-        return pd.DataFrame(
-            columns=[
-                "stock_id",
-                "report_date",
-                "current_assets",
-                "total_liabilities",
-                "current_liabilities",
-                "shareholder_equity",
-                "shares_outstanding",
-                "operating_income",
-                "finance_costs",
-                "operating_cash_flow",
-                "capital_expenditure",
-                "eps_year_1",
-                "eps_year_2",
-                "eps_year_3",
-                "eps_year_4",
-                "eps_year_5",
-                "operating_cash_flow_year_1",
-                "operating_cash_flow_year_2",
-                "operating_cash_flow_year_3",
-            ]
-        )
+        return pd.DataFrame(columns=FINANCIAL_COLUMNS)
 
-    start_date = (date.today() - timedelta(days=DEFAULT_FINANCIAL_LOOKBACK_DAYS)).isoformat()
     request_session = session or requests.Session()
-    financial_rows: list[dict[str, Any]] = []
+    balance_frames: list[pd.DataFrame] = []
+    income_frames: list[pd.DataFrame] = []
 
-    for stock_id in universe["stock_id"].astype(str):
+    for source in BALANCE_SHEET_ENDPOINTS:
         try:
-            balance_sheet = _fetch_finmind_dataset(
-                "TaiwanStockBalanceSheet",
-                token=finmind_token,
-                stock_id=stock_id,
-                start_date=start_date,
-                session=request_session,
-            )
-            income_statement = _fetch_finmind_dataset(
-                "TaiwanStockFinancialStatements",
-                token=finmind_token,
-                stock_id=stock_id,
-                start_date=start_date,
-                session=request_session,
-            )
-            cash_flow_statement = _fetch_finmind_dataset(
-                "TaiwanStockCashFlowsStatement",
-                token=finmind_token,
-                stock_id=stock_id,
-                start_date=start_date,
+            raw = _fetch_openapi_dataset(
+                source["base_url"],
+                source["path"],
                 session=request_session,
             )
         except Exception as exc:  # noqa: BLE001
-            LOGGER.warning("Failed to fetch FinMind statements for %s: %s", stock_id, exc)
+            LOGGER.warning("Failed to fetch balance sheet from %s: %s", source["path"], exc)
             continue
+        balance_frames.append(_normalize_balance_sheet_frame(raw, industry=source["industry"]))
 
-        financial_rows.append(
-            _summarize_financials(
-                stock_id=stock_id,
-                balance_sheet=balance_sheet,
-                income_statement=income_statement,
-                cash_flow_statement=cash_flow_statement,
+    for source in INCOME_STATEMENT_ENDPOINTS:
+        try:
+            raw = _fetch_openapi_dataset(
+                source["base_url"],
+                source["path"],
+                session=request_session,
             )
-        )
+        except Exception as exc:  # noqa: BLE001
+            LOGGER.warning("Failed to fetch income statement from %s: %s", source["path"], exc)
+            continue
+        income_frames.append(_normalize_income_statement_frame(raw, industry=source["industry"]))
 
-    if not financial_rows:
-        return pd.DataFrame(
+    balance_latest = (
+        _select_latest_records(pd.concat(balance_frames, ignore_index=True))
+        if balance_frames
+        else pd.DataFrame(
             columns=[
                 "stock_id",
                 "report_date",
                 "current_assets",
-                "total_liabilities",
                 "current_liabilities",
+                "total_liabilities",
                 "shareholder_equity",
-                "shares_outstanding",
-                "operating_income",
-                "finance_costs",
-                "operating_cash_flow",
-                "capital_expenditure",
-                "eps_year_1",
-                "eps_year_2",
-                "eps_year_3",
-                "eps_year_4",
-                "eps_year_5",
-                "operating_cash_flow_year_1",
-                "operating_cash_flow_year_2",
-                "operating_cash_flow_year_3",
             ]
         )
-    return pd.DataFrame(financial_rows)
+    )
+    income_latest = (
+        _select_latest_records(pd.concat(income_frames, ignore_index=True))
+        if income_frames
+        else pd.DataFrame(columns=["stock_id", "report_date", "operating_income", "eps_year_1"])
+    )
+
+    financials = universe[["stock_id"]].drop_duplicates(subset=["stock_id"]).copy()
+    if "shares_issued" in universe.columns:
+        share_lookup = universe[["stock_id", "shares_issued"]].drop_duplicates(subset=["stock_id"])
+        financials = financials.merge(share_lookup, on="stock_id", how="left")
+    else:
+        financials["shares_issued"] = None
+
+    if not balance_latest.empty:
+        financials = financials.merge(
+            balance_latest.rename(columns={"report_date": "balance_report_date"}),
+            on="stock_id",
+            how="left",
+        )
+    else:
+        financials["balance_report_date"] = pd.NaT
+        financials["current_assets"] = None
+        financials["current_liabilities"] = None
+        financials["total_liabilities"] = None
+        financials["shareholder_equity"] = None
+
+    if not income_latest.empty:
+        financials = financials.merge(
+            income_latest.rename(columns={"report_date": "income_report_date"}),
+            on="stock_id",
+            how="left",
+        )
+    else:
+        financials["income_report_date"] = pd.NaT
+        financials["operating_income"] = None
+        financials["eps_year_1"] = None
+
+    financials["report_date"] = pd.concat(
+        [
+            pd.to_datetime(financials["balance_report_date"], errors="coerce"),
+            pd.to_datetime(financials["income_report_date"], errors="coerce"),
+        ],
+        axis=1,
+    ).max(axis=1)
+    financials["report_date"] = pd.to_datetime(financials["report_date"], errors="coerce").dt.strftime(
+        "%Y-%m-%d"
+    )
+    financials["shares_outstanding"] = _numeric_column(financials, "shares_issued")
+
+    financials["finance_costs"] = None
+    financials["eps_year_2"] = None
+    financials["eps_year_3"] = None
+    financials["eps_year_4"] = None
+    financials["eps_year_5"] = None
+    financials["operating_cash_flow"] = None
+    financials["capital_expenditure"] = None
+    financials["operating_cash_flow_year_1"] = None
+    financials["operating_cash_flow_year_2"] = None
+    financials["operating_cash_flow_year_3"] = None
+
+    for column in FINANCIAL_COLUMNS:
+        if column not in financials.columns:
+            financials[column] = None
+
+    return financials[FINANCIAL_COLUMNS].sort_values("stock_id").reset_index(drop=True)
+
+
+def fetch_valuation_metrics(
+    *,
+    session: requests.Session | None = None,
+) -> pd.DataFrame:
+    request_session = session or requests.Session()
+    metric_frames: list[pd.DataFrame] = []
+
+    for source in VALUATION_ENDPOINTS:
+        try:
+            raw = _fetch_openapi_dataset(
+                source["base_url"],
+                source["path"],
+                session=request_session,
+            )
+        except Exception as exc:  # noqa: BLE001
+            LOGGER.warning("Failed to fetch valuation metrics from %s: %s", source["path"], exc)
+            continue
+        metric_frames.append(_normalize_valuation_metrics_frame(raw, source=source))
+
+    if not metric_frames:
+        return pd.DataFrame(columns=VALUATION_COLUMNS)
+
+    metrics = pd.concat(metric_frames, ignore_index=True)
+    metrics = metrics.drop_duplicates(subset=["stock_id"]).sort_values("stock_id").reset_index(drop=True)
+    return metrics
 
 
 def fetch_market_indicators() -> dict[str, float | None]:

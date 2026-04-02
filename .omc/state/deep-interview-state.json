@@ -1,0 +1,45 @@
+{
+  "active": true,
+  "current_phase": "deep-interview",
+  "task_description": "增加台股財務報表資料量 - Increase Taiwan stock financial data coverage",
+  "started_at": "2026-04-02T00:00:00Z",
+  "interview_id": "di-valusight-financials-001",
+  "type": "brownfield",
+  "initial_idea": "台股財務報表資料太少，參考statementdog.com增加資料量",
+  "rounds": [],
+  "current_ambiguity": 1,
+  "threshold": 0.2,
+  "codebase_context": {
+    "missing_fields": [
+      "eps_year_2",
+      "eps_year_3",
+      "eps_year_4",
+      "eps_year_5",
+      "operating_cash_flow",
+      "operating_cash_flow_year_1",
+      "operating_cash_flow_year_2",
+      "operating_cash_flow_year_3",
+      "capital_expenditure",
+      "finance_costs"
+    ],
+    "current_sources": [
+      "TWSE OpenAPI",
+      "TPEX OpenAPI",
+      "yfinance"
+    ],
+    "null_impact": [
+      "FCF yield always null",
+      "Normalized EPS uses only 1 year",
+      "Cash flow health check always fails",
+      "Interest coverage health check always fails"
+    ]
+  },
+  "challenge_modes_used": [],
+  "ontology_snapshots": [],
+  "_meta": {
+    "mode": "deep-interview",
+    "sessionId": null,
+    "updatedAt": "2026-04-02T06:24:11.624Z",
+    "updatedBy": "state_write_tool"
+  }
+}

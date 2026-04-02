@@ -15,6 +15,7 @@ from src.data_fetcher import (
     fetch_price_history,
     fetch_prices,
     fetch_stock_universe,
+    fetch_valuation_metrics,
 )
 from src.exporter import build_price_history_map, export_data
 from src.screener import screen_stocks
@@ -31,9 +32,11 @@ def run_pipeline(*, limit: int | None = None, output_path: Path = DEFAULT_OUTPUT
 
     price_frame = fetch_prices(stock_universe)
     financial_frame = fetch_financials(stock_universe)
+    valuation_metrics_frame = fetch_valuation_metrics()
     history_frame = fetch_price_history(stock_universe)
 
     merged = price_frame.merge(financial_frame, on="stock_id", how="left")
+    merged = merged.merge(valuation_metrics_frame, on="stock_id", how="left")
     valued = apply_valuation_models(merged)
     screened = screen_stocks(valued)
 

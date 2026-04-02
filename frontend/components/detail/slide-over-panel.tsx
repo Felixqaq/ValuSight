@@ -2,9 +2,11 @@
 
 import { X } from "lucide-react"
 
+import { CompanyDetails } from "@/components/detail/company-details"
 import { DetailFooter } from "@/components/detail/detail-footer"
 import { HealthChecklist } from "@/components/detail/health-checklist"
 import { PriceChart } from "@/components/detail/price-chart"
+import { ValuationDetails } from "@/components/detail/valuation-details"
 import { ValuationSummary } from "@/components/detail/valuation-summary"
 import { Badge } from "@/components/ui/badge"
 import {
@@ -21,6 +23,48 @@ interface SlideOverPanelProps {
   stock: StockRecord | null
   averageFcfYield: number
   onOpenChange: (open: boolean) => void
+}
+
+function getFallbackCompanyDetails(stock: StockRecord) {
+  return stock.company_details ?? {
+    stock_id: stock.stock_id,
+    full_name: stock.name,
+    ticker: stock.ticker,
+    exchange: stock.exchange,
+    sector: stock.sector,
+    report_date: null,
+    shares_outstanding: null,
+    market_cap: stock.market_cap ?? null,
+    market_cap_display: stock.market_cap_display ?? null,
+    close_price: stock.close_price ?? null,
+    week52_high: stock.week52_high ?? null,
+    week52_low: stock.week52_low ?? null,
+    pe_ratio: null,
+    pb_ratio: null,
+    dividend_yield: null,
+  }
+}
+
+function getFallbackValuationDetails(stock: StockRecord) {
+  return stock.valuation_details ?? {
+    normalized_formula: "常態化價值 = 常態化 EPS × 防禦性 PE",
+    normalized_eps_formula: "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+    normalized_eps: null,
+    latest_annualized_eps: null,
+    defensive_pe_ratio: 10,
+    normalized_value: stock.normalized_value ?? null,
+    normalized_discount: stock.margin_of_safety ?? null,
+    pe_ratio: null,
+    pb_ratio: null,
+    dividend_yield: null,
+    ncav_formula: "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+    current_assets: null,
+    total_liabilities: null,
+    shares_outstanding: null,
+    ncav_per_share: stock.ncav_per_share ?? null,
+    fcf: null,
+    fcf_yield: stock.fcf_yield ?? null,
+  }
 }
 
 export function SlideOverPanel({
@@ -68,6 +112,11 @@ export function SlideOverPanel({
                 stock={stock}
                 averageFcfYield={averageFcfYield}
               />
+              <ValuationDetails
+                data={getFallbackValuationDetails(stock)}
+                currency={stock.currency}
+              />
+              <CompanyDetails data={getFallbackCompanyDetails(stock)} />
               <PriceChart history={stock.price_history} currency={stock.currency} />
               <HealthChecklist items={stock.health_checks} />
             </div>

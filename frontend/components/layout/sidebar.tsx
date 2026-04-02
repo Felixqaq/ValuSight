@@ -4,7 +4,6 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
   Download,
-  Filter,
   LayoutDashboard,
   Settings,
 } from "lucide-react"
@@ -13,14 +12,9 @@ import { cn } from "@/lib/utils"
 
 const navigationItems = [
   {
-    href: "/overview",
-    label: "概覽",
-    icon: LayoutDashboard,
-  },
-  {
     href: "/",
-    label: "篩選器",
-    icon: Filter,
+    label: "概覽 / 篩選",
+    icon: LayoutDashboard,
   },
   {
     href: "/settings",
