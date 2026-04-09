@@ -1,15 +1,15 @@
 {
   "meta": {
-    "updated_at": "2026-04-02T15:36:50.376972+08:00",
+    "updated_at": "2026-04-09T15:52:03.809286+08:00",
     "total_stocks_scanned": 1,
     "total_qualified": 0,
-    "taiex_index": 32572.43,
-    "vix": 26.7
+    "taiex_index": 34861.16,
+    "vix": 21.36
   },
   "market_confidence": {
-    "avg_margin_of_safety": -460.06,
+    "avg_margin_of_safety": -472.63,
     "deep_value_signal_count": 0,
-    "avg_fcf_yield": 0.82
+    "avg_fcf_yield": 0.81
   },
   "alpha_insight": {
     "title": "Alpha 機構洞察",
@@ -23,19 +23,19 @@
     "name": "南亞科技股份有限公司",
     "sector": "24",
     "exchange": "TWSE",
-    "close_price": 200.5,
+    "close_price": 205.0,
     "currency": "TWD",
-    "market_cap": 621274892747.0,
-    "market_cap_display": "$621.3B",
+    "market_cap": 635218718270.0,
+    "market_cap_display": "$635.2B",
     "week52_high": 326.5,
     "week52_low": 30.0,
     "ncav_per_share": 22.79,
-    "fcf_yield": 0.82,
+    "fcf_yield": 0.81,
     "normalized_value": 35.8,
-    "margin_of_safety": -460.06,
-    "margin_of_safety_label": "-460.1% 安全邊際",
+    "margin_of_safety": -472.63,
+    "margin_of_safety_label": "-472.6% 安全邊際",
     "is_contrarian": true,
-    "contrarian_drop_pct": -38.59,
+    "contrarian_drop_pct": -37.21,
     "risk_tags": [
       "高流動性",
       "絕佳逆向機會"
@@ -64,108 +64,63 @@
     ],
     "price_history": [
       {
-        "date": "2021-04",
-        "price": 79.7,
+        "date": "2025-05",
+        "price": 45.55,
         "intrinsic_value": 35.8
       },
       {
-        "date": "2021-07",
-        "price": 65.9,
-        "intrinsic_value": 35.8
-      },
-      {
-        "date": "2021-10",
-        "price": 78.1,
-        "intrinsic_value": 35.8
-      },
-      {
-        "date": "2022-01",
-        "price": 69.2,
-        "intrinsic_value": 35.8
-      },
-      {
-        "date": "2022-04",
-        "price": 49.4,
-        "intrinsic_value": 35.8
-      },
-      {
-        "date": "2022-07",
-        "price": 48.95,
-        "intrinsic_value": 35.8
-      },
-      {
-        "date": "2022-10",
-        "price": 51.2,
-        "intrinsic_value": 35.8
-      },
-      {
-        "date": "2023-01",
-        "price": 66.5,
-        "intrinsic_value": 35.8
-      },
-      {
-        "date": "2023-04",
-        "price": 70.8,
-        "intrinsic_value": 35.8
-      },
-      {
-        "date": "2023-07",
-        "price": 65.6,
-        "intrinsic_value": 35.8
-      },
-      {
-        "date": "2023-10",
-        "price": 78.0,
-        "intrinsic_value": 35.8
-      },
-      {
-        "date": "2024-01",
-        "price": 67.6,
-        "intrinsic_value": 35.8
-      },
-      {
-        "date": "2024-04",
-        "price": 69.7,
-        "intrinsic_value": 35.8
-      },
-      {
-        "date": "2024-07",
-        "price": 47.35,
-        "intrinsic_value": 35.8
-      },
-      {
-        "date": "2024-10",
-        "price": 29.25,
-        "intrinsic_value": 35.8
-      },
-      {
-        "date": "2025-01",
-        "price": 37.4,
-        "intrinsic_value": 35.8
-      },
-      {
-        "date": "2025-04",
+        "date": "2025-06",
         "price": 51.2,
         "intrinsic_value": 35.8
       },
       {
         "date": "2025-07",
+        "price": 44.55,
+        "intrinsic_value": 35.8
+      },
+      {
+        "date": "2025-08",
+        "price": 47.0,
+        "intrinsic_value": 35.8
+      },
+      {
+        "date": "2025-09",
         "price": 73.0,
         "intrinsic_value": 35.8
       },
       {
         "date": "2025-10",
+        "price": 132.5,
+        "intrinsic_value": 35.8
+      },
+      {
+        "date": "2025-11",
+        "price": 146.0,
+        "intrinsic_value": 35.8
+      },
+      {
+        "date": "2025-12",
         "price": 193.0,
         "intrinsic_value": 35.8
       },
       {
         "date": "2026-01",
+        "price": 326.5,
+        "intrinsic_value": 35.8
+      },
+      {
+        "date": "2026-02",
+        "price": 285.5,
+        "intrinsic_value": 35.8
+      },
+      {
+        "date": "2026-03",
         "price": 198.5,
         "intrinsic_value": 35.8
       },
       {
         "date": "2026-04",
-        "price": 200.5,
+        "price": 205.0,
         "intrinsic_value": 35.8
       }
     ],
@@ -1066,30 +1021,6 @@
     },
     "monthly_revenue": [
       {
-        "date": "2025-01-01",
-        "revenue": 2205531000.0,
-        "revenue_year": 2024,
-        "revenue_month": 12
-      },
-      {
-        "date": "2025-02-01",
-        "revenue": 2162373000.0,
-        "revenue_year": 2025,
-        "revenue_month": 1
-      },
-      {
-        "date": "2025-03-01",
-        "revenue": 2272734000.0,
-        "revenue_year": 2025,
-        "revenue_month": 2
-      },
-      {
-        "date": "2025-04-01",
-        "revenue": 2752833000.0,
-        "revenue_year": 2025,
-        "revenue_month": 3
-      },
-      {
         "date": "2025-05-01",
         "revenue": 3118820000.0,
         "revenue_year": 2025,
@@ -1154,6 +1085,12 @@
         "revenue": 15607184000.0,
         "revenue_year": 2026,
         "revenue_month": 2
+      },
+      {
+        "date": "2026-04-01",
+        "revenue": 18169760000.0,
+        "revenue_year": 2026,
+        "revenue_month": 3
       }
     ],
     "company_details": {
@@ -1164,14 +1101,14 @@
       "sector": "24",
       "report_date": "2025-12-31",
       "shares_outstanding": 3098627894.0,
-      "market_cap": 621274892747.0,
-      "market_cap_display": "$621.3B",
-      "close_price": 200.5,
+      "market_cap": 635218718270.0,
+      "market_cap_display": "$635.2B",
+      "close_price": 205.0,
       "week52_high": 326.5,
       "week52_low": 30.0,
-      "pe_ratio": 99.06,
-      "pb_ratio": 3.84,
-      "dividend_yield": 0.71
+      "pe_ratio": 104.69,
+      "pb_ratio": 4.06,
+      "dividend_yield": 0.67
     },
     "valuation_details": {
       "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
@@ -1180,17 +1117,17 @@
       "latest_annualized_eps": 3.58,
       "defensive_pe_ratio": 10.0,
       "normalized_value": 35.8,
-      "normalized_discount": -460.06,
-      "pe_ratio": 99.06,
-      "pb_ratio": 3.84,
-      "dividend_yield": 0.71,
+      "normalized_discount": -472.63,
+      "pe_ratio": 104.69,
+      "pb_ratio": 4.06,
+      "dividend_yield": 0.67,
       "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
       "current_assets": 108540791000.0,
       "total_liabilities": 37914362000.0,
       "shares_outstanding": 3098627894.0,
       "ncav_per_share": 22.79,
       "fcf": 5122884000.0,
-      "fcf_yield": 0.82
+      "fcf_yield": 0.81
     }
   },
   "stocks": []

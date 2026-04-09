@@ -21,6 +21,11 @@ RETRY_DELAYS_SECONDS: tuple[float, ...] = (1.0, 2.0, 4.0)
 DEFAULT_PRICE_BATCH_SIZE = 100
 DEFAULT_HISTORY_BATCH_SIZE = 50
 DEFAULT_REQUEST_TIMEOUT_SECONDS = 30
+DEFAULT_PRICE_HISTORY_PERIOD = "1y"
+DEFAULT_PRICE_HISTORY_INTERVAL = "1mo"
+DEFAULT_PILOT_LOOKBACK_MONTHS = 15
+DEFAULT_PILOT_STATEMENT_PERIODS = 4
+DEFAULT_PILOT_MONTHLY_REVENUE_POINTS = 12
 
 COMMON_STOCK_ID_PATTERN = re.compile(r"[1-9]\d{3}")
 NULL_LIKE_STRINGS = frozenset(
@@ -441,6 +446,34 @@ def _quarter_from_report_date(value: pd.Timestamp | Any) -> int | None:
     return ((int(timestamp.month) - 1) // 3) + 1
 
 
+def _default_pilot_start_date() -> str:
+    # Pull a small buffer beyond 12 months so we can still trim to the latest 4 reported quarters.
+    lookback_anchor = (
+        pd.Timestamp.now("UTC").normalize() - pd.DateOffset(months=DEFAULT_PILOT_LOOKBACK_MONTHS)
+    ).replace(day=1)
+    return lookback_anchor.strftime("%Y-%m-%d")
+
+
+def _limit_frame_to_latest_dates(
+    raw: pd.DataFrame,
+    *,
+    max_dates: int,
+    date_column: str = "date",
+) -> pd.DataFrame:
+    if raw.empty or max_dates <= 0 or date_column not in raw.columns:
+        return raw.copy()
+
+    limited = raw.copy()
+    limited[date_column] = pd.to_datetime(limited[date_column], errors="coerce")
+    limited = limited.dropna(subset=[date_column]).copy()
+    if limited.empty:
+        return limited
+
+    latest_dates = limited[date_column].drop_duplicates().sort_values().tail(max_dates)
+    limited = limited[limited[date_column].isin(latest_dates)].copy()
+    return limited.sort_values(date_column).reset_index(drop=True)
+
+
 def _prepare_finmind_statement_frame(raw: pd.DataFrame) -> pd.DataFrame:
     if raw.empty:
         return pd.DataFrame(columns=["date", "stock_id", "type", "value", "origin_name"])
@@ -554,34 +587,44 @@ def _fetch_finmind_pilot_financial_detail(
     if normalized_stock_id is None or COMMON_STOCK_ID_PATTERN.fullmatch(normalized_stock_id) is None:
         return pd.DataFrame(columns=["stock_id", *FINANCIAL_COLUMNS[1:], *PILOT_DETAIL_COLUMNS])
 
-    start_date = start_date or (
-        pd.Timestamp.now("UTC").normalize().replace(month=1, day=1) - pd.DateOffset(years=1)
-    ).strftime("%Y-%m-%d")
+    start_date = start_date or _default_pilot_start_date()
     request_session = session or requests.Session()
 
-    income_raw = _fetch_finmind_dataset(
-        "TaiwanStockFinancialStatements",
-        data_id=normalized_stock_id,
-        start_date=start_date,
-        session=request_session,
+    income_raw = _limit_frame_to_latest_dates(
+        _fetch_finmind_dataset(
+            "TaiwanStockFinancialStatements",
+            data_id=normalized_stock_id,
+            start_date=start_date,
+            session=request_session,
+        ),
+        max_dates=DEFAULT_PILOT_STATEMENT_PERIODS,
     )
-    balance_raw = _fetch_finmind_dataset(
-        "TaiwanStockBalanceSheet",
-        data_id=normalized_stock_id,
-        start_date=start_date,
-        session=request_session,
+    balance_raw = _limit_frame_to_latest_dates(
+        _fetch_finmind_dataset(
+            "TaiwanStockBalanceSheet",
+            data_id=normalized_stock_id,
+            start_date=start_date,
+            session=request_session,
+        ),
+        max_dates=DEFAULT_PILOT_STATEMENT_PERIODS,
     )
-    cash_raw = _fetch_finmind_dataset(
-        "TaiwanStockCashFlowsStatement",
-        data_id=normalized_stock_id,
-        start_date=start_date,
-        session=request_session,
+    cash_raw = _limit_frame_to_latest_dates(
+        _fetch_finmind_dataset(
+            "TaiwanStockCashFlowsStatement",
+            data_id=normalized_stock_id,
+            start_date=start_date,
+            session=request_session,
+        ),
+        max_dates=DEFAULT_PILOT_STATEMENT_PERIODS,
     )
-    revenue_raw = _fetch_finmind_dataset(
-        "TaiwanStockMonthRevenue",
-        data_id=normalized_stock_id,
-        start_date=start_date,
-        session=request_session,
+    revenue_raw = _limit_frame_to_latest_dates(
+        _fetch_finmind_dataset(
+            "TaiwanStockMonthRevenue",
+            data_id=normalized_stock_id,
+            start_date=start_date,
+            session=request_session,
+        ),
+        max_dates=DEFAULT_PILOT_MONTHLY_REVENUE_POINTS,
     )
 
     income_date, operating_income = _extract_finmind_latest_value(
@@ -955,6 +998,8 @@ def fetch_price_history(
     stock_info: pd.DataFrame,
     *,
     batch_size: int = DEFAULT_HISTORY_BATCH_SIZE,
+    period: str = DEFAULT_PRICE_HISTORY_PERIOD,
+    interval: str = DEFAULT_PRICE_HISTORY_INTERVAL,
 ) -> pd.DataFrame:
     if stock_info.empty:
         return pd.DataFrame(columns=["ticker", "date", "price"])
@@ -967,8 +1012,8 @@ def fetch_price_history(
         def operation() -> pd.DataFrame:
             return yf.download(
                 tickers=batch_tickers,
-                period="5y",
-                interval="3mo",
+                period=period,
+                interval=interval,
                 auto_adjust=False,
                 progress=False,
                 threads=False,

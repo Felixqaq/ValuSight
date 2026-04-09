@@ -16,8 +16,6 @@ jobs:
         run: cd backend && uv sync
       - name: Run scanner
         run: cd backend && uv run python src/main.py
-        env:
-          FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
       - name: Commit data.json
         run: |
           cp backend/output/data.json frontend/public/data.json

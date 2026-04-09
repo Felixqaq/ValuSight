@@ -1,0 +1,26 @@
+{
+  "agents": [
+    {
+      "agent_id": "a36ea9d9085ac66f4",
+      "agent_type": "oh-my-claudecode:document-specialist",
+      "started_at": "2026-04-09T07:35:50.556Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-09T07:36:49.049Z",
+      "duration_ms": 58493
+    },
+    {
+      "agent_id": "ae9ce58037172499e",
+      "agent_type": "oh-my-claudecode:document-specialist",
+      "started_at": "2026-04-09T07:35:59.376Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-09T07:40:21.873Z",
+      "duration_ms": 262497
+    }
+  ],
+  "total_spawned": 2,
+  "total_completed": 2,
+  "total_failed": 0,
+  "last_updated": "2026-04-09T07:40:21.974Z"
+}

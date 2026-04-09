@@ -1,4 +1,79 @@
 {
-  "updatedAt": "2026-04-02T06:49:54.146Z",
-  "missions": []
+  "updatedAt": "2026-04-09T07:40:21.873Z",
+  "missions": [
+    {
+      "id": "session:702ed3ac-97c8-4423-aaa2-f81a19f56c5a:none",
+      "source": "session",
+      "name": "none",
+      "objective": "Session mission",
+      "createdAt": "2026-04-09T07:35:50.556Z",
+      "updatedAt": "2026-04-09T07:40:21.873Z",
+      "status": "done",
+      "workerCount": 2,
+      "taskCounts": {
+        "total": 2,
+        "pending": 0,
+        "blocked": 0,
+        "inProgress": 0,
+        "completed": 2,
+        "failed": 0
+      },
+      "agents": [
+        {
+          "name": "document-specialist:a36ea9d",
+          "role": "document-specialist",
+          "ownership": "a36ea9d9085ac66f4",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-04-09T07:36:49.049Z"
+        },
+        {
+          "name": "document-specialist:ae9ce58",
+          "role": "document-specialist",
+          "ownership": "ae9ce58037172499e",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-04-09T07:40:21.873Z"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "session-start:a36ea9d9085ac66f4:2026-04-09T07:35:50.556Z",
+          "at": "2026-04-09T07:35:50.556Z",
+          "kind": "update",
+          "agent": "document-specialist:a36ea9d",
+          "detail": "started document-specialist:a36ea9d",
+          "sourceKey": "session-start:a36ea9d9085ac66f4"
+        },
+        {
+          "id": "session-start:ae9ce58037172499e:2026-04-09T07:35:59.376Z",
+          "at": "2026-04-09T07:35:59.376Z",
+          "kind": "update",
+          "agent": "document-specialist:ae9ce58",
+          "detail": "started document-specialist:ae9ce58",
+          "sourceKey": "session-start:ae9ce58037172499e"
+        },
+        {
+          "id": "session-stop:a36ea9d9085ac66f4:2026-04-09T07:36:49.049Z",
+          "at": "2026-04-09T07:36:49.049Z",
+          "kind": "completion",
+          "agent": "document-specialist:a36ea9d",
+          "detail": "completed",
+          "sourceKey": "session-stop:a36ea9d9085ac66f4"
+        },
+        {
+          "id": "session-stop:ae9ce58037172499e:2026-04-09T07:40:21.873Z",
+          "at": "2026-04-09T07:40:21.873Z",
+          "kind": "completion",
+          "agent": "document-specialist:ae9ce58",
+          "detail": "completed",
+          "sourceKey": "session-stop:ae9ce58037172499e"
+        }
+      ]
+    }
+  ]
 }

@@ -30,7 +30,7 @@ def test_export_data_writes_spec_shaped_json(tmp_path: Path) -> None:
                 "is_contrarian": True,
                 "contrarian_drop_pct": -37.5,
                 "risk_tags": ["穩定自由現金流", "高流動性"],
-                "health_checks": [{"label": "流動比率 > 120%", "passed": True, "value": "150.0%"}],
+                "health_checks": [{"label": "流動比率 >= 150%", "passed": True, "value": "150.0%"}],
                 "price_history": [{"date": "2025-01", "price": 60.0, "intrinsic_value": 90.0}],
                 "financial_statements": {
                     "income_statement": {

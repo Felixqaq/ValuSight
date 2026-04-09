@@ -3,8 +3,10 @@ from __future__ import annotations
 import pandas as pd
 
 from src.data_fetcher import (
+    _limit_frame_to_latest_dates,
     _retry_call,
     fetch_financials,
+    fetch_price_history,
     fetch_stock_universe,
     fetch_valuation_metrics,
 )
@@ -233,6 +235,62 @@ def test_fetch_financials_merges_finmind_pilot_details_for_featured_stock(monkey
     assert financials.loc["2408", "financial_statements"]["income_statement"]["title"] == "近一年綜合損益表"
     assert financials.loc["2408", "monthly_revenue"][0]["revenue"] == 1000.0
     assert pd.isna(financials.loc["1101", "finance_costs"])
+
+
+def test_limit_frame_to_latest_dates_keeps_recent_periods_only() -> None:
+    raw = pd.DataFrame(
+        [
+            {"date": "2024-12-31", "type": "Revenue", "value": 1.0},
+            {"date": "2025-03-31", "type": "Revenue", "value": 2.0},
+            {"date": "2025-06-30", "type": "Revenue", "value": 3.0},
+            {"date": "2025-09-30", "type": "Revenue", "value": 4.0},
+            {"date": "2025-12-31", "type": "Revenue", "value": 5.0},
+        ]
+    )
+
+    limited = _limit_frame_to_latest_dates(raw, max_dates=4)
+
+    assert limited["date"].dt.strftime("%Y-%m-%d").drop_duplicates().tolist() == [
+        "2025-03-31",
+        "2025-06-30",
+        "2025-09-30",
+        "2025-12-31",
+    ]
+
+
+def test_fetch_price_history_uses_one_year_monthly_window(monkeypatch) -> None:
+    captured: dict[str, object] = {}
+
+    def fake_download(*, tickers, period, interval, auto_adjust, progress, threads, group_by):
+        captured.update(
+            {
+                "tickers": tickers,
+                "period": period,
+                "interval": interval,
+                "auto_adjust": auto_adjust,
+                "progress": progress,
+                "threads": threads,
+                "group_by": group_by,
+            }
+        )
+        return pd.DataFrame(
+            {
+                "Close": [10.0, 11.0],
+                "High": [11.0, 12.0],
+                "Low": [9.0, 10.0],
+                "Volume": [1000.0, 1100.0],
+            },
+            index=pd.to_datetime(["2025-01-31", "2025-02-28"]),
+        )
+
+    monkeypatch.setattr("src.data_fetcher.yf.download", fake_download)
+
+    history = fetch_price_history(pd.DataFrame([{"ticker": "1101.TW"}]))
+
+    assert captured["period"] == "1y"
+    assert captured["interval"] == "1mo"
+    assert history["ticker"].tolist() == ["1101.TW", "1101.TW"]
+    assert history["price"].tolist() == [10.0, 11.0]
 
 
 def test_fetch_valuation_metrics_normalizes_twse_and_tpex_snapshots(monkeypatch) -> None:

@@ -1,0 +1,4 @@
+{"t":0,"agent":"a36ea9d","agent_type":"document-specialist","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"ae9ce58","agent_type":"document-specialist","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a36ea9d","agent_type":"document-specialist","event":"agent_stop","success":true,"duration_ms":58493}
+{"t":0,"agent":"ae9ce58","agent_type":"document-specialist","event":"agent_stop","success":true,"duration_ms":262497}
