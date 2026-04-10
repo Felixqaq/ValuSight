@@ -28,6 +28,14 @@ npm run dev
 
 Open `http://localhost:3000`.
 
+## Static export
+
+The frontend now supports `next build` static export for GitHub Pages.
+
+- local build: `npm run build`
+- GitHub Pages build: set `GITHUB_PAGES=true`
+- project-site base path: set `PAGES_BASE_PATH=/<repo-name>`
+
 ## Notes
 
 - The repo snapshot is often a featured pilot stock payload rather than a full-market export.

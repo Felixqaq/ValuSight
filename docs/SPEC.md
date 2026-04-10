@@ -11,7 +11,8 @@ ValuSight 是一個台股價值投資分析儀表板。後端負責產生靜態 
 - 先穩定抓到近一年內足夠支撐估值的資料
 - 先算出內在價值與安全邊際
 - 全市場先用簡化財務欄位
-- 詳細三表只保留在 featured pilot stock 驗證模式
+- 詳細三表仍只保留在 featured pilot stock 驗證模式
+- sector `17` 金融股的全市場缺值會以 FinMind 補件
 
 ## 2. 技術棧
 
@@ -23,7 +24,7 @@ ValuSight 是一個台股價值投資分析儀表板。後端負責產生靜態 
 | 資料處理 | Pandas, NumPy | 批次整理與計算 |
 | 官方資料 | TWSE OpenAPI, TPEX OpenAPI | universe、財務基本欄位、估值快照 |
 | 補充資料 | yfinance | 最新價格、52 週高低、指數 |
-| Pilot 補件 | FinMind | featured stock 詳細三表與月營收 |
+| Pilot / Fallback 補件 | FinMind | featured stock 詳細三表、月營收與 sector `17` 缺值補件 |
 | 自動化 | GitHub Actions | 產生並同步 `data.json` |
 
 ## 3. 目前目錄與資料交換
@@ -94,16 +95,21 @@ ValuSight 是一個台股價值投資分析儀表板。後端負責產生靜態 
 - `report_date`
 - `current_assets`
 - `current_liabilities`
+- `total_assets`
 - `total_liabilities`
 - `shareholder_equity`
+- `retained_earnings`
 - `shares_outstanding`
+- `revenue`
 - `operating_income`
+- `ebit`
 - `eps_year_1`
 
 特性:
 
 - 一般產業可直接映射流動資產 / 流動負債
-- 金融或保險等特殊產業可能沒有這些欄位，會輸出空值
+- sector `17` 金融類股票若官方資料缺值，會以 FinMind 只補空值，不覆寫官方已有欄位
+- `total_assets` / `retained_earnings` / `revenue` / `ebit` 主要用於 `Altman Z-Score`
 - `eps_year_2~5` 目前 bulk 流程多半為空
 
 ### 4.4 全市場估值快照
@@ -138,6 +144,25 @@ ValuSight 是一個台股價值投資分析儀表板。後端負責產生靜態 
 
 - 最近 4 個財報期間
 - 最近 12 個月月營收
+
+### 4.6 sector `17` 金融股 fallback
+
+若股票 `sector == '17'`，且官方資料不足以填滿主 pipeline 需要的欄位，後端會向 FinMind 補抓:
+
+- `report_date`
+- `total_liabilities`
+- `shareholder_equity`
+- `operating_income`
+- `finance_costs`
+- `eps_year_1`
+- `operating_cash_flow`
+- `capital_expenditure`
+
+規則:
+
+- 官方資料優先
+- FinMind 只補空值
+- fallback 失敗時不中斷 pipeline，僅保留空值並記錄 warning
 
 ## 5. 估值模型
 
@@ -176,6 +201,22 @@ normalized_value = normalized_eps * 10
 
 - 若只有 `eps_year_1` 有值，直接使用 `eps_year_1`
 
+### 5.4 Altman Z-Score
+
+```python
+z = 1.2 * (working_capital / total_assets)
+  + 1.4 * (retained_earnings / total_assets)
+  + 3.3 * (ebit / total_assets)
+  + 0.6 * (market_cap / total_liabilities)
+  + 1.0 * (revenue / total_assets)
+```
+
+說明:
+
+- 只對非 sector `17` 的一般產業計算
+- sector `17` 一律輸出 `null`
+- 缺少必要欄位時回傳空值，不中斷 pipeline
+
 ## 6. 篩選規則
 
 ### 6.1 安全邊際
@@ -197,8 +238,24 @@ normalized_value = normalized_eps * 10
 - `current_ratio` 缺失時，`risk_control_pass` 退化為只看 `debt_to_equity_pass`
 - `interest_coverage_pass` 仍會輸出，但不是最終 `qualified` 的 gating 條件
 - `operating_cash_flow_3y_pass` 仍保留為健康檢查欄位；若沒有歷史 OCF，則輸出空值
+- sector `17` 不使用這組規則
 
-### 6.3 逆向指標
+### 6.3 sector `17` 金融股篩選
+
+sector `17` 金融股改用專屬檢查:
+
+- `equity_to_assets_ratio >= 5%`
+- `eps_year_1 > 0`
+- `pb_ratio <= 1.5`
+- `pe_ratio <= 15`
+
+規則:
+
+- `risk_control_pass` 由 `equity_to_assets_ratio` 與 `eps_year_1` 判定
+- `safety_margin_pass` 由 `pb_ratio` 與 `pe_ratio` 判定
+- 不再使用 `current_ratio`、`debt_to_equity_ratio`、`interest_coverage` 當作金融股的 gating 條件
+
+### 6.4 逆向指標
 
 ```python
 contrarian_drop_pct = (close_price - week52_high) / week52_high * 100
@@ -219,6 +276,9 @@ is_contrarian = contrarian_drop_pct <= -30
 
 - `stocks` 只包含 `qualified` 的股票
 - `featured_stock` 可存在於 `stocks` 之外
+- `market_confidence.avg_margin_of_safety` 欄位名稱維持不變，但前端文案改解讀為「平均估值餘裕」
+- 一般產業沿用 `margin_of_safety`
+- sector `17` 會改用 `P/B` / `P/E` 相對門檻推算的 valuation buffer
 - pilot 模式下常見情況是:
   - `featured_stock` 有資料
   - `stocks` 為空
@@ -242,6 +302,8 @@ is_contrarian = contrarian_drop_pct <= -30
   - `fcf_yield`
   - `normalized_value`
   - `margin_of_safety`
+  - `altman_z_score`
+  - `altman_zone`
 - 額外資訊:
   - `risk_tags`
   - `health_checks`
@@ -322,5 +384,7 @@ frontend:
 - repo 內沒有「全部台股公司完整三表」本地資料庫
 - 全市場公司目前主要只有簡化財務欄位
 - `fcf_yield` 對大多數 bulk 公司仍可能是空值
+- sector `17` 目前依賴 FinMind 補件，不是完整官方-only coverage
+- `Altman Z-Score` 目前刻意不套用到金融股
 - `price_history` 仍存在於 schema，但它是展示資料，不是估值核心
 - repo 內的 JSON 快照代表當下測試或輸出結果，不代表完整資料倉

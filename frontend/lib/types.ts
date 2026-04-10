@@ -85,6 +85,8 @@ export interface ValuationDetails {
   pe_ratio: number | null
   pb_ratio: number | null
   dividend_yield: number | null
+  altman_z_score?: number | null
+  altman_zone?: string | null
   ncav_formula: string
   current_assets: number | null
   total_liabilities: number | null
@@ -111,6 +113,8 @@ export interface StockRecord {
   normalized_value: number
   margin_of_safety: number
   margin_of_safety_label: string
+  altman_z_score?: number | null
+  altman_zone?: string | null
   is_contrarian: boolean
   contrarian_drop_pct: number
   risk_tags: string[]

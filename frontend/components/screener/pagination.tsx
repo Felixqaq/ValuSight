@@ -36,7 +36,7 @@ export function Pagination({
   const pages = getVisiblePages(currentPage, totalPages)
 
   return (
-    <div className="flex flex-col gap-4 rounded-xl bg-card p-4 shadow-sm ring-1 ring-black/5 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-4 rounded-xl bg-card p-4 shadow-sm ring-1 ring-black/5 dark:ring-white/10 sm:flex-row sm:items-center sm:justify-between">
       <div className="text-sm text-muted-foreground">
         {filteredCount === 0
           ? "沒有符合條件的結果。"
@@ -54,8 +54,8 @@ export function Pagination({
               className={cn(
                 "rounded-lg px-2 py-1 text-sm transition",
                 pageSize === size
-                  ? "bg-[#191c1e] text-white"
-                  : "bg-white text-[#191c1e] hover:bg-[#eef2f6]"
+                  ? "bg-[#191c1e] text-white dark:bg-white dark:text-[#10161f]"
+                  : "bg-white text-[#191c1e] hover:bg-[#eef2f6] dark:bg-card dark:text-foreground dark:hover:bg-muted"
               )}
             >
               {size}
@@ -68,7 +68,7 @@ export function Pagination({
             type="button"
             onClick={() => onPageChange(Math.max(1, currentPage - 1))}
             disabled={currentPage === 1}
-            className="inline-flex size-8 items-center justify-center rounded-lg border border-border bg-white text-[#191c1e] transition hover:bg-[#eef2f6] disabled:opacity-50"
+            className="inline-flex size-8 items-center justify-center rounded-lg border border-border bg-white text-[#191c1e] transition hover:bg-[#eef2f6] disabled:opacity-50 dark:border-white/10 dark:bg-card dark:text-foreground dark:hover:bg-muted"
             aria-label="上一頁"
           >
             <ChevronLeft className="size-4" />
@@ -82,8 +82,8 @@ export function Pagination({
               className={cn(
                 "inline-flex size-8 items-center justify-center rounded-lg border text-sm font-medium transition",
                 currentPage === page
-                  ? "border-[#191c1e] bg-[#191c1e] text-white"
-                  : "border-border bg-white text-[#191c1e] hover:bg-[#eef2f6]"
+                  ? "border-[#191c1e] bg-[#191c1e] text-white dark:border-white dark:bg-white dark:text-[#10161f]"
+                  : "border-border bg-white text-[#191c1e] hover:bg-[#eef2f6] dark:border-white/10 dark:bg-card dark:text-foreground dark:hover:bg-muted"
               )}
             >
               {page}
@@ -94,7 +94,7 @@ export function Pagination({
             type="button"
             onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
             disabled={currentPage === totalPages}
-            className="inline-flex size-8 items-center justify-center rounded-lg border border-border bg-white text-[#191c1e] transition hover:bg-[#eef2f6] disabled:opacity-50"
+            className="inline-flex size-8 items-center justify-center rounded-lg border border-border bg-white text-[#191c1e] transition hover:bg-[#eef2f6] disabled:opacity-50 dark:border-white/10 dark:bg-card dark:text-foreground dark:hover:bg-muted"
             aria-label="下一頁"
           >
             <ChevronRight className="size-4" />

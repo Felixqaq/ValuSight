@@ -14,6 +14,7 @@ import {
   formatInteger,
   formatUpdatedAt,
   getStockDisplayName,
+  hasFeaturedDetailData,
 } from "@/lib/utils"
 
 interface ScreenerDashboardProps {
@@ -50,7 +51,9 @@ export function ScreenerDashboard({ data }: ScreenerDashboardProps) {
   const [selectedStock, setSelectedStock] = useState<StockRecord | null>(null)
   const [isApplying, startTransition] = useTransition()
   const deferredSearchTerm = useDeferredValue(searchTerm)
-  const featuredStock = data.featured_stock ?? null
+  const featuredStock = hasFeaturedDetailData(data.featured_stock ?? null)
+    ? data.featured_stock ?? null
+    : null
 
   const sectors = [
     "所有板塊",
@@ -103,13 +106,13 @@ export function ScreenerDashboard({ data }: ScreenerDashboardProps) {
     <>
       <section className="space-y-8">
         {featuredStock ? (
-          <div className="rounded-xl border border-amber-200/70 bg-amber-50/70 p-5 shadow-sm">
+          <div className="rounded-xl border border-amber-200/70 bg-amber-50/70 p-5 shadow-sm dark:border-amber-500/20 dark:bg-amber-950/20">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div className="space-y-2">
-                <div className="text-[12px] font-semibold tracking-[0.16em] text-amber-700 uppercase">
+                <div className="text-[12px] font-semibold tracking-[0.16em] text-amber-700 uppercase dark:text-amber-300">
                   Pilot 驗證樣本
                 </div>
-                <div className="font-heading text-[24px] font-extrabold tracking-[-0.03em] text-[#191c1e] dark:text-white">
+                <div className="font-heading text-[24px] font-extrabold tracking-[-0.03em] text-foreground">
                   {featuredStock.ticker} - {getStockDisplayName(featuredStock.name)}
                 </div>
                 <p className="max-w-2xl text-[14px] leading-7 text-muted-foreground">
@@ -119,7 +122,7 @@ export function ScreenerDashboard({ data }: ScreenerDashboardProps) {
               <button
                 type="button"
                 onClick={() => setSelectedStock(featuredStock)}
-                className="inline-flex items-center justify-center rounded-full bg-[#191c1e] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2b2f34]"
+                className="inline-flex items-center justify-center rounded-full bg-[#191c1e] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#2b2f34] dark:bg-white dark:text-[#10161f] dark:hover:bg-white/90"
               >
                 查看 {featuredStock.stock_id} 財報明細
               </button>
@@ -127,7 +130,7 @@ export function ScreenerDashboard({ data }: ScreenerDashboardProps) {
           </div>
         ) : null}
 
-        <div className="flex flex-col gap-4 rounded-xl border border-white/70 bg-white/70 p-6 shadow-sm backdrop-blur-sm">
+        <div className="flex flex-col gap-4 rounded-xl border border-white/70 bg-white/70 p-6 shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-card/75">
           <div className="grid gap-6 xl:grid-cols-[minmax(0,1.08fr)_minmax(360px,0.92fr)]">
             <div className="space-y-6">
               <div className="space-y-2">
@@ -147,33 +150,33 @@ export function ScreenerDashboard({ data }: ScreenerDashboardProps) {
                   最新快照更新於 {formatUpdatedAt(data.meta.updated_at)}
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="rounded-full bg-white px-3 py-1 text-[#191c1e] shadow-sm ring-1 ring-black/5">
+                  <span className="rounded-full bg-white px-3 py-1 text-[#191c1e] shadow-sm ring-1 ring-black/5 dark:bg-card dark:text-foreground dark:ring-white/10">
                     掃描 {formatCompactNumber(data.meta.total_stocks_scanned)} 檔
                   </span>
-                  <span className="rounded-full bg-white px-3 py-1 text-[#191c1e] shadow-sm ring-1 ring-black/5">
+                  <span className="rounded-full bg-white px-3 py-1 text-[#191c1e] shadow-sm ring-1 ring-black/5 dark:bg-card dark:text-foreground dark:ring-white/10">
                     合格 {formatInteger(data.meta.total_qualified)} 檔
                   </span>
                 </div>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-3">
-                <div className="rounded-2xl border border-black/5 bg-white px-4 py-4 shadow-xs">
+                <div className="rounded-2xl border border-black/5 bg-white px-4 py-4 shadow-xs dark:border-white/10 dark:bg-card">
                   <div className="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
                     掃描總量
                   </div>
-                  <div className="mt-3 font-heading text-[28px] font-extrabold tracking-[-0.03em] text-[#191c1e]">
+                  <div className="mt-3 font-heading text-[28px] font-extrabold tracking-[-0.03em] text-foreground">
                     {formatCompactNumber(data.meta.total_stocks_scanned)}
                   </div>
                 </div>
-                <div className="rounded-2xl border border-black/5 bg-white px-4 py-4 shadow-xs">
+                <div className="rounded-2xl border border-black/5 bg-white px-4 py-4 shadow-xs dark:border-white/10 dark:bg-card">
                   <div className="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
                     合格標的
                   </div>
-                  <div className="mt-3 font-heading text-[28px] font-extrabold tracking-[-0.03em] text-[#191c1e]">
+                  <div className="mt-3 font-heading text-[28px] font-extrabold tracking-[-0.03em] text-foreground">
                     {formatInteger(data.meta.total_qualified)}
                   </div>
                 </div>
-                <div className="rounded-2xl border border-black/5 bg-white px-4 py-4 shadow-xs">
+                <div className="rounded-2xl border border-black/5 bg-white px-4 py-4 shadow-xs dark:border-white/10 dark:bg-card">
                   <div className="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
                     平均安全邊際
                   </div>
@@ -185,7 +188,7 @@ export function ScreenerDashboard({ data }: ScreenerDashboardProps) {
             </div>
 
             <FilterBar
-              className="h-full border border-black/5 bg-[#f6f1e8]/90 shadow-none"
+              className="h-full border border-black/5 bg-[#f6f1e8]/90 shadow-none dark:border-white/10 dark:bg-[#141b24]"
               searchTerm={searchTerm}
               sectors={sectors}
               selectedSector={selectedSector}

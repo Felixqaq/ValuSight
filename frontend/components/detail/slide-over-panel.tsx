@@ -20,13 +20,20 @@ import { ValuationDetails } from "@/components/detail/valuation-details"
 import { ValuationSummary } from "@/components/detail/valuation-summary"
 import { Badge } from "@/components/ui/badge"
 import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetTitle,
-} from "@/components/ui/sheet"
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog"
 import type { StockRecord } from "@/lib/types"
-import { formatPercent, formatPrice, getStockDisplayName } from "@/lib/utils"
+import {
+  formatPercent,
+  formatPrice,
+  getStockDisplayName,
+  hasFeaturedDetailData,
+  hasFinancialStatementData,
+  hasMonthlyRevenueData,
+} from "@/lib/utils"
 
 interface SlideOverPanelProps {
   open: boolean
@@ -34,6 +41,9 @@ interface SlideOverPanelProps {
   averageFcfYield: number
   onOpenChange: (open: boolean) => void
 }
+
+const DETAIL_WINDOW_CLASS =
+  "h-[calc(100vh-1rem)] w-[calc(100vw-1rem)] max-w-none gap-0 overflow-hidden rounded-[28px] border border-black/10 bg-[#f7f8fa] p-0 shadow-[0_24px_80px_rgba(15,23,42,0.24)] sm:h-[calc(100vh-2rem)] sm:w-[calc(100vw-2rem)] lg:h-[calc(100vh-3rem)] lg:w-[calc(100vw-3rem)] lg:max-w-[1180px] 2xl:max-w-[1280px]"
 
 function getFallbackCompanyDetails(stock: StockRecord) {
   return stock.company_details ?? {
@@ -92,13 +102,12 @@ export function SlideOverPanel({
 
   if (!stock) {
     return (
-      <Sheet open={open} onOpenChange={onOpenChange}>
-        <SheetContent
-          side="right"
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent
           showCloseButton={false}
-          className="w-full max-w-full overflow-hidden border-l border-black/5 bg-background p-0 sm:w-[620px] sm:max-w-[620px]"
+          className={`${DETAIL_WINDOW_CLASS} bg-background`}
         />
-      </Sheet>
+      </Dialog>
     )
   }
 
@@ -120,6 +129,12 @@ export function SlideOverPanel({
       value: stock.market_cap_display,
     },
   ]
+
+  const hasFeaturedDetail = hasFeaturedDetailData(stock)
+  const hasFinancialStatements = hasFinancialStatementData(stock.financial_statements)
+  const hasMonthlyRevenue = hasMonthlyRevenueData(stock.monthly_revenue)
+  const hasPriceHistory = stock.price_history.length > 0
+  const hasHealthChecks = stock.health_checks.length > 0
 
   const detailSections = [
     {
@@ -151,56 +166,63 @@ export function SlideOverPanel({
       id: "financial-statements",
       label: "財務報表",
       icon: FileText,
-      content: <FinancialStatements data={stock.financial_statements} />,
+      content: hasFinancialStatements ? (
+        <FinancialStatements data={stock.financial_statements} />
+      ) : null,
     },
     {
       id: "monthly-revenue",
       label: "月營收",
       icon: BarChart3,
-      content: <MonthlyRevenue data={stock.monthly_revenue} />,
+      content: hasMonthlyRevenue ? (
+        <MonthlyRevenue data={stock.monthly_revenue} />
+      ) : null,
     },
     {
       id: "price-chart",
       label: "價格對照",
       icon: TrendingUp,
-      content: (
+      content: hasPriceHistory ? (
         <PriceChart history={stock.price_history} currency={stock.currency} />
-      ),
+      ) : null,
     },
     {
       id: "health-checklist",
       label: "健康檢查",
       icon: ShieldCheck,
-      content: <HealthChecklist items={stock.health_checks} />,
+      content: hasHealthChecks ? (
+        <HealthChecklist items={stock.health_checks} />
+      ) : null,
     },
   ].filter((section) => section.content !== null)
 
   return (
-    <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent
-        side="right"
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent
         showCloseButton={false}
-        className="w-full max-w-full overflow-hidden border-l border-black/5 bg-[#f7f8fa] p-0 sm:w-[620px] sm:max-w-[620px]"
+        className={DETAIL_WINDOW_CLASS}
       >
         <>
-          <div className="border-b border-[#e6e8ea] bg-background px-6 py-6 shadow-[0_1px_0_rgba(15,23,42,0.04)] sm:px-8">
+          <div className="border-b border-[#e6e8ea] bg-background px-6 py-5 shadow-[0_1px_0_rgba(15,23,42,0.04)] sm:px-8 xl:px-10">
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge className="rounded-[4px] bg-emphasis px-2 py-1 text-[10px] font-bold tracking-[0.12em] text-white uppercase">
                     {stock.exchange}
                   </Badge>
-                  <Badge className="rounded-[4px] border border-black/5 bg-white px-2 py-1 text-[10px] font-bold tracking-[0.12em] text-[#45464d] uppercase shadow-none">
-                    Featured pilot
-                  </Badge>
+                  {hasFeaturedDetail ? (
+                    <Badge className="rounded-[4px] border border-black/5 bg-white px-2 py-1 text-[10px] font-bold tracking-[0.12em] text-[#45464d] uppercase shadow-none">
+                      Featured pilot
+                    </Badge>
+                  ) : null}
                 </div>
                 <div className="space-y-1">
-                  <SheetTitle className="font-heading text-[24px] font-extrabold tracking-[-0.03em] text-[#191c1e] dark:text-white">
+                  <DialogTitle className="font-heading text-[24px] font-extrabold tracking-[-0.03em] text-[#191c1e] xl:text-[28px] dark:text-white">
                     {stock.ticker} - {getStockDisplayName(stock.name)}
-                  </SheetTitle>
-                  <SheetDescription className="text-[14px] text-[#45464d] dark:text-[#a3b2c8]">
+                  </DialogTitle>
+                  <DialogDescription className="text-[14px] text-[#45464d] dark:text-[#a3b2c8]">
                     以投資備忘錄式版面整合估值、三表與月營收，方便快速完成 featured stock 驗證。
-                  </SheetDescription>
+                  </DialogDescription>
                 </div>
               </div>
 
@@ -213,27 +235,25 @@ export function SlideOverPanel({
                 <X className="size-4" />
               </button>
             </div>
-          </div>
 
-          <div className="flex-1 overflow-y-auto px-6 py-8 sm:px-8">
-            <div className="sticky top-0 z-20 -mx-6 -mt-8 mb-8 space-y-4 border-b border-[#e6e8ea] bg-[#f7f8fa]/95 px-6 py-4 backdrop-blur sm:-mx-8 sm:px-8">
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="mt-4 space-y-3 border-t border-[#e6e8ea] pt-4">
+              <div className="flex flex-wrap gap-2">
                 {heroStats.map((stat) => (
                   <div
                     key={stat.label}
-                    className="rounded-2xl border border-black/5 bg-white/95 px-4 py-3 shadow-sm"
+                    className="min-w-[132px] rounded-2xl border border-black/5 bg-[#f4f6f8] px-3 py-2"
                   >
-                    <div className="text-[10px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+                    <div className="text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
                       {stat.label}
                     </div>
-                    <div className="mt-2 font-heading text-[18px] font-bold text-[#191c1e] dark:text-white">
+                    <div className="mt-1 font-heading text-[16px] font-bold text-[#191c1e] dark:text-white">
                       {stat.value}
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="flex gap-2 overflow-x-auto pb-1">
+              <div className="flex flex-wrap gap-2">
                 {detailSections.map((section) => {
                   const Icon = section.icon
 
@@ -242,7 +262,7 @@ export function SlideOverPanel({
                       key={section.id}
                       type="button"
                       onClick={() => handleSectionJump(section.id)}
-                      className="inline-flex shrink-0 items-center gap-2 rounded-full border border-black/5 bg-white px-3 py-2 text-[12px] font-semibold text-[#191c1e] shadow-sm transition hover:border-[#191c1e]/15 hover:bg-white"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white px-3 py-1.5 text-[11px] font-semibold text-[#191c1e] transition hover:border-[#191c1e]/15 hover:bg-[#f8fafc]"
                     >
                       <Icon className="size-3.5 text-muted-foreground" />
                       <span>{section.label}</span>
@@ -251,13 +271,15 @@ export function SlideOverPanel({
                 })}
               </div>
             </div>
+          </div>
 
-            <div className="space-y-5">
+          <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-8 xl:px-10">
+            <div className="space-y-4 2xl:space-y-5">
               {detailSections.map((section) => (
                 <div
                   key={section.id}
                   id={section.id}
-                  className="scroll-mt-28 rounded-[28px] border border-black/5 bg-white p-5 shadow-sm sm:p-6"
+                  className="scroll-mt-6 rounded-[28px] border border-black/5 bg-white p-5 shadow-sm sm:p-6 xl:p-7"
                 >
                   {section.content}
                 </div>
@@ -265,11 +287,11 @@ export function SlideOverPanel({
             </div>
           </div>
 
-          <div className="border-t border-[#e6e8ea] bg-background px-6 py-6 sm:px-8">
-            <DetailFooter />
+          <div className="border-t border-[#e6e8ea] bg-background px-6 py-6 sm:px-8 xl:px-10">
+            <DetailFooter stock={stock} />
           </div>
         </>
-      </SheetContent>
-    </Sheet>
+      </DialogContent>
+    </Dialog>
   )
 }

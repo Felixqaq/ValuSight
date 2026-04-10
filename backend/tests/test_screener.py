@@ -63,35 +63,45 @@ def test_screen_stocks_uses_current_ratio_and_debt_to_equity_for_risk_control() 
     assert bool(screened.loc[1, "qualified"]) is False
 
 
-def test_screen_stocks_lets_financial_rows_fall_back_to_debt_to_equity() -> None:
+def test_screen_stocks_uses_financial_sector_specific_rules() -> None:
     frame = pd.DataFrame(
         [
             {
                 "ticker": "2882.TW",
+                "sector": "17",
                 "close_price": 30.0,
                 "ncav_per_share": None,
                 "normalized_value": 60.0,
                 "current_assets": None,
                 "current_liabilities": None,
+                "total_assets": 2000.0,
                 "week52_high": 50.0,
-                "shareholder_equity": 100.0,
-                "total_liabilities": 180.0,
-                "operating_income": None,
+                "shareholder_equity": 130.0,
+                "total_liabilities": 1870.0,
+                "eps_year_1": 2.2,
+                "pe_ratio": 11.5,
+                "pb_ratio": 1.25,
+                "operating_income": 400.0,
                 "finance_costs": None,
                 "fcf_is_undervalued": False,
                 "margin_of_safety_label": "+50.0% 安全邊際",
             },
             {
                 "ticker": "2881.TW",
+                "sector": "17",
                 "close_price": 30.0,
                 "ncav_per_share": None,
                 "normalized_value": 60.0,
                 "current_assets": None,
                 "current_liabilities": None,
+                "total_assets": 2000.0,
                 "week52_high": 50.0,
-                "shareholder_equity": 100.0,
-                "total_liabilities": 250.0,
-                "operating_income": None,
+                "shareholder_equity": 60.0,
+                "total_liabilities": 1940.0,
+                "eps_year_1": -0.2,
+                "pe_ratio": 18.0,
+                "pb_ratio": 1.8,
+                "operating_income": 100.0,
                 "finance_costs": None,
                 "fcf_is_undervalued": False,
                 "margin_of_safety_label": "+50.0% 安全邊際",
@@ -103,11 +113,19 @@ def test_screen_stocks_lets_financial_rows_fall_back_to_debt_to_equity() -> None
 
     assert pd.isna(screened.loc[0, "current_ratio"])
     assert pd.isna(screened.loc[0, "current_ratio_pass"])
-    assert bool(screened.loc[0, "debt_to_equity_pass"]) is True
+    assert bool(screened.loc[0, "financial_equity_to_assets_pass"]) is True
+    assert bool(screened.loc[0, "financial_eps_positive_pass"]) is True
+    assert bool(screened.loc[0, "financial_pb_pass"]) is True
+    assert bool(screened.loc[0, "financial_pe_pass"]) is True
     assert bool(screened.loc[0, "risk_control_pass"]) is True
     assert bool(screened.loc[0, "qualified"]) is True
+    assert screened.loc[0, "risk_tags"] == ["資本穩健", "低淨值比", "絕佳逆向機會"]
+    assert screened.loc[0, "health_checks"][0]["label"] == "股東權益 / 資產 >= 5%"
 
     assert pd.isna(screened.loc[1, "current_ratio_pass"])
-    assert bool(screened.loc[1, "debt_to_equity_pass"]) is False
+    assert bool(screened.loc[1, "financial_equity_to_assets_pass"]) is False
+    assert bool(screened.loc[1, "financial_eps_positive_pass"]) is False
+    assert bool(screened.loc[1, "financial_pb_pass"]) is False
+    assert bool(screened.loc[1, "financial_pe_pass"]) is False
     assert bool(screened.loc[1, "risk_control_pass"]) is False
     assert bool(screened.loc[1, "qualified"]) is False

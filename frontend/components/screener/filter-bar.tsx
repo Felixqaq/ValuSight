@@ -40,7 +40,12 @@ export function FilterBar({
   onApply,
 }: FilterBarProps) {
   return (
-    <section className={cn("rounded-xl bg-card p-6 shadow-sm ring-1 ring-black/5", className)}>
+    <section
+      className={cn(
+        "rounded-xl bg-card p-6 shadow-sm ring-1 ring-black/5 dark:ring-white/10",
+        className
+      )}
+    >
       <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-end">
           <div className="w-full xl:w-[352px]">
@@ -53,7 +58,7 @@ export function FilterBar({
                 value={searchTerm}
                 onChange={(event) => onSearchTermChange(event.target.value)}
                 placeholder="輸入代碼，例如 AAPL 或 2330"
-                className="h-11 rounded-lg border-input bg-white pl-9 text-[14px] shadow-xs"
+                className="h-11 rounded-lg border-input bg-white pl-9 text-[14px] shadow-xs dark:border-white/10 dark:bg-[#141b24] dark:text-foreground"
               />
             </div>
           </div>
@@ -63,7 +68,7 @@ export function FilterBar({
               產業板塊
             </label>
             <Select value={selectedSector} onValueChange={onSectorChange}>
-              <SelectTrigger className="h-11 w-full rounded-lg bg-white shadow-xs">
+              <SelectTrigger className="h-11 w-full rounded-lg bg-white shadow-xs dark:border-white/10 dark:bg-[#141b24] dark:text-foreground">
                 <SelectValue placeholder="所有板塊" />
               </SelectTrigger>
               <SelectContent>
@@ -81,7 +86,7 @@ export function FilterBar({
               <label className="text-[12px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
                 安全邊際 (%)
               </label>
-              <span className="text-[12px] font-semibold text-[#0f172a]">
+              <span className="text-[12px] font-semibold text-foreground">
                 &gt; {marginOfSafety}%
               </span>
             </div>

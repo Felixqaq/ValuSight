@@ -1,23 +1,62 @@
 "use client"
 
-import { ArrowRight } from "lucide-react"
+import { Bookmark, BookmarkCheck } from "lucide-react"
+import { useSyncExternalStore } from "react"
 
 import { Button } from "@/components/ui/button"
+import type { StockRecord } from "@/lib/types"
+import {
+  getServerWatchlistSnapshot,
+  getWatchlistSnapshot,
+  removeWatchlistEntry,
+  subscribeWatchlist,
+  upsertWatchlistEntry,
+} from "@/lib/watchlist"
 
-export function DetailFooter() {
+interface DetailFooterProps {
+  stock: StockRecord
+}
+
+export function DetailFooter({ stock }: DetailFooterProps) {
+  const watchlist = useSyncExternalStore(
+    subscribeWatchlist,
+    getWatchlistSnapshot,
+    getServerWatchlistSnapshot
+  )
+  const isInWatchlist = watchlist.some((entry) => entry.stock_id === stock.stock_id)
+
+  function handleWatchlistToggle() {
+    if (isInWatchlist) {
+      removeWatchlistEntry(stock.stock_id)
+      return
+    }
+
+    upsertWatchlistEntry(stock)
+  }
+
   return (
-    <div className="space-y-3">
-      <Button className="h-12 w-full rounded-xl bg-[#191c1e] text-[14px] font-semibold tracking-[0.02em] text-white shadow-lg hover:opacity-90">
-        生成投資信賴報告
-        <ArrowRight className="ml-1 size-4" />
+    <div className="space-y-2">
+      <Button
+        type="button"
+        onClick={handleWatchlistToggle}
+        className="h-12 w-full rounded-xl bg-[#191c1e] text-[14px] font-semibold tracking-[0.02em] text-white shadow-lg hover:opacity-90"
+      >
+        {isInWatchlist ? (
+          <>
+            <BookmarkCheck className="mr-2 size-4" />
+            已加入觀察名單
+          </>
+        ) : (
+          <>
+            <Bookmark className="mr-2 size-4" />
+            加入觀察名單
+          </>
+        )}
       </Button>
 
-      <Button
-        variant="ghost"
-        className="h-10 w-full rounded-xl bg-transparent text-[12px] font-semibold tracking-[0.12em] text-muted-foreground uppercase hover:bg-transparent hover:text-[#191c1e] dark:hover:text-white"
-      >
-        加入觀察名單
-      </Button>
+      <div className="text-center text-[12px] text-muted-foreground">
+        觀察名單暫存在目前瀏覽器，不會同步到後端。
+      </div>
     </div>
   )
 }

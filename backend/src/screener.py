@@ -5,6 +5,11 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+FINANCIAL_SECTOR_CODE = "17"
+FINANCIAL_EQUITY_TO_ASSETS_THRESHOLD = 5.0
+FINANCIAL_PB_RATIO_THRESHOLD = 1.5
+FINANCIAL_PE_RATIO_THRESHOLD = 15.0
+
 
 def _numeric_column(frame: pd.DataFrame, column: str) -> pd.Series:
     if column not in frame.columns:
@@ -18,8 +23,24 @@ def _flag_is_true(value: Any) -> bool:
     return bool(value)
 
 
+def _is_financial_sector(row: pd.Series) -> bool:
+    value = row.get("sector")
+    if value is None or pd.isna(value):
+        return False
+    return str(value).strip() == FINANCIAL_SECTOR_CODE
+
+
 def _build_risk_tags(row: pd.Series) -> list[str]:
     tags: list[str] = []
+    if _is_financial_sector(row):
+        if _flag_is_true(row.get("financial_equity_to_assets_pass")):
+            tags.append("資本穩健")
+        if _flag_is_true(row.get("financial_pb_pass")):
+            tags.append("低淨值比")
+        if _flag_is_true(row.get("is_contrarian")):
+            tags.append("絕佳逆向機會")
+        return tags
+
     if _flag_is_true(row.get("fcf_is_undervalued")):
         tags.append("穩定自由現金流")
     if _flag_is_true(row.get("current_ratio_pass")):
@@ -30,6 +51,34 @@ def _build_risk_tags(row: pd.Series) -> list[str]:
 
 
 def _build_health_checks(row: pd.Series) -> list[dict[str, Any]]:
+    if _is_financial_sector(row):
+        return [
+            {
+                "label": "股東權益 / 資產 >= 5%",
+                "passed": _flag_is_true(row.get("financial_equity_to_assets_pass")),
+                "value": (
+                    f"{row.get('equity_to_assets_ratio', np.nan):.1f}%"
+                    if pd.notna(row.get("equity_to_assets_ratio"))
+                    else "N/A"
+                ),
+            },
+            {
+                "label": "年化 EPS > 0",
+                "passed": _flag_is_true(row.get("financial_eps_positive_pass")),
+                "value": f"{row.get('eps_year_1', np.nan):.2f}" if pd.notna(row.get("eps_year_1")) else "N/A",
+            },
+            {
+                "label": "P/B <= 1.5x",
+                "passed": _flag_is_true(row.get("financial_pb_pass")),
+                "value": f"{row.get('pb_ratio', np.nan):.2f}x" if pd.notna(row.get("pb_ratio")) else "N/A",
+            },
+            {
+                "label": "P/E <= 15x",
+                "passed": _flag_is_true(row.get("financial_pe_pass")),
+                "value": f"{row.get('pe_ratio', np.nan):.2f}x" if pd.notna(row.get("pe_ratio")) else "N/A",
+            },
+        ]
+
     return [
         {
             "label": "流動比率 >= 150%",
@@ -64,6 +113,7 @@ def screen_stocks(frame: pd.DataFrame) -> pd.DataFrame:
     current_assets = _numeric_column(screened, "current_assets")
     current_liabilities = _numeric_column(screened, "current_liabilities")
     total_liabilities = _numeric_column(screened, "total_liabilities")
+    total_assets = _numeric_column(screened, "total_assets")
     shareholder_equity = _numeric_column(screened, "shareholder_equity")
     close_price = _numeric_column(screened, "close_price")
     week52_high = _numeric_column(screened, "week52_high")
@@ -71,6 +121,14 @@ def screen_stocks(frame: pd.DataFrame) -> pd.DataFrame:
     finance_costs = _numeric_column(screened, "finance_costs")
     ncav_per_share = _numeric_column(screened, "ncav_per_share")
     normalized_value = _numeric_column(screened, "normalized_value")
+    pe_ratio = _numeric_column(screened, "pe_ratio")
+    pb_ratio = _numeric_column(screened, "pb_ratio")
+    eps_year_1 = _numeric_column(screened, "eps_year_1")
+    is_financial_sector = (
+        screened["sector"].astype("string").str.strip().eq(FINANCIAL_SECTOR_CODE)
+        if "sector" in screened.columns
+        else pd.Series(False, index=screened.index, dtype="bool")
+    )
 
     screened["current_ratio"] = np.where(
         current_liabilities > 0,
@@ -94,9 +152,30 @@ def screen_stocks(frame: pd.DataFrame) -> pd.DataFrame:
         screened["operating_cash_flow_3y_pass"] = pd.Series(None, index=screened.index, dtype="object")
         screened["operating_cash_flow_3y_min"] = np.nan
 
-    screened["safety_margin_pass"] = (
+    general_safety_margin_pass = (
         (close_price < ncav_per_share * 0.7)
         | (close_price < normalized_value * 0.7)
+    )
+    financial_pb_pass = pd.Series(None, index=screened.index, dtype="object")
+    has_pb_ratio = pb_ratio.notna()
+    financial_pb_pass.loc[has_pb_ratio] = pb_ratio.loc[has_pb_ratio] <= FINANCIAL_PB_RATIO_THRESHOLD
+    screened["financial_pb_pass"] = financial_pb_pass
+
+    financial_pe_pass = pd.Series(None, index=screened.index, dtype="object")
+    has_pe_ratio = pe_ratio.notna()
+    financial_pe_pass.loc[has_pe_ratio] = pe_ratio.loc[has_pe_ratio] <= FINANCIAL_PE_RATIO_THRESHOLD
+    screened["financial_pe_pass"] = financial_pe_pass
+
+    financial_value_pass = (
+        pb_ratio.le(FINANCIAL_PB_RATIO_THRESHOLD)
+        & pe_ratio.le(FINANCIAL_PE_RATIO_THRESHOLD)
+        & pb_ratio.notna()
+        & pe_ratio.notna()
+    )
+    screened["safety_margin_pass"] = np.where(
+        is_financial_sector,
+        financial_value_pass,
+        general_safety_margin_pass,
     )
     screened["debt_to_equity_ratio"] = np.where(
         shareholder_equity > 0,
@@ -108,10 +187,40 @@ def screen_stocks(frame: pd.DataFrame) -> pd.DataFrame:
     screened["debt_to_equity_pass"] = debt_to_equity_pass
 
     current_ratio_pass_bool = current_ratio.fillna(np.nan).ge(150.0) & current_ratio.notna()
-    screened["risk_control_pass"] = np.where(
+    general_risk_control_pass = np.where(
         has_current_ratio,
         current_ratio_pass_bool & debt_to_equity_pass,
         debt_to_equity_pass,
+    )
+
+    screened["equity_to_assets_ratio"] = np.where(
+        total_assets > 0,
+        shareholder_equity / total_assets * 100.0,
+        np.nan,
+    )
+    equity_to_assets_ratio = _numeric_column(screened, "equity_to_assets_ratio")
+    financial_equity_to_assets_pass = pd.Series(None, index=screened.index, dtype="object")
+    has_equity_to_assets_ratio = equity_to_assets_ratio.notna()
+    financial_equity_to_assets_pass.loc[has_equity_to_assets_ratio] = (
+        equity_to_assets_ratio.loc[has_equity_to_assets_ratio] >= FINANCIAL_EQUITY_TO_ASSETS_THRESHOLD
+    )
+    screened["financial_equity_to_assets_pass"] = financial_equity_to_assets_pass
+
+    financial_eps_positive_pass = pd.Series(None, index=screened.index, dtype="object")
+    has_eps = eps_year_1.notna()
+    financial_eps_positive_pass.loc[has_eps] = eps_year_1.loc[has_eps] > 0
+    screened["financial_eps_positive_pass"] = financial_eps_positive_pass
+
+    financial_risk_control_pass = (
+        equity_to_assets_ratio.ge(FINANCIAL_EQUITY_TO_ASSETS_THRESHOLD)
+        & eps_year_1.gt(0)
+        & equity_to_assets_ratio.notna()
+        & eps_year_1.notna()
+    )
+    screened["risk_control_pass"] = np.where(
+        is_financial_sector,
+        financial_risk_control_pass,
+        general_risk_control_pass,
     )
 
     screened["contrarian_drop_pct"] = np.where(

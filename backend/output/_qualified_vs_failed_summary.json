@@ -1,0 +1,458 @@
+{
+  "total_scanned": 1956,
+  "qualified": 31,
+  "failed": 1925,
+  "qualified_rate_pct": 1.58,
+  "qualified_breakdown": {
+    "financial_count": 10,
+    "general_count": 21,
+    "median_pb_ratio": 1.02,
+    "median_pe_ratio": 6.9,
+    "median_market_cap_billion": 11.99,
+    "median_margin_of_safety": 32.76,
+    "median_altman_z": 1232.86
+  },
+  "failed_breakdown": {
+    "financial_count": 31,
+    "general_count": 1894,
+    "median_pb_ratio": 1.78,
+    "median_pe_ratio": 21.16,
+    "median_market_cap_billion": 4.96,
+    "median_margin_of_safety": -172.02,
+    "median_altman_z": 1725.61
+  },
+  "failure_split": {
+    "fail_safety_only": 1347,
+    "fail_risk_only": 21,
+    "fail_both": 557
+  },
+  "general_failure_reasons": {
+    "count": 1894,
+    "current_ratio_lt_150": 511,
+    "current_ratio_missing": 9,
+    "debt_to_equity_gt_200": 211,
+    "interest_coverage_le_5": 0,
+    "interest_coverage_missing": 1894,
+    "median_current_ratio": 205.62,
+    "median_debt_to_equity_ratio": 68.34,
+    "median_interest_coverage": null
+  },
+  "financial_failure_reasons": {
+    "count": 31,
+    "equity_to_assets_lt_5": 1,
+    "eps_le_0": 0,
+    "pb_gt_1_5": 9,
+    "pe_gt_15": 16,
+    "median_equity_to_assets_ratio": 8.69,
+    "median_pb_ratio": 1.34,
+    "median_pe_ratio": 15.31
+  },
+  "top_sectors_by_qualified": [
+    {
+      "sector": "17",
+      "industry": null,
+      "total": 41,
+      "qualified": 10,
+      "pass_rate_pct": 24.39
+    },
+    {
+      "sector": "14",
+      "industry": null,
+      "total": 87,
+      "qualified": 5,
+      "pass_rate_pct": 5.75
+    },
+    {
+      "sector": "32",
+      "industry": null,
+      "total": 26,
+      "qualified": 2,
+      "pass_rate_pct": 7.69
+    },
+    {
+      "sector": "15",
+      "industry": null,
+      "total": 33,
+      "qualified": 2,
+      "pass_rate_pct": 6.06
+    },
+    {
+      "sector": "11",
+      "industry": null,
+      "total": 11,
+      "qualified": 1,
+      "pass_rate_pct": 9.09
+    },
+    {
+      "sector": "06",
+      "industry": null,
+      "total": 17,
+      "qualified": 1,
+      "pass_rate_pct": 5.88
+    },
+    {
+      "sector": "18",
+      "industry": null,
+      "total": 19,
+      "qualified": 1,
+      "pass_rate_pct": 5.26
+    },
+    {
+      "sector": "03",
+      "industry": null,
+      "total": 25,
+      "qualified": 1,
+      "pass_rate_pct": 4.0
+    },
+    {
+      "sector": "37",
+      "industry": null,
+      "total": 27,
+      "qualified": 1,
+      "pass_rate_pct": 3.7
+    },
+    {
+      "sector": "35",
+      "industry": null,
+      "total": 41,
+      "qualified": 1,
+      "pass_rate_pct": 2.44
+    }
+  ],
+  "top_sectors_by_failed": [
+    {
+      "sector": "28",
+      "industry": null,
+      "total_failed": 210
+    },
+    {
+      "sector": "24",
+      "industry": null,
+      "total_failed": 201
+    },
+    {
+      "sector": "22",
+      "industry": null,
+      "total_failed": 152
+    },
+    {
+      "sector": "26",
+      "industry": null,
+      "total_failed": 116
+    },
+    {
+      "sector": "25",
+      "industry": null,
+      "total_failed": 111
+    },
+    {
+      "sector": "05",
+      "industry": null,
+      "total_failed": 98
+    },
+    {
+      "sector": "20",
+      "industry": null,
+      "total_failed": 95
+    },
+    {
+      "sector": "31",
+      "industry": null,
+      "total_failed": 95
+    },
+    {
+      "sector": "27",
+      "industry": null,
+      "total_failed": 91
+    },
+    {
+      "sector": "14",
+      "industry": null,
+      "total_failed": 82
+    }
+  ],
+  "qualified_examples": [
+    {
+      "stock_id": "4523",
+      "sector": "05",
+      "__industry": null,
+      "qualified": true,
+      "safety_margin_pass": true,
+      "risk_control_pass": true,
+      "pb_ratio": 0.88,
+      "pe_ratio": 1.32,
+      "margin_of_safety": 86.76999067253394,
+      "current_ratio": 236.65756319856476,
+      "debt_to_equity_ratio": 42.608001281303274,
+      "altman_z_score": 1232.8559324069176
+    },
+    {
+      "stock_id": "2718",
+      "sector": "14",
+      "__industry": null,
+      "qualified": true,
+      "safety_margin_pass": true,
+      "risk_control_pass": true,
+      "pb_ratio": 0.64,
+      "pe_ratio": 2.73,
+      "margin_of_safety": 72.6682413004365,
+      "current_ratio": 456.54790014704645,
+      "debt_to_equity_ratio": 26.10237808236318,
+      "altman_z_score": 1490.0546936480944
+    },
+    {
+      "stock_id": "2102",
+      "sector": "11",
+      "__industry": null,
+      "qualified": true,
+      "safety_margin_pass": true,
+      "risk_control_pass": true,
+      "pb_ratio": 0.96,
+      "pe_ratio": 3.19,
+      "margin_of_safety": 68.15286624203823,
+      "current_ratio": 1077.1832466301503,
+      "debt_to_equity_ratio": 27.340000024876748,
+      "altman_z_score": 2153.702483725752
+    },
+    {
+      "stock_id": "3708",
+      "sector": "35",
+      "__industry": null,
+      "qualified": true,
+      "safety_margin_pass": true,
+      "risk_control_pass": true,
+      "pb_ratio": 0.76,
+      "pe_ratio": 3.03,
+      "margin_of_safety": 67.95052010120888,
+      "current_ratio": 255.99798291441752,
+      "debt_to_equity_ratio": 22.706764886315874,
+      "altman_z_score": 1921.7615030566549
+    },
+    {
+      "stock_id": "3609",
+      "sector": "28",
+      "__industry": null,
+      "qualified": true,
+      "safety_margin_pass": true,
+      "risk_control_pass": true,
+      "pb_ratio": 1.9,
+      "pe_ratio": 4.03,
+      "margin_of_safety": 59.73520189802224,
+      "current_ratio": 177.03957058066538,
+      "debt_to_equity_ratio": 97.75919322529866,
+      "altman_z_score": 1167.6171989888755
+    },
+    {
+      "stock_id": "4303",
+      "sector": "03",
+      "__industry": null,
+      "qualified": true,
+      "safety_margin_pass": true,
+      "risk_control_pass": true,
+      "pb_ratio": 1.47,
+      "pe_ratio": 4.85,
+      "margin_of_safety": 51.479821996303954,
+      "current_ratio": 247.42374882145074,
+      "debt_to_equity_ratio": 23.915799687317516,
+      "altman_z_score": 3678.450841038955
+    },
+    {
+      "stock_id": "6596",
+      "sector": "32",
+      "__industry": null,
+      "qualified": true,
+      "safety_margin_pass": true,
+      "risk_control_pass": true,
+      "pb_ratio": 2.19,
+      "pe_ratio": 5.1,
+      "margin_of_safety": 49.017525225703665,
+      "current_ratio": 165.59610108429828,
+      "debt_to_equity_ratio": 82.7926231416063,
+      "altman_z_score": 1592.7395949292118
+    },
+    {
+      "stock_id": "2915",
+      "sector": "18",
+      "__industry": null,
+      "qualified": true,
+      "safety_margin_pass": true,
+      "risk_control_pass": true,
+      "pb_ratio": 0.5,
+      "pe_ratio": 5.28,
+      "margin_of_safety": 48.97739340594305,
+      "current_ratio": 416.66599706864866,
+      "debt_to_equity_ratio": 12.879812190067335,
+      "altman_z_score": 2369.4756823571543
+    },
+    {
+      "stock_id": "2498",
+      "sector": "27",
+      "__industry": null,
+      "qualified": true,
+      "safety_margin_pass": true,
+      "risk_control_pass": true,
+      "pb_ratio": 1.28,
+      "pe_ratio": 5.64,
+      "margin_of_safety": 44.38280378069196,
+      "current_ratio": 152.47408558959387,
+      "debt_to_equity_ratio": 44.584561289974005,
+      "altman_z_score": 1696.4151895600914
+    },
+    {
+      "stock_id": "1608",
+      "sector": "06",
+      "__industry": null,
+      "qualified": true,
+      "safety_margin_pass": true,
+      "risk_control_pass": true,
+      "pb_ratio": 1.43,
+      "pe_ratio": 5.87,
+      "margin_of_safety": 41.81818181818181,
+      "current_ratio": 182.7823955339946,
+      "debt_to_equity_ratio": 60.666726033465125,
+      "altman_z_score": 2092.1503173990486
+    }
+  ],
+  "failed_examples": [
+    {
+      "stock_id": "2258",
+      "sector": "12",
+      "__industry": null,
+      "qualified": false,
+      "safety_margin_pass": false,
+      "risk_control_pass": false,
+      "pb_ratio": 3.6,
+      "pe_ratio": null,
+      "margin_of_safety": -62669423.474894255,
+      "current_ratio": 146.94662842654532,
+      "debt_to_equity_ratio": 26.665630432247934,
+      "altman_z_score": 7942.464939827658
+    },
+    {
+      "stock_id": "3691",
+      "sector": "26",
+      "__industry": null,
+      "qualified": false,
+      "safety_margin_pass": false,
+      "risk_control_pass": true,
+      "pb_ratio": 1.71,
+      "pe_ratio": null,
+      "margin_of_safety": -51525552.84298383,
+      "current_ratio": 284.8219544080611,
+      "debt_to_equity_ratio": 94.43536453501524,
+      "altman_z_score": 1086.021265299316
+    },
+    {
+      "stock_id": "6550",
+      "sector": "22",
+      "__industry": null,
+      "qualified": false,
+      "safety_margin_pass": false,
+      "risk_control_pass": true,
+      "pb_ratio": 3.11,
+      "pe_ratio": null,
+      "margin_of_safety": -11281558.093310961,
+      "current_ratio": 515.0296999283105,
+      "debt_to_equity_ratio": 54.22369465255657,
+      "altman_z_score": 3427.4890046102196
+    },
+    {
+      "stock_id": "8067",
+      "sector": "29",
+      "__industry": null,
+      "qualified": false,
+      "safety_margin_pass": false,
+      "risk_control_pass": false,
+      "pb_ratio": 1.99,
+      "pe_ratio": null,
+      "margin_of_safety": -7052004.406223029,
+      "current_ratio": 124.11141535872939,
+      "debt_to_equity_ratio": 160.5508728619291,
+      "altman_z_score": 741.9571503629559
+    },
+    {
+      "stock_id": "4121",
+      "sector": "22",
+      "__industry": null,
+      "qualified": false,
+      "safety_margin_pass": false,
+      "risk_control_pass": true,
+      "pb_ratio": 0.9,
+      "pe_ratio": null,
+      "margin_of_safety": -6084024.427949993,
+      "current_ratio": 191.54413740680738,
+      "debt_to_equity_ratio": 157.73508049589614,
+      "altman_z_score": 345.00489799889385
+    },
+    {
+      "stock_id": "4142",
+      "sector": "22",
+      "__industry": null,
+      "qualified": false,
+      "safety_margin_pass": false,
+      "risk_control_pass": true,
+      "pb_ratio": 1.55,
+      "pe_ratio": null,
+      "margin_of_safety": -6003864.252667789,
+      "current_ratio": 211.60670389326762,
+      "debt_to_equity_ratio": 63.5248599677008,
+      "altman_z_score": 1493.5583194625167
+    },
+    {
+      "stock_id": "3234",
+      "sector": "27",
+      "__industry": null,
+      "qualified": false,
+      "safety_margin_pass": false,
+      "risk_control_pass": true,
+      "pb_ratio": 15.7,
+      "pe_ratio": null,
+      "margin_of_safety": -5499804.923902472,
+      "current_ratio": 325.8799953153669,
+      "debt_to_equity_ratio": 38.64744216750593,
+      "altman_z_score": 24381.468439828044
+    },
+    {
+      "stock_id": "4131",
+      "sector": "22",
+      "__industry": null,
+      "qualified": false,
+      "safety_margin_pass": false,
+      "risk_control_pass": false,
+      "pb_ratio": 4.97,
+      "pe_ratio": null,
+      "margin_of_safety": -5210013.695474474,
+      "current_ratio": 138.29403091366842,
+      "debt_to_equity_ratio": 88.07262816996125,
+      "altman_z_score": 3381.12829193882
+    },
+    {
+      "stock_id": "9934",
+      "sector": "38",
+      "__industry": null,
+      "qualified": false,
+      "safety_margin_pass": false,
+      "risk_control_pass": true,
+      "pb_ratio": 0.64,
+      "pe_ratio": null,
+      "margin_of_safety": -5057324.670916404,
+      "current_ratio": 156.74400995066225,
+      "debt_to_equity_ratio": 161.59921623688237,
+      "altman_z_score": 237.16278924319994
+    },
+    {
+      "stock_id": "1799",
+      "sector": "22",
+      "__industry": null,
+      "qualified": false,
+      "safety_margin_pass": false,
+      "risk_control_pass": true,
+      "pb_ratio": 7.66,
+      "pe_ratio": null,
+      "margin_of_safety": -4799956.693310625,
+      "current_ratio": 251.59147761580263,
+      "debt_to_equity_ratio": 85.38572466894657,
+      "altman_z_score": 5385.042082938208
+    }
+  ]
+}

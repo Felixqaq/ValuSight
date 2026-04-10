@@ -1,0 +1,78 @@
+name: Run Data Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Pipeline mode"
+        required: true
+        type: choice
+        options:
+          - full_market
+          - full_market_with_detail
+          - single_stock_detail
+      stock_id:
+        description: "Stock id for featured detail or single-stock detail, e.g. 2330"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
+      PIPELINE_MODE: ${{ github.event.inputs.mode }}
+      TARGET_STOCK_ID: ${{ github.event.inputs.stock_id }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: uv sync
+
+      - name: Run selected pipeline mode
+        working-directory: backend
+        shell: bash
+        run: |
+          case "$PIPELINE_MODE" in
+            full_market)
+              OUTPUT_PATH="output/full-market.json"
+              uv run python -m src.main --output "$OUTPUT_PATH"
+              ;;
+            full_market_with_detail)
+              if [ -z "$TARGET_STOCK_ID" ]; then
+                echo "stock_id is required for full_market_with_detail" >&2
+                exit 1
+              fi
+
+              OUTPUT_PATH="output/full-market-with-detail-${TARGET_STOCK_ID}.json"
+              uv run python -m src.main --featured-stock-id "$TARGET_STOCK_ID" --output "$OUTPUT_PATH"
+              ;;
+            single_stock_detail)
+              if [ -z "$TARGET_STOCK_ID" ]; then
+                echo "stock_id is required for single_stock_detail" >&2
+                exit 1
+              fi
+
+              OUTPUT_PATH="output/detail-${TARGET_STOCK_ID}.json"
+              uv run python -m src.main --stock-id "$TARGET_STOCK_ID" --featured-stock-id "$TARGET_STOCK_ID" --output "$OUTPUT_PATH"
+              ;;
+            *)
+              echo "Unknown mode: $PIPELINE_MODE" >&2
+              exit 1
+              ;;
+          esac
+
+          echo "OUTPUT_PATH=$OUTPUT_PATH" >> "$GITHUB_ENV"
+
+      - name: Upload generated snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-output-${{ github.run_id }}
+          path: backend/${{ env.OUTPUT_PATH }}

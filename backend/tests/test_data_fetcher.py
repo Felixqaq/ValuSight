@@ -96,7 +96,9 @@ def test_fetch_financials_normalizes_liability_columns_and_annualizes_eps(monkey
                     "出表日期": "2024-12-31",
                     "流動資產": "1,500",
                     "流動負債": "500",
+                    "資產總額": "1,900",
                     "負債總額": "400",
+                    "保留盈餘": "250",
                     "歸屬於母公司業主之權益合計": "600",
                 }
             ]
@@ -106,7 +108,9 @@ def test_fetch_financials_normalizes_liability_columns_and_annualizes_eps(monkey
                 {
                     "公司代號": "2882",
                     "出表日期": "2024-06-30",
+                    "資產總額": "10,000",
                     "負債總額": "6,000",
+                    "保留盈餘": "800",
                     "歸屬於母公司業主之權益合計": "4,000",
                 }
             ]
@@ -118,7 +122,9 @@ def test_fetch_financials_normalizes_liability_columns_and_annualizes_eps(monkey
                     "Date": "2024/09/30",
                     "流動資產": "800",
                     "流動負債": "200",
+                    "資產總計": "1,050",
                     "負債總計": "250",
+                    "保留盈餘": "300",
                     "歸屬於母公司業主之權益合計": "550",
                 }
             ]
@@ -129,6 +135,7 @@ def test_fetch_financials_normalizes_liability_columns_and_annualizes_eps(monkey
                     "公司代號": "1101",
                     "出表日期": "2024-12-31",
                     "季別": "4",
+                    "營業收入": "2,000",
                     "營業利益（損失）": "300",
                     "基本每股盈餘（元）": "8.0",
                 }
@@ -140,6 +147,7 @@ def test_fetch_financials_normalizes_liability_columns_and_annualizes_eps(monkey
                     "公司代號": "2882",
                     "出表日期": "2024-06-30",
                     "季別": "2",
+                    "營業收入": "1,500",
                     "基本每股盈餘（元）": "1.5",
                 }
             ]
@@ -150,6 +158,7 @@ def test_fetch_financials_normalizes_liability_columns_and_annualizes_eps(monkey
                     "SecuritiesCompanyCode": "6488",
                     "Date": "2024/09/30",
                     "Season": "3",
+                    "營業收入": "900",
                     "營業利益（損失）": "120",
                     "基本每股盈餘（元）": "3.0",
                 }
@@ -166,17 +175,29 @@ def test_fetch_financials_normalizes_liability_columns_and_annualizes_eps(monkey
 
     assert financials.loc["1101", "report_date"] == "2024-12-31"
     assert financials.loc["1101", "total_liabilities"] == 400.0
+    assert financials.loc["1101", "total_assets"] == 1900.0
+    assert financials.loc["1101", "retained_earnings"] == 250.0
+    assert financials.loc["1101", "revenue"] == 2000.0
+    assert financials.loc["1101", "ebit"] == 300.0
     assert financials.loc["1101", "shares_outstanding"] == 1000.0
     assert financials.loc["1101", "eps_year_1"] == 8.0
 
     assert financials.loc["6488", "report_date"] == "2024-09-30"
     assert financials.loc["6488", "total_liabilities"] == 250.0
+    assert financials.loc["6488", "total_assets"] == 1050.0
+    assert financials.loc["6488", "retained_earnings"] == 300.0
+    assert financials.loc["6488", "revenue"] == 900.0
+    assert financials.loc["6488", "ebit"] == 120.0
     assert financials.loc["6488", "eps_year_1"] == 4.0
 
     assert financials.loc["2882", "report_date"] == "2024-06-30"
     assert pd.isna(financials.loc["2882", "current_assets"])
     assert pd.isna(financials.loc["2882", "current_liabilities"])
+    assert financials.loc["2882", "total_assets"] == 10000.0
+    assert financials.loc["2882", "retained_earnings"] == 800.0
+    assert financials.loc["2882", "revenue"] == 1500.0
     assert pd.isna(financials.loc["2882", "operating_income"])
+    assert pd.isna(financials.loc["2882", "ebit"])
     assert financials.loc["2882", "eps_year_1"] == 3.0
 
     assert financials["finance_costs"].isna().all()
@@ -235,6 +256,273 @@ def test_fetch_financials_merges_finmind_pilot_details_for_featured_stock(monkey
     assert financials.loc["2408", "financial_statements"]["income_statement"]["title"] == "近一年綜合損益表"
     assert financials.loc["2408", "monthly_revenue"][0]["revenue"] == 1000.0
     assert pd.isna(financials.loc["1101", "finance_costs"])
+
+
+def test_fetch_financials_financial_sector_falls_back_to_finmind_when_official_data_is_missing(
+    monkeypatch,
+) -> None:
+    universe = pd.DataFrame(
+        [
+            {"stock_id": "2882", "shares_issued": 2000, "sector": "17"},
+        ]
+    )
+
+    monkeypatch.setattr(
+        "src.data_fetcher._fetch_openapi_dataset",
+        lambda base_url, path, session=None: pd.DataFrame(),
+    )
+
+    def fake_finmind(dataset: str, *, data_id: str, start_date: str, session=None) -> pd.DataFrame:
+        assert data_id == "2882"
+        if dataset == "TaiwanStockFinancialStatements":
+            return pd.DataFrame(
+                [
+                    {
+                        "date": "2025-12-31",
+                        "stock_id": "2882",
+                        "type": "IncomeBeforeTaxFromContinuingOperations",
+                        "value": 3100.0,
+                        "origin_name": "繼續營業單位稅前淨利（淨損）",
+                    },
+                    {
+                        "date": "2025-12-31",
+                        "stock_id": "2882",
+                        "type": "Revenue",
+                        "value": 9800.0,
+                        "origin_name": "淨收益",
+                    },
+                    {
+                        "date": "2025-12-31",
+                        "stock_id": "2882",
+                        "type": "EPS",
+                        "value": 2.0,
+                        "origin_name": "基本每股盈餘（元）",
+                    },
+                ]
+            )
+        if dataset == "TaiwanStockBalanceSheet":
+            return pd.DataFrame(
+                [
+                    {
+                        "date": "2025-12-31",
+                        "stock_id": "2882",
+                        "type": "TotalAssets",
+                        "value": 10000.0,
+                        "origin_name": "資產總計",
+                    },
+                    {
+                        "date": "2025-12-31",
+                        "stock_id": "2882",
+                        "type": "Liabilities",
+                        "value": 6000.0,
+                        "origin_name": "負債總額",
+                    },
+                    {
+                        "date": "2025-12-31",
+                        "stock_id": "2882",
+                        "type": "Equity",
+                        "value": 4000.0,
+                        "origin_name": "權益總額",
+                    },
+                    {
+                        "date": "2025-12-31",
+                        "stock_id": "2882",
+                        "type": "UnappropriatedRetainedEarningsAaccumulatedDeficit",
+                        "value": 1200.0,
+                        "origin_name": "未分配盈餘",
+                    },
+                ]
+            )
+        if dataset == "TaiwanStockCashFlowsStatement":
+            return pd.DataFrame(
+                [
+                    {
+                        "date": "2025-12-31",
+                        "stock_id": "2882",
+                        "type": "CashFlowsFromOperatingActivities",
+                        "value": 1800.0,
+                        "origin_name": "營業活動之淨現金流入（流出）",
+                    },
+                    {
+                        "date": "2025-12-31",
+                        "stock_id": "2882",
+                        "type": "InterestExpense",
+                        "value": 120.0,
+                        "origin_name": "利息費用",
+                    },
+                    {
+                        "date": "2025-12-31",
+                        "stock_id": "2882",
+                        "type": "PropertyAndPlantAndEquipment",
+                        "value": -450.0,
+                        "origin_name": "取得不動產、廠房及設備",
+                    },
+                ]
+            )
+        raise AssertionError(f"Unexpected dataset {dataset}")
+
+    monkeypatch.setattr("src.data_fetcher._fetch_finmind_dataset", fake_finmind)
+
+    financials = fetch_financials(stock_info=universe).set_index("stock_id")
+
+    assert financials.loc["2882", "report_date"] == "2025-12-31"
+    assert financials.loc["2882", "total_assets"] == 10000.0
+    assert financials.loc["2882", "total_liabilities"] == 6000.0
+    assert financials.loc["2882", "shareholder_equity"] == 4000.0
+    assert financials.loc["2882", "retained_earnings"] == 1200.0
+    assert financials.loc["2882", "revenue"] == 9800.0
+    assert financials.loc["2882", "operating_income"] == 3100.0
+    assert financials.loc["2882", "ebit"] == 3100.0
+    assert financials.loc["2882", "eps_year_1"] == 2.0
+    assert financials.loc["2882", "operating_cash_flow"] == 1800.0
+    assert financials.loc["2882", "capital_expenditure"] == 450.0
+    assert financials.loc["2882", "finance_costs"] == 120.0
+
+
+def test_fetch_financials_financial_sector_preserves_official_values_when_fallback_runs(
+    monkeypatch,
+) -> None:
+    universe = pd.DataFrame(
+        [
+            {"stock_id": "2882", "shares_issued": 2000, "sector": "17"},
+        ]
+    )
+    datasets = {
+        "/opendata/t187ap07_L_basi": pd.DataFrame(
+            [
+                {
+                    "公司代號": "2882",
+                    "出表日期": "2024-06-30",
+                    "資產總額": "10000",
+                    "負債總額": "6000",
+                    "保留盈餘": "800",
+                    "歸屬於母公司業主之權益合計": "4000",
+                }
+            ]
+        ),
+        "/opendata/t187ap06_L_basi": pd.DataFrame(
+            [
+                {
+                    "公司代號": "2882",
+                    "出表日期": "2024-06-30",
+                    "季別": "2",
+                    "營業收入": "1500",
+                    "基本每股盈餘（元）": "1.5",
+                }
+            ]
+        ),
+    }
+
+    monkeypatch.setattr(
+        "src.data_fetcher._fetch_openapi_dataset",
+        lambda base_url, path, session=None: datasets.get(path, pd.DataFrame()),
+    )
+
+    def fake_finmind(dataset: str, *, data_id: str, start_date: str, session=None) -> pd.DataFrame:
+        if dataset == "TaiwanStockFinancialStatements":
+            return pd.DataFrame(
+                [
+                    {
+                        "date": "2025-12-31",
+                        "stock_id": "2882",
+                        "type": "PreTaxIncome",
+                        "value": 9999.0,
+                        "origin_name": "繼續營業單位稅前損益",
+                    },
+                    {
+                        "date": "2025-12-31",
+                        "stock_id": "2882",
+                        "type": "Revenue",
+                        "value": 8888.0,
+                        "origin_name": "淨收益",
+                    },
+                    {
+                        "date": "2025-12-31",
+                        "stock_id": "2882",
+                        "type": "EPS",
+                        "value": 9.0,
+                        "origin_name": "基本每股盈餘（元）",
+                    },
+                ]
+            )
+        if dataset == "TaiwanStockBalanceSheet":
+            return pd.DataFrame(
+                [
+                    {
+                        "date": "2025-12-31",
+                        "stock_id": "2882",
+                        "type": "TotalAssets",
+                        "value": 22222.0,
+                        "origin_name": "資產總計",
+                    },
+                    {
+                        "date": "2025-12-31",
+                        "stock_id": "2882",
+                        "type": "Liabilities",
+                        "value": 9000.0,
+                        "origin_name": "負債總額",
+                    },
+                    {
+                        "date": "2025-12-31",
+                        "stock_id": "2882",
+                        "type": "Equity",
+                        "value": 1000.0,
+                        "origin_name": "權益總額",
+                    },
+                ]
+            )
+        if dataset == "TaiwanStockCashFlowsStatement":
+            return pd.DataFrame(
+                [
+                    {
+                        "date": "2025-12-31",
+                        "stock_id": "2882",
+                        "type": "InterestExpense",
+                        "value": 88.0,
+                        "origin_name": "利息費用",
+                    }
+                ]
+            )
+        raise AssertionError(f"Unexpected dataset {dataset}")
+
+    monkeypatch.setattr("src.data_fetcher._fetch_finmind_dataset", fake_finmind)
+
+    financials = fetch_financials(stock_info=universe).set_index("stock_id")
+
+    assert financials.loc["2882", "report_date"] == "2024-06-30"
+    assert financials.loc["2882", "total_assets"] == 10000.0
+    assert financials.loc["2882", "total_liabilities"] == 6000.0
+    assert financials.loc["2882", "shareholder_equity"] == 4000.0
+    assert financials.loc["2882", "revenue"] == 1500.0
+    assert financials.loc["2882", "eps_year_1"] == 3.0
+    assert financials.loc["2882", "finance_costs"] == 88.0
+    assert financials.loc["2882", "operating_income"] == 9999.0
+
+
+def test_fetch_financials_financial_sector_failure_does_not_crash_pipeline(monkeypatch) -> None:
+    universe = pd.DataFrame(
+        [
+            {"stock_id": "2882", "shares_issued": 2000, "sector": "17"},
+        ]
+    )
+
+    monkeypatch.delenv("FINMIND_TOKEN", raising=False)
+    monkeypatch.setattr(
+        "src.data_fetcher._fetch_openapi_dataset",
+        lambda base_url, path, session=None: pd.DataFrame(),
+    )
+    monkeypatch.setattr(
+        "src.data_fetcher._fetch_finmind_dataset",
+        lambda dataset, *, data_id, start_date, session=None: (_ for _ in ()).throw(RuntimeError("missing token")),
+    )
+
+    financials = fetch_financials(stock_info=universe).set_index("stock_id")
+
+    assert pd.isna(financials.loc["2882", "report_date"])
+    assert pd.isna(financials.loc["2882", "total_liabilities"])
+    assert pd.isna(financials.loc["2882", "shareholder_equity"])
+    assert pd.isna(financials.loc["2882", "operating_income"])
+    assert pd.isna(financials.loc["2882", "finance_costs"])
 
 
 def test_limit_frame_to_latest_dates_keeps_recent_periods_only() -> None:
@@ -408,6 +696,13 @@ def test_fetch_financials_enriches_pilot_stock_with_finmind_detail(monkeypatch) 
                     {
                         "date": "2025-12-31",
                         "stock_id": "2408",
+                        "type": "TotalAssets",
+                        "value": 7000.0,
+                        "origin_name": "資產總計",
+                    },
+                    {
+                        "date": "2025-12-31",
+                        "stock_id": "2408",
                         "type": "Liabilities",
                         "value": 2000.0,
                         "origin_name": "負債總額",
@@ -418,6 +713,13 @@ def test_fetch_financials_enriches_pilot_stock_with_finmind_detail(monkeypatch) 
                         "type": "Equity",
                         "value": 3000.0,
                         "origin_name": "權益總額",
+                    },
+                    {
+                        "date": "2025-12-31",
+                        "stock_id": "2408",
+                        "type": "RetainedEarnings",
+                        "value": 1100.0,
+                        "origin_name": "保留盈餘",
                     },
                 ]
             )
@@ -468,9 +770,13 @@ def test_fetch_financials_enriches_pilot_stock_with_finmind_detail(monkeypatch) 
     assert financials.loc["2408", "report_date"] == "2025-12-31"
     assert financials.loc["2408", "current_assets"] == 5000.0
     assert financials.loc["2408", "current_liabilities"] == 1200.0
+    assert financials.loc["2408", "total_assets"] == 7000.0
     assert financials.loc["2408", "total_liabilities"] == 2000.0
     assert financials.loc["2408", "shareholder_equity"] == 3000.0
+    assert financials.loc["2408", "retained_earnings"] == 1100.0
+    assert financials.loc["2408", "revenue"] == 3000.0
     assert financials.loc["2408", "operating_income"] == 1200.0
+    assert financials.loc["2408", "ebit"] == 1200.0
     assert financials.loc["2408", "eps_year_1"] == 3.58
     assert financials.loc["2408", "operating_cash_flow"] == 800.0
     assert financials.loc["2408", "capital_expenditure"] == 250.0

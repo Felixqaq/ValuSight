@@ -5,6 +5,9 @@ import pandas as pd
 
 DEFAULT_DEFENSIVE_PE_RATIO = 10.0
 DEFAULT_FCF_YIELD_THRESHOLD = 8.0
+FINANCIAL_SECTOR_CODE = "17"
+ALTMAN_SAFE_THRESHOLD = 2.99
+ALTMAN_DISTRESS_THRESHOLD = 1.81
 
 
 def _numeric_column(frame: pd.DataFrame, column: str) -> pd.Series:
@@ -92,6 +95,57 @@ def calculate_normalized_earnings(
     return valued
 
 
+def calculate_altman_z_score(frame: pd.DataFrame) -> pd.DataFrame:
+    valued = frame.copy()
+    current_assets = _numeric_column(valued, "current_assets")
+    current_liabilities = _numeric_column(valued, "current_liabilities")
+    total_assets = _numeric_column(valued, "total_assets")
+    retained_earnings = _numeric_column(valued, "retained_earnings")
+    ebit = _coalesce_columns(valued, "ebit", "operating_income")
+    market_cap = _numeric_column(valued, "market_cap")
+    total_liabilities = _numeric_column(valued, "total_liabilities")
+    revenue = _numeric_column(valued, "revenue")
+    working_capital = current_assets - current_liabilities
+
+    is_financial_sector = (
+        valued["sector"].astype("string").str.strip().eq(FINANCIAL_SECTOR_CODE)
+        if "sector" in valued.columns
+        else pd.Series(False, index=valued.index, dtype="bool")
+    )
+    valid_inputs = (
+        (~is_financial_sector)
+        & total_assets.gt(0)
+        & total_liabilities.gt(0)
+        & market_cap.gt(0)
+        & working_capital.notna()
+        & retained_earnings.notna()
+        & ebit.notna()
+        & revenue.notna()
+    )
+
+    valued["working_capital"] = working_capital
+    valued["altman_z_score"] = np.nan
+    valued.loc[valid_inputs, "altman_z_score"] = (
+        1.2 * (working_capital.loc[valid_inputs] / total_assets.loc[valid_inputs])
+        + 1.4 * (retained_earnings.loc[valid_inputs] / total_assets.loc[valid_inputs])
+        + 3.3 * (ebit.loc[valid_inputs] / total_assets.loc[valid_inputs])
+        + 0.6 * (market_cap.loc[valid_inputs] / total_liabilities.loc[valid_inputs])
+        + 1.0 * (revenue.loc[valid_inputs] / total_assets.loc[valid_inputs])
+    )
+    valued["altman_zone"] = valued["altman_z_score"].apply(
+        lambda value: (
+            "安全區"
+            if pd.notna(value) and value > ALTMAN_SAFE_THRESHOLD
+            else "灰色區"
+            if pd.notna(value) and value >= ALTMAN_DISTRESS_THRESHOLD
+            else "危險區"
+            if pd.notna(value)
+            else None
+        )
+    )
+    return valued
+
+
 def apply_valuation_models(
     frame: pd.DataFrame,
     *,
@@ -101,6 +155,7 @@ def apply_valuation_models(
     valued = calculate_ncav(frame)
     valued = calculate_fcf_yield(valued, fcf_yield_threshold=fcf_yield_threshold)
     valued = calculate_normalized_earnings(valued, defensive_pe_ratio=defensive_pe_ratio)
+    valued = calculate_altman_z_score(valued)
     valued["margin_of_safety"] = valued[["ncav_discount", "normalized_discount"]].max(axis=1, skipna=True)
     valued["margin_of_safety_label"] = valued["margin_of_safety"].apply(
         lambda value: f"{value:+.1f}% 安全邊際" if pd.notna(value) else "N/A"

@@ -65,14 +65,14 @@ export function ResultsTable({
     }
 
     return sortDirection === "asc" ? (
-      <ArrowUp className="size-3.5 text-[#0f172a]" />
+      <ArrowUp className="size-3.5 text-foreground" />
     ) : (
-      <ArrowDown className="size-3.5 text-[#0f172a]" />
+      <ArrowDown className="size-3.5 text-foreground" />
     )
   }
 
   return (
-    <div className="overflow-hidden rounded-xl bg-card shadow-sm ring-1 ring-black/5">
+    <div className="overflow-hidden rounded-xl bg-card shadow-sm ring-1 ring-black/5 dark:ring-white/10">
       <Table>
         <colgroup>
           {columns.map((column) => (
@@ -80,12 +80,12 @@ export function ResultsTable({
           ))}
         </colgroup>
         <TableHeader>
-          <TableRow className="h-[62px] border-b border-black/5 bg-white hover:bg-white">
+          <TableRow className="h-[62px] border-b border-black/5 bg-white hover:bg-white dark:border-white/10 dark:bg-card dark:hover:bg-card">
             {columns.map((column) => (
               <TableHead
                 key={column.key}
                 className={cn(
-                  "px-4 text-[11px] font-semibold tracking-[0.14em] text-[#45464d] uppercase",
+                  "px-4 text-[11px] font-semibold tracking-[0.14em] text-[#45464d] uppercase dark:text-muted-foreground",
                   column.align === "center" && "text-center"
                 )}
               >
@@ -94,7 +94,7 @@ export function ResultsTable({
                     type="button"
                     onClick={() => onSortChange(column.key as SortableStockKey)}
                     className={cn(
-                      "inline-flex items-center gap-1.5 transition hover:text-[#0f172a]",
+                      "inline-flex items-center gap-1.5 transition hover:text-foreground",
                       column.align === "center" && "justify-center"
                     )}
                   >
@@ -124,7 +124,7 @@ export function ResultsTable({
                       <Button
                         type="button"
                         onClick={onOpenFeaturedStock}
-                        className="bg-[#191c1e] text-white hover:bg-[#2b3134]"
+                        className="bg-[#191c1e] text-white hover:bg-[#2b3134] dark:bg-white dark:text-[#10161f] dark:hover:bg-white/90"
                       >
                         查看 {featuredStock.stock_id} 財報明細
                       </Button>
@@ -139,17 +139,17 @@ export function ResultsTable({
                 key={stock.ticker}
                 onClick={() => onSelectStock(stock)}
                 className={cn(
-                  "cursor-pointer border-b border-black/5 bg-white transition hover:bg-[#f8fbfd]",
-                  selectedTicker === stock.ticker && "bg-[#f5f8fc]"
+                  "cursor-pointer border-b border-black/5 bg-white transition hover:bg-[#f8fbfd] dark:border-white/10 dark:bg-card/70 dark:hover:bg-card",
+                  selectedTicker === stock.ticker && "bg-[#f5f8fc] dark:bg-card"
                 )}
               >
-                <TableCell className="px-4 py-4 font-semibold text-[#191c1e]">
+                <TableCell className="px-4 py-4 font-semibold text-foreground">
                   {stock.ticker}
                 </TableCell>
-                <TableCell className="px-4 py-4 text-[14px] text-[#191c1e]">
+                <TableCell className="px-4 py-4 text-[14px] text-foreground">
                   {getStockDisplayName(stock.name)}
                 </TableCell>
-                <TableCell className="px-4 py-4 text-[14px] text-[#191c1e]">
+                <TableCell className="px-4 py-4 text-[14px] text-foreground">
                   {formatTablePrice(stock.close_price)}
                 </TableCell>
                 <TableCell
@@ -157,7 +157,7 @@ export function ResultsTable({
                     "px-4 py-4 text-[14px]",
                     stock.ncav_per_share > stock.close_price
                       ? "text-positive"
-                      : "text-[#191c1e]"
+                      : "text-foreground"
                   )}
                 >
                   {formatTablePrice(stock.ncav_per_share)}
@@ -165,12 +165,12 @@ export function ResultsTable({
                 <TableCell
                   className={cn(
                     "px-4 py-4 text-[14px]",
-                    stock.fcf_yield >= 8 ? "text-positive" : "text-[#191c1e]"
+                    stock.fcf_yield >= 8 ? "text-positive" : "text-foreground"
                   )}
                 >
                   {formatPercent(stock.fcf_yield)}
                 </TableCell>
-                <TableCell className="px-4 py-4 text-[14px] text-[#191c1e]">
+                <TableCell className="px-4 py-4 text-[14px] text-foreground">
                   {formatTablePrice(stock.normalized_value)}
                 </TableCell>
                 <TableCell className="px-4 py-4 text-center">
@@ -200,10 +200,10 @@ export function ResultsTable({
                           key={`${stock.ticker}-${tag}`}
                           className={cn(
                             "rounded-[4px] border-0 px-2 py-1 text-[11px] font-medium",
-                            tone === "neutral" && "bg-neutral-tag text-[#191c1e]",
+                            tone === "neutral" && "bg-neutral-tag text-[#191c1e] dark:text-foreground",
                             tone === "warning" &&
                               "bg-[var(--color-warning-tag)] text-[var(--color-warning-foreground)]",
-                            tone === "verified" && "bg-emphasis text-white"
+                            tone === "verified" && "bg-emphasis text-white dark:text-[#10161f]"
                           )}
                         >
                           {tag}

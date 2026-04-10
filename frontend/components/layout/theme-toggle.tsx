@@ -71,7 +71,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={handleToggle}
-      className="inline-flex size-9 items-center justify-center rounded-full border border-border bg-white/70 text-foreground transition hover:bg-white dark:bg-card/80 dark:hover:bg-card"
+      className="inline-flex size-9 items-center justify-center rounded-full border border-border bg-card/70 text-foreground transition hover:bg-card dark:border-white/10 dark:bg-card/80 dark:hover:bg-card"
       aria-label={mounted ? (isDark ? "切換為淺色模式" : "切換為暗色模式") : "切換主題"}
     >
       {!mounted ? (

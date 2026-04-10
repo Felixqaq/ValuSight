@@ -1,6 +1,8 @@
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
 
+import type { FinancialStatements, MonthlyRevenuePoint, StockRecord } from "@/lib/types"
+
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
@@ -78,4 +80,33 @@ export function getRiskTagTone(tag: string) {
   }
 
   return "neutral" as const
+}
+
+export function hasFinancialStatementData(
+  data?: FinancialStatements | null
+) {
+  if (!data) {
+    return false
+  }
+
+  return Object.values(data).some(
+    (table) => table !== null && table.periods.length > 0 && table.rows.length > 0
+  )
+}
+
+export function hasMonthlyRevenueData(
+  data?: MonthlyRevenuePoint[] | null
+) {
+  return Array.isArray(data) && data.some((row) => row.revenue !== null)
+}
+
+export function hasFeaturedDetailData(stock?: StockRecord | null) {
+  if (!stock) {
+    return false
+  }
+
+  return (
+    hasFinancialStatementData(stock.financial_statements) ||
+    hasMonthlyRevenueData(stock.monthly_revenue)
+  )
 }

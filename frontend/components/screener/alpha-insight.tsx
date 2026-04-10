@@ -10,11 +10,11 @@ interface AlphaInsightProps {
 
 export function AlphaInsight({ data }: AlphaInsightProps) {
   return (
-    <section className="relative overflow-hidden rounded-xl bg-linear-to-br from-[#0f172a] via-[#111827] to-[#1e293b] p-6 text-white shadow-sm">
+    <section className="relative overflow-hidden rounded-xl bg-linear-to-br from-[#16202b] via-[#111821] to-[#1a212c] p-6 text-white shadow-sm">
       <div className="absolute right-0 bottom-0 translate-x-8 translate-y-8 opacity-20">
         <Sparkles className="size-28" strokeWidth={1.2} />
       </div>
-      <div className="absolute top-6 right-8 h-16 w-16 rounded-full bg-white/8 blur-2xl" />
+      <div className="absolute top-6 right-8 h-16 w-16 rounded-full bg-white/6 blur-2xl" />
 
       <div className="relative flex h-full flex-col gap-5">
         <div className="flex items-center gap-2 text-white/90">
