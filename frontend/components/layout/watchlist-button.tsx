@@ -1,6 +1,6 @@
 "use client"
 
-import { Bookmark, BookmarkX, X } from "lucide-react"
+import { Bookmark, X } from "lucide-react"
 import { useState, useSyncExternalStore } from "react"
 
 import { Button } from "@/components/ui/button"
