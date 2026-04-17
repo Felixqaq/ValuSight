@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import pandas as pd
+import pytest
 
 from src.data_fetcher import (
     _limit_frame_to_latest_dates,
@@ -631,6 +632,66 @@ def test_fetch_valuation_metrics_normalizes_twse_and_tpex_snapshots(monkeypatch)
     assert metrics.loc["6488", "pe_ratio"] == 12.5
     assert metrics.loc["6488", "pb_ratio"] == 2.75
     assert metrics.loc["6488", "dividend_yield"] == 1.2
+
+
+def test_fetch_financials_builds_eps_history_from_multi_year_income_data(monkeypatch) -> None:
+    """eps_year_1~5 are populated when official income data contains multiple fiscal years."""
+    universe = pd.DataFrame([{"stock_id": "2330", "shares_issued": 25926}])
+    datasets = {
+        "/opendata/t187ap06_L_ci": pd.DataFrame(
+            [
+                {"公司代號": "2330", "出表日期": "2024-12-31", "季別": "4", "營業收入": "2500", "營業利益（損失）": "1000", "基本每股盈餘（元）": "40.00"},
+                {"公司代號": "2330", "出表日期": "2023-12-31", "季別": "4", "營業收入": "2200", "營業利益（損失）": "900", "基本每股盈餘（元）": "38.00"},
+                {"公司代號": "2330", "出表日期": "2022-12-31", "季別": "4", "營業收入": "2100", "營業利益（損失）": "850", "基本每股盈餘（元）": "35.00"},
+                {"公司代號": "2330", "出表日期": "2021-12-31", "季別": "4", "營業收入": "1800", "營業利益（損失）": "700", "基本每股盈餘（元）": "30.00"},
+                {"公司代號": "2330", "出表日期": "2020-12-31", "季別": "4", "營業收入": "1500", "營業利益（損失）": "600", "基本每股盈餘（元）": "25.00"},
+            ]
+        ),
+    }
+    monkeypatch.setattr(
+        "src.data_fetcher._fetch_openapi_dataset",
+        lambda base_url, path, session=None: datasets.get(path, pd.DataFrame()),
+    )
+
+    financials = fetch_financials(stock_info=universe).set_index("stock_id")
+
+    assert financials.loc["2330", "eps_year_1"] == pytest.approx(40.0)
+    assert financials.loc["2330", "eps_year_2"] == pytest.approx(38.0)
+    assert financials.loc["2330", "eps_year_3"] == pytest.approx(35.0)
+    assert financials.loc["2330", "eps_year_4"] == pytest.approx(30.0)
+    assert financials.loc["2330", "eps_year_5"] == pytest.approx(25.0)
+
+
+def test_fetch_financials_excludes_partial_year_eps_from_historical_slots(monkeypatch) -> None:
+    """eps_year_2~5 only use Q4 complete-year records; partial quarters leave the slot as None."""
+    universe = pd.DataFrame([{"stock_id": "2330", "shares_issued": 25926}])
+    datasets = {
+        "/opendata/t187ap06_L_ci": pd.DataFrame(
+            [
+                # Most recent: Q2 (partial) — annualized for eps_year_1
+                {"公司代號": "2330", "出表日期": "2024-06-30", "季別": "2", "營業收入": "1200", "營業利益（損失）": "500", "基本每股盈餘（元）": "10.0"},
+                # Q4 2023 — complete year, becomes eps_year_2
+                {"公司代號": "2330", "出表日期": "2023-12-31", "季別": "4", "營業收入": "2200", "營業利益（損失）": "900", "基本每股盈餘（元）": "38.0"},
+                # Q2 2022 — partial, eps_year_3 stays None
+                {"公司代號": "2330", "出表日期": "2022-06-30", "季別": "2", "營業收入": "1000", "營業利益（損失）": "400", "基本每股盈餘（元）": "16.0"},
+                # Q4 2021 — complete year, becomes eps_year_4
+                {"公司代號": "2330", "出表日期": "2021-12-31", "季別": "4", "營業收入": "1800", "營業利益（損失）": "700", "基本每股盈餘（元）": "30.0"},
+            ]
+        ),
+    }
+    monkeypatch.setattr(
+        "src.data_fetcher._fetch_openapi_dataset",
+        lambda base_url, path, session=None: datasets.get(path, pd.DataFrame()),
+    )
+
+    financials = fetch_financials(stock_info=universe).set_index("stock_id")
+
+    # Q2 2024: 10.0 * (4/2) = 20.0
+    assert financials.loc["2330", "eps_year_1"] == pytest.approx(20.0)
+    assert financials.loc["2330", "eps_year_2"] == pytest.approx(38.0)
+    assert pd.isna(financials.loc["2330", "eps_year_3"])
+    assert financials.loc["2330", "eps_year_4"] == pytest.approx(30.0)
+    assert pd.isna(financials.loc["2330", "eps_year_5"])
 
 
 def test_fetch_financials_enriches_pilot_stock_with_finmind_detail(monkeypatch) -> None:

@@ -6,6 +6,7 @@ import pytest
 from src.valuation import (
     apply_valuation_models,
     calculate_altman_z_score,
+    calculate_eps_quality,
     calculate_fcf_yield,
     calculate_ncav,
     calculate_normalized_earnings,
@@ -134,6 +135,68 @@ def test_calculate_altman_z_score_skips_financial_sector() -> None:
 
     assert pd.isna(row["altman_z_score"])
     assert row["altman_zone"] is None
+
+
+def test_calculate_eps_quality_counts_positive_and_negative_years() -> None:
+    frame = pd.DataFrame(
+        [
+            {
+                "eps_year_1": 5.0,
+                "eps_year_2": 3.0,
+                "eps_year_3": -1.0,
+                "eps_year_4": 2.0,
+                "eps_year_5": 4.0,
+            }
+        ]
+    )
+
+    valued = calculate_eps_quality(frame)
+    row = valued.iloc[0]
+
+    assert row["eps_history_count"] == 5
+    assert row["eps_positive_years_5y"] == 4
+    assert row["eps_negative_years_5y"] == 1
+    assert bool(row["eps_stability_pass"]) is True
+
+
+def test_calculate_eps_quality_fails_when_fewer_than_four_positive_years() -> None:
+    frame = pd.DataFrame(
+        [
+            {
+                "eps_year_1": 5.0,
+                "eps_year_2": 3.0,
+                "eps_year_3": -1.0,
+                "eps_year_4": -2.0,
+                "eps_year_5": 4.0,
+            }
+        ]
+    )
+
+    valued = calculate_eps_quality(frame)
+    row = valued.iloc[0]
+
+    assert row["eps_positive_years_5y"] == 3
+    assert bool(row["eps_stability_pass"]) is False
+
+
+def test_calculate_eps_quality_returns_none_when_insufficient_history() -> None:
+    frame = pd.DataFrame(
+        [
+            {
+                "eps_year_1": 5.0,
+                "eps_year_2": 3.0,
+                "eps_year_3": None,
+                "eps_year_4": None,
+                "eps_year_5": None,
+            }
+        ]
+    )
+
+    valued = calculate_eps_quality(frame)
+    row = valued.iloc[0]
+
+    assert row["eps_history_count"] == 2
+    assert pd.isna(row["eps_stability_pass"])
 
 
 def test_calculate_altman_z_score_returns_null_when_required_inputs_are_missing() -> None:

@@ -220,7 +220,7 @@ def _serialize_stock_row(row: pd.Series) -> dict[str, Any]:
         },
         "valuation_details": {
             "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-            "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
+            "normalized_eps_formula": "常態化 EPS = 近5年完整年度 EPS 平均（Q4優先）；若歷史不足則退化使用最新年度 EPS",
             "normalized_eps": normalized_eps,
             "latest_annualized_eps": latest_eps,
             "defensive_pe_ratio": 10.0,
@@ -238,6 +238,15 @@ def _serialize_stock_row(row: pd.Series) -> dict[str, Any]:
             "ncav_per_share": ncav_per_share,
             "fcf": _clean_number(row.get("fcf")),
             "fcf_yield": _clean_number(row.get("fcf_yield"), digits=2),
+            "eps_year_1": _clean_number(row.get("eps_year_1"), digits=2),
+            "eps_year_2": _clean_number(row.get("eps_year_2"), digits=2),
+            "eps_year_3": _clean_number(row.get("eps_year_3"), digits=2),
+            "eps_year_4": _clean_number(row.get("eps_year_4"), digits=2),
+            "eps_year_5": _clean_number(row.get("eps_year_5"), digits=2),
+            "eps_history_count": _clean_number(row.get("eps_history_count")),
+            "eps_positive_years_5y": _clean_number(row.get("eps_positive_years_5y")),
+            "eps_negative_years_5y": _clean_number(row.get("eps_negative_years_5y")),
+            "eps_stability_pass": row.get("eps_stability_pass"),
         },
     }
 

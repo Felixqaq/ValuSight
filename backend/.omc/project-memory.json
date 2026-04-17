@@ -1,0 +1,123 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1776405211275,
+  "projectRoot": "/home/felix/Research/ValuSight/backend",
+  "techStack": {
+    "languages": [
+      {
+        "name": "Python",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "pyproject.toml"
+        ]
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "pytest",
+        "version": null,
+        "category": "testing"
+      }
+    ],
+    "packageManager": null,
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": "pytest",
+    "lintCommand": "ruff check",
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": "snake_case",
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "src",
+      "tests"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "output": {
+      "path": "output",
+      "purpose": null,
+      "fileCount": 8,
+      "lastAccessed": 1776405211273,
+      "keyFiles": [
+        "_qualified_vs_failed_detail.csv",
+        "_qualified_vs_failed_summary.json",
+        "_smoke_2408.json",
+        "data.json",
+        "pilot-2408-after.json"
+      ]
+    },
+    "src": {
+      "path": "src",
+      "purpose": "Source code",
+      "fileCount": 6,
+      "lastAccessed": 1776405211273,
+      "keyFiles": [
+        "__init__.py",
+        "data_fetcher.py",
+        "exporter.py",
+        "main.py",
+        "screener.py"
+      ]
+    },
+    "tests": {
+      "path": "tests",
+      "purpose": "Test files",
+      "fileCount": 5,
+      "lastAccessed": 1776405211273,
+      "keyFiles": [
+        "conftest.py",
+        "test_data_fetcher.py",
+        "test_exporter.py",
+        "test_screener.py",
+        "test_valuation.py"
+      ]
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "src/data_fetcher.py",
+      "accessCount": 10,
+      "lastAccessed": 1776407782931,
+      "type": "directory"
+    },
+    {
+      "path": "src/eps_batch_fetcher.py",
+      "accessCount": 2,
+      "lastAccessed": 1776407806996,
+      "type": "file"
+    },
+    {
+      "path": "src",
+      "accessCount": 1,
+      "lastAccessed": 1776405638413,
+      "type": "directory"
+    },
+    {
+      "path": "src/main.py",
+      "accessCount": 1,
+      "lastAccessed": 1776405641836,
+      "type": "file"
+    },
+    {
+      "path": "src/exporter.py",
+      "accessCount": 1,
+      "lastAccessed": 1776406027923,
+      "type": "directory"
+    }
+  ],
+  "userDirectives": []
+}

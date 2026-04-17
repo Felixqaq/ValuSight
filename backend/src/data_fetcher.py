@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import json
 import logging
 import os
 import re
 import time
 import warnings
+from pathlib import Path
 from typing import Any, Callable, Sequence
 
 import pandas as pd
@@ -27,6 +29,7 @@ DEFAULT_PRICE_HISTORY_INTERVAL = "1mo"
 DEFAULT_PILOT_LOOKBACK_MONTHS = 15
 DEFAULT_PILOT_STATEMENT_PERIODS = 4
 DEFAULT_PILOT_MONTHLY_REVENUE_POINTS = 12
+DEFAULT_FINANCIAL_HISTORY_YEARS = 5
 FINANCIAL_SECTOR_CODE = "17"
 FINMIND_TOKEN_ENV_VAR = "FINMIND_TOKEN"
 FINMIND_FALLBACK_FIELDS: tuple[str, ...] = (
@@ -39,6 +42,8 @@ FINMIND_FALLBACK_FIELDS: tuple[str, ...] = (
     "operating_cash_flow",
     "capital_expenditure",
 )
+
+EPS_CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "eps_history_cache.json"
 
 COMMON_STOCK_ID_PATTERN = re.compile(r"[1-9]\d{3}")
 NULL_LIKE_STRINGS = frozenset(
@@ -468,6 +473,14 @@ def _quarter_from_report_date(value: pd.Timestamp | Any) -> int | None:
     return ((int(timestamp.month) - 1) // 3) + 1
 
 
+def _default_eps_history_start_date() -> str:
+    """Return start date covering DEFAULT_FINANCIAL_HISTORY_YEARS + 1 full calendar years."""
+    cutoff = (
+        pd.Timestamp.now("UTC").normalize() - pd.DateOffset(years=DEFAULT_FINANCIAL_HISTORY_YEARS + 1)
+    ).replace(month=1, day=1)
+    return cutoff.strftime("%Y-%m-%d")
+
+
 def _default_pilot_start_date() -> str:
     # Pull a small buffer beyond 12 months so we can still trim to the latest 4 reported quarters.
     lookback_anchor = (
@@ -582,6 +595,174 @@ def _build_finmind_statement_table(raw: pd.DataFrame, *, title: str) -> dict[str
         "periods": periods,
         "rows": rows,
     }
+
+
+def _yf_extract_latest(stmt: pd.DataFrame | None, *candidates: str) -> float | None:
+    if stmt is None or stmt.empty:
+        return None
+    for field in candidates:
+        if field in stmt.index:
+            series = pd.to_numeric(stmt.loc[field], errors="coerce").dropna()
+            if not series.empty:
+                return float(series.iloc[0])
+    return None
+
+
+def _build_yfinance_statement_table(
+    stmt: pd.DataFrame | None, *, title: str
+) -> dict[str, Any] | None:
+    if stmt is None or stmt.empty:
+        return None
+    cols = list(stmt.columns)
+    periods = [
+        col.strftime("%Y-%m-%d") if hasattr(col, "strftime") else str(col)
+        for col in reversed(cols)
+    ]
+    rows = [
+        {
+            "key": str(field),
+            "label": str(field),
+            "values": [
+                None if pd.isna(v) else float(v)
+                for v in reversed(stmt.loc[field].tolist())
+            ],
+        }
+        for field in stmt.index
+        if not stmt.loc[field].isna().all()
+    ]
+    return {"title": title, "periods": periods, "rows": rows}
+
+
+def _build_yfinance_snapshot_row(
+    stock_id: str,
+    income: pd.DataFrame | None,
+    balance: pd.DataFrame | None,
+    cashflow: pd.DataFrame | None,
+) -> dict[str, Any]:
+    report_date: str | None = None
+    if income is not None and not income.empty:
+        ts = pd.to_datetime(income.columns[0], errors="coerce")
+        if pd.notna(ts):
+            report_date = ts.strftime("%Y-%m-%d")
+
+    eps_raw = _yf_extract_latest(income, "Basic EPS", "Diluted EPS")
+    report_ts = pd.to_datetime(report_date, errors="coerce") if report_date else None
+    season = _quarter_from_report_date(report_ts) if report_ts is not None else None
+    capex_raw = _yf_extract_latest(cashflow, "Capital Expenditure")
+
+    return {
+        "stock_id": stock_id,
+        "report_date": report_date,
+        "current_assets": _yf_extract_latest(balance, "Current Assets"),
+        "current_liabilities": _yf_extract_latest(balance, "Current Liabilities"),
+        "total_assets": _yf_extract_latest(balance, "Total Assets"),
+        "total_liabilities": _yf_extract_latest(
+            balance, "Total Liabilities Net Minority Interest", "Total Liabilities"
+        ),
+        "shareholder_equity": _yf_extract_latest(
+            balance, "Stockholders Equity", "Common Stock Equity"
+        ),
+        "retained_earnings": _yf_extract_latest(balance, "Retained Earnings"),
+        "shares_outstanding": None,
+        "revenue": _yf_extract_latest(income, "Total Revenue"),
+        "operating_income": _yf_extract_latest(income, "Operating Income"),
+        "ebit": _yf_extract_latest(income, "EBIT", "Operating Income"),
+        "finance_costs": _yf_extract_latest(income, "Interest Expense"),
+        "eps_year_1": _annualize_eps(eps_raw, season),
+        "eps_year_2": None,
+        "eps_year_3": None,
+        "eps_year_4": None,
+        "eps_year_5": None,
+        "operating_cash_flow": _yf_extract_latest(cashflow, "Operating Cash Flow"),
+        "capital_expenditure": abs(capex_raw) if capex_raw is not None else None,
+        "operating_cash_flow_year_1": None,
+        "operating_cash_flow_year_2": None,
+        "operating_cash_flow_year_3": None,
+    }
+
+
+def _fetch_yfinance_eps_history_frame(
+    stock_id: str,
+    market_type: str | None = None,
+) -> pd.DataFrame:
+    ticker_symbol = _build_yfinance_ticker(stock_id, market_type)
+    try:
+        income = yf.Ticker(ticker_symbol).income_stmt  # annual, columns = dates newest first
+    except Exception as exc:  # noqa: BLE001
+        LOGGER.debug("yfinance income_stmt unavailable for %s: %s", ticker_symbol, exc)
+        return pd.DataFrame()
+
+    if income is None or income.empty:
+        return pd.DataFrame()
+
+    eps_row = None
+    for label in ("Basic EPS", "Diluted EPS"):
+        if label in income.index:
+            eps_row = income.loc[label]
+            break
+
+    if eps_row is None:
+        return pd.DataFrame()
+
+    rows = []
+    for date_col in income.columns:
+        report_date = pd.to_datetime(date_col, errors="coerce")
+        if pd.isna(report_date):
+            continue
+        rows.append({
+            "stock_id": stock_id,
+            "report_date": report_date,
+            "fiscal_year": int(report_date.year),
+            "season": 4,
+            "revenue": None,
+            "operating_income": None,
+            "ebit": None,
+            "eps_raw": _to_float(eps_row.get(date_col)),
+        })
+
+    return pd.DataFrame(rows) if rows else pd.DataFrame()
+
+
+def _fetch_yfinance_financial_snapshot(
+    stock_id: str,
+    market_type: str | None = None,
+) -> pd.DataFrame:
+    ticker_symbol = _build_yfinance_ticker(stock_id, market_type)
+    try:
+        t = yf.Ticker(ticker_symbol)
+        income = t.income_stmt
+        balance = t.balance_sheet
+        cashflow = t.cash_flow
+    except Exception as exc:  # noqa: BLE001
+        LOGGER.debug("yfinance financials unavailable for %s: %s", ticker_symbol, exc)
+        return _empty_financial_snapshot_frame()
+
+    row = _build_yfinance_snapshot_row(stock_id, income, balance, cashflow)
+    return pd.DataFrame([row], columns=["stock_id", *FINANCIAL_COLUMNS[1:]])
+
+
+def _fetch_yfinance_pilot_financial_detail(
+    stock_id: str,
+    market_type: str | None = None,
+) -> pd.DataFrame:
+    ticker_symbol = _build_yfinance_ticker(stock_id, market_type)
+    try:
+        t = yf.Ticker(ticker_symbol)
+        income = t.income_stmt
+        balance = t.balance_sheet
+        cashflow = t.cash_flow
+    except Exception as exc:  # noqa: BLE001
+        LOGGER.warning("yfinance pilot financials unavailable for %s: %s", ticker_symbol, exc)
+        return _empty_financial_snapshot_frame(include_detail_columns=True)
+
+    row = _build_yfinance_snapshot_row(stock_id, income, balance, cashflow)
+    row["financial_statements"] = {
+        "income_statement": _build_yfinance_statement_table(income, title="年度綜合損益表"),
+        "balance_sheet": _build_yfinance_statement_table(balance, title="年度資產負債表"),
+        "cash_flow_statement": _build_yfinance_statement_table(cashflow, title="年度現金流量表"),
+    }
+    row["monthly_revenue"] = []
+    return pd.DataFrame([row])
 
 
 def _build_finmind_monthly_revenue(raw: pd.DataFrame) -> list[dict[str, Any]]:
@@ -937,7 +1118,7 @@ def _normalize_balance_sheet_frame(raw: pd.DataFrame, *, industry: str) -> pd.Da
 
 
 def _normalize_income_statement_frame(raw: pd.DataFrame, *, industry: str) -> pd.DataFrame:
-    columns = ["stock_id", "report_date", "revenue", "operating_income", "ebit", "eps_year_1"]
+    columns = ["stock_id", "report_date", "fiscal_year", "season", "revenue", "operating_income", "ebit", "eps_raw"]
     if raw.empty:
         return pd.DataFrame(columns=columns)
 
@@ -951,17 +1132,27 @@ def _normalize_income_statement_frame(raw: pd.DataFrame, *, industry: str) -> pd
         if season is None:
             season = _to_int(row.get("Season"))
         eps_raw = _first_number(row, ("基本每股盈餘（元）",))
+        report_date = _parse_report_date(_first_text(row, ("出表日期", "Date")))
+        roc_year = _to_int(row.get("年度"))
+        if roc_year is not None:
+            fiscal_year = roc_year + 1911
+        elif pd.notna(report_date):
+            fiscal_year = int(report_date.year)
+        else:
+            fiscal_year = None
 
         rows.append(
             {
                 "stock_id": stock_id,
-                "report_date": _parse_report_date(_first_text(row, ("出表日期", "Date"))),
+                "report_date": report_date,
+                "fiscal_year": fiscal_year,
+                "season": season,
                 "revenue": _first_number(row, ("營業收入",)),
                 "operating_income": (
                     None if industry == "financial" else _first_number(row, ("營業利益（損失）",))
                 ),
                 "ebit": None if industry == "financial" else _first_number(row, ("營業利益（損失）",)),
-                "eps_year_1": _annualize_eps(eps_raw, season),
+                "eps_raw": eps_raw,
             }
         )
 
@@ -999,6 +1190,149 @@ def _select_latest_records(frame: pd.DataFrame) -> pd.DataFrame:
     latest["_report_date_sort"] = report_dates.where(report_dates.notna(), DATE_SORT_FALLBACK)
     latest = latest.sort_values("_report_date_sort").drop_duplicates(subset=["stock_id"], keep="last")
     return latest.drop(columns="_report_date_sort").reset_index(drop=True)
+
+
+def _fetch_finmind_eps_history_frame(
+    stock_id: str,
+    *,
+    session: requests.Session | None = None,
+    start_date: str | None = None,
+) -> pd.DataFrame:
+    """Fetch multi-year quarterly EPS records from FinMind for a single stock.
+
+    Returns a DataFrame in the same column format as _normalize_income_statement_frame
+    (revenue/operating_income/ebit are None — only eps_raw is populated).
+    """
+    normalized_stock_id = _to_text(stock_id)
+    if normalized_stock_id is None or COMMON_STOCK_ID_PATTERN.fullmatch(normalized_stock_id) is None:
+        return pd.DataFrame()
+
+    start_date = start_date or _default_eps_history_start_date()
+    request_session = session or requests.Session()
+
+    try:
+        raw = _fetch_finmind_dataset(
+            "TaiwanStockFinancialStatements",
+            data_id=normalized_stock_id,
+            start_date=start_date,
+            session=request_session,
+        )
+    except Exception as exc:  # noqa: BLE001
+        LOGGER.debug("FinMind EPS history unavailable for %s: %s", normalized_stock_id, exc)
+        return pd.DataFrame()
+
+    if raw.empty or "type" not in raw.columns:
+        return pd.DataFrame()
+
+    eps_records = raw[raw["type"].eq("EPS")].copy()
+    if eps_records.empty:
+        return pd.DataFrame()
+
+    rows: list[dict[str, Any]] = []
+    for _, row in eps_records.iterrows():
+        report_date = pd.to_datetime(row.get("date"), errors="coerce")
+        if pd.isna(report_date):
+            continue
+        season = _quarter_from_report_date(report_date)
+        fiscal_year = int(report_date.year)
+        rows.append(
+            {
+                "stock_id": normalized_stock_id,
+                "report_date": report_date,
+                "fiscal_year": fiscal_year,
+                "season": season,
+                "revenue": None,
+                "operating_income": None,
+                "ebit": None,
+                "eps_raw": _to_float(row.get("value")),
+            }
+        )
+
+    if not rows:
+        return pd.DataFrame()
+
+    # FinMind stores incremental per-quarter EPS (not cumulative year-to-date).
+    # Sum quarters within each fiscal year to produce a single annual record.
+    per_quarter = pd.DataFrame(rows)
+    per_quarter["report_date"] = pd.to_datetime(per_quarter["report_date"])
+    per_quarter["eps_raw"] = pd.to_numeric(per_quarter["eps_raw"], errors="coerce")
+
+    annual_rows: list[dict[str, Any]] = []
+    for fiscal_year, group in per_quarter.groupby("fiscal_year"):
+        group_sorted = group.sort_values("report_date")
+        quarters_available = len(group_sorted)
+        cumulative_eps = _to_float(group_sorted["eps_raw"].sum())
+        # report_date = period end of the latest available quarter
+        latest_date = group_sorted["report_date"].iloc[-1]
+        annual_rows.append(
+            {
+                "stock_id": normalized_stock_id,
+                "report_date": latest_date,
+                "fiscal_year": int(fiscal_year),
+                # season = number of quarters summed (4 = complete year)
+                "season": quarters_available,
+                "revenue": None,
+                "operating_income": None,
+                "ebit": None,
+                "eps_raw": cumulative_eps,
+            }
+        )
+
+    return pd.DataFrame(annual_rows)
+
+
+def _select_best_income_record_per_year(frame: pd.DataFrame) -> pd.DataFrame:
+    """For each stock_id + fiscal_year, keep the record with the highest season (Q4 preferred)."""
+    if frame.empty or "fiscal_year" not in frame.columns:
+        return frame.copy()
+
+    working = frame.copy()
+    working["_season_sort"] = pd.to_numeric(working["season"], errors="coerce").fillna(0)
+    report_dates = pd.to_datetime(working["report_date"], errors="coerce")
+    working["_date_sort"] = report_dates.where(report_dates.notna(), DATE_SORT_FALLBACK)
+    working = working.sort_values(
+        ["stock_id", "fiscal_year", "_season_sort", "_date_sort"],
+        ascending=[True, True, False, False],
+    )
+    working = working.drop_duplicates(subset=["stock_id", "fiscal_year"], keep="first")
+    return working.drop(columns=["_season_sort", "_date_sort"]).reset_index(drop=True)
+
+
+def _build_eps_history_slots(
+    frame: pd.DataFrame,
+    *,
+    history_years: int = DEFAULT_FINANCIAL_HISTORY_YEARS,
+) -> pd.DataFrame:
+    """
+    Build eps_year_1..N slots from multi-year income records (one per stock per fiscal year).
+
+    - eps_year_1: most recent fiscal year (annualized if Q1/Q2/Q3)
+    - eps_year_2..N: older years Q4 (complete fiscal year) only; None for partial-year records
+    """
+    eps_columns = [f"eps_year_{i}" for i in range(1, history_years + 1)]
+    if frame.empty:
+        return pd.DataFrame(columns=["stock_id", *eps_columns])
+
+    results: list[dict[str, Any]] = []
+    for stock_id, group in frame.groupby("stock_id"):
+        group_sorted = group.sort_values("fiscal_year", ascending=False, na_position="last")
+        row_dict: dict[str, Any] = {"stock_id": stock_id, **{col: None for col in eps_columns}}
+
+        for slot_idx, (_, income_row) in enumerate(group_sorted.iterrows(), start=1):
+            if slot_idx > history_years:
+                break
+            season = _to_int(income_row.get("season"))
+            eps_raw_val = _to_float(income_row.get("eps_raw"))
+            col = f"eps_year_{slot_idx}"
+            if slot_idx == 1:
+                row_dict[col] = _annualize_eps(eps_raw_val, season)
+            elif season == 4:
+                row_dict[col] = eps_raw_val
+            # else: partial year for historical slot → leave as None
+
+        results.append(row_dict)
+
+    return pd.DataFrame(results, columns=["stock_id", *eps_columns])
 
 
 def _needs_finmind_financial_fallback(row: pd.Series) -> bool:
@@ -1050,6 +1384,28 @@ def _merge_financial_enrichment(
             )
         merged = merged.drop(columns=enrichment_column)
     return merged
+
+
+def _load_eps_history_cache() -> pd.DataFrame:
+    if not EPS_CACHE_PATH.exists():
+        return pd.DataFrame(columns=["stock_id", "eps_year_2", "eps_year_3", "eps_year_4", "eps_year_5"])
+    try:
+        with open(EPS_CACHE_PATH) as f:
+            data = json.load(f)
+    except Exception as exc:  # noqa: BLE001
+        LOGGER.warning("Failed to load EPS history cache: %s", exc)
+        return pd.DataFrame(columns=["stock_id", "eps_year_2", "eps_year_3", "eps_year_4", "eps_year_5"])
+
+    rows = []
+    for stock_id, values in data.items():
+        rows.append({
+            "stock_id": stock_id,
+            "eps_year_2": values.get("eps_year_2"),
+            "eps_year_3": values.get("eps_year_3"),
+            "eps_year_4": values.get("eps_year_4"),
+            "eps_year_5": values.get("eps_year_5"),
+        })
+    return pd.DataFrame(rows, columns=["stock_id", "eps_year_2", "eps_year_3", "eps_year_4", "eps_year_5"])
 
 
 def fetch_stock_universe(
@@ -1284,11 +1640,30 @@ def fetch_financials(
             ]
         )
     )
-    income_latest = (
-        _select_latest_records(pd.concat(income_frames, ignore_index=True))
+    # Base official income snapshot (latest quarter per stock)
+    income_all = (
+        pd.concat(income_frames, ignore_index=True)
         if income_frames
-        else pd.DataFrame(columns=["stock_id", "report_date", "revenue", "operating_income", "ebit", "eps_year_1"])
+        else pd.DataFrame(
+            columns=["stock_id", "report_date", "fiscal_year", "season", "revenue", "operating_income", "ebit", "eps_raw"]
+        )
     )
+
+    # Build income_latest: snapshot fields from official (latest record) + EPS history slots
+    if not income_all.empty:
+        income_latest_snapshot = _select_latest_records(income_all)
+        income_by_year = _select_best_income_record_per_year(income_all)
+        eps_history = _build_eps_history_slots(income_by_year)
+        income_latest = income_latest_snapshot[
+            ["stock_id", "report_date", "revenue", "operating_income", "ebit"]
+        ].merge(eps_history, on="stock_id", how="left")
+    else:
+        income_latest = pd.DataFrame(
+            columns=[
+                "stock_id", "report_date", "revenue", "operating_income", "ebit",
+                "eps_year_1", "eps_year_2", "eps_year_3", "eps_year_4", "eps_year_5",
+            ]
+        )
 
     financials = universe[["stock_id"]].drop_duplicates(subset=["stock_id"]).copy()
     if "shares_issued" in universe.columns:
@@ -1343,10 +1718,6 @@ def fetch_financials(
     financials["shares_outstanding"] = _numeric_column(financials, "shares_issued")
 
     financials["finance_costs"] = None
-    financials["eps_year_2"] = None
-    financials["eps_year_3"] = None
-    financials["eps_year_4"] = None
-    financials["eps_year_5"] = None
     financials["operating_cash_flow"] = None
     financials["capital_expenditure"] = None
     financials["operating_cash_flow_year_1"] = None
@@ -1361,17 +1732,22 @@ def fetch_financials(
         .tolist()
     )
     if fallback_stock_ids:
+        market_type_lookup = (
+            universe.set_index("stock_id")["market_type"].to_dict()
+            if "market_type" in universe.columns
+            else {}
+        )
         fallback_frames: list[pd.DataFrame] = []
         for stock_id in fallback_stock_ids:
             try:
                 fallback_frames.append(
-                    _fetch_finmind_financial_fallback(
+                    _fetch_yfinance_financial_snapshot(
                         stock_id,
-                        session=request_session,
+                        market_type_lookup.get(stock_id),
                     )
                 )
             except Exception as exc:  # noqa: BLE001
-                LOGGER.warning("Failed to fetch FinMind fallback details for %s: %s", stock_id, exc)
+                LOGGER.warning("Failed to fetch yfinance fallback details for %s: %s", stock_id, exc)
         if fallback_frames:
             financials = _merge_financial_enrichment(
                 financials,
@@ -1381,13 +1757,18 @@ def fetch_financials(
             )
 
     if pilot_stock_id is not None and not universe[universe["stock_id"] == pilot_stock_id].empty:
+        pilot_market_type = (
+            universe.loc[universe["stock_id"] == pilot_stock_id, "market_type"].iloc[0]
+            if "market_type" in universe.columns
+            else None
+        )
         try:
-            pilot_frame = _fetch_finmind_pilot_financial_detail(
+            pilot_frame = _fetch_yfinance_pilot_financial_detail(
                 pilot_stock_id,
-                session=request_session,
+                pilot_market_type,
             )
         except Exception as exc:  # noqa: BLE001
-            LOGGER.warning("Failed to fetch FinMind pilot details for %s: %s", pilot_stock_id, exc)
+            LOGGER.warning("Failed to fetch yfinance pilot details for %s: %s", pilot_stock_id, exc)
             pilot_frame = _empty_financial_snapshot_frame(include_detail_columns=True)
 
         if not pilot_frame.empty:
@@ -1398,6 +1779,15 @@ def fetch_financials(
                 prefer_enrichment=True,
                 detail_columns=PILOT_DETAIL_COLUMNS,
             )
+
+    eps_cache = _load_eps_history_cache()
+    if not eps_cache.empty:
+        financials = financials.merge(eps_cache, on="stock_id", how="left", suffixes=("", "__cache"))
+        for col in ("eps_year_2", "eps_year_3", "eps_year_4", "eps_year_5"):
+            cache_col = f"{col}__cache"
+            if cache_col in financials.columns:
+                financials[col] = financials[col].combine_first(financials[cache_col])
+                financials = financials.drop(columns=cache_col)
 
     for column in FINANCIAL_COLUMNS:
         if column not in financials.columns:

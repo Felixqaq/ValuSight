@@ -17,10 +17,19 @@
       "status": "completed",
       "completed_at": "2026-04-09T07:40:21.873Z",
       "duration_ms": 262497
+    },
+    {
+      "agent_id": "a408096deb4420609",
+      "agent_type": "oh-my-claudecode:document-specialist",
+      "started_at": "2026-04-17T06:24:06.759Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-04-17T06:29:22.884Z",
+      "duration_ms": 316125
     }
   ],
-  "total_spawned": 2,
-  "total_completed": 2,
+  "total_spawned": 3,
+  "total_completed": 3,
   "total_failed": 0,
-  "last_updated": "2026-04-09T07:40:21.974Z"
+  "last_updated": "2026-04-17T06:29:22.984Z"
 }

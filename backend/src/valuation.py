@@ -146,6 +146,33 @@ def calculate_altman_z_score(frame: pd.DataFrame) -> pd.DataFrame:
     return valued
 
 
+def calculate_eps_quality(frame: pd.DataFrame) -> pd.DataFrame:
+    """Calculate multi-year EPS quality indicators from eps_year_* columns."""
+    valued = frame.copy()
+    eps_columns = sorted(column for column in valued.columns if column.startswith("eps_year_"))
+
+    if not eps_columns:
+        valued["eps_history_count"] = 0
+        valued["eps_positive_years_5y"] = np.nan
+        valued["eps_negative_years_5y"] = np.nan
+        valued["eps_stability_pass"] = pd.Series(None, index=valued.index, dtype="object")
+        return valued
+
+    eps_history = valued[eps_columns].apply(pd.to_numeric, errors="coerce")
+    valued["eps_history_count"] = eps_history.notna().sum(axis=1).astype(int)
+    valued["eps_positive_years_5y"] = eps_history.gt(0).sum(axis=1)
+    valued["eps_negative_years_5y"] = (eps_history.notna() & eps_history.le(0)).sum(axis=1)
+
+    # Requires at least 4 years of data to evaluate the stability rule
+    eps_stability_pass = pd.Series(None, index=valued.index, dtype="object")
+    has_sufficient_history = valued["eps_history_count"] >= 4
+    eps_stability_pass.loc[has_sufficient_history] = (
+        valued.loc[has_sufficient_history, "eps_positive_years_5y"] >= 4
+    )
+    valued["eps_stability_pass"] = eps_stability_pass
+    return valued
+
+
 def apply_valuation_models(
     frame: pd.DataFrame,
     *,
@@ -156,6 +183,7 @@ def apply_valuation_models(
     valued = calculate_fcf_yield(valued, fcf_yield_threshold=fcf_yield_threshold)
     valued = calculate_normalized_earnings(valued, defensive_pe_ratio=defensive_pe_ratio)
     valued = calculate_altman_z_score(valued)
+    valued = calculate_eps_quality(valued)
     valued["margin_of_safety"] = valued[["ncav_discount", "normalized_discount"]].max(axis=1, skipna=True)
     valued["margin_of_safety_label"] = valued["margin_of_safety"].apply(
         lambda value: f"{value:+.1f}% 安全邊際" if pd.notna(value) else "N/A"

@@ -63,6 +63,41 @@ def test_screen_stocks_uses_current_ratio_and_debt_to_equity_for_risk_control() 
     assert bool(screened.loc[1, "qualified"]) is False
 
 
+def test_screen_stocks_earnings_quality_gate_blocks_and_passes_correctly() -> None:
+    common = {
+        "close_price": 50.0,
+        "ncav_per_share": 100.0,
+        "normalized_value": 80.0,
+        "current_assets": 300.0,
+        "current_liabilities": 100.0,
+        "week52_high": 80.0,
+        "shareholder_equity": 100.0,
+        "total_liabilities": 150.0,
+        "operating_income": 60.0,
+        "finance_costs": None,
+        "fcf_is_undervalued": True,
+        "margin_of_safety_label": "+37.5% 安全邊際",
+    }
+    frame = pd.DataFrame(
+        [
+            {**common, "ticker": "A.TW", "eps_stability_pass": True},
+            {**common, "ticker": "B.TW", "eps_stability_pass": False},
+            {**common, "ticker": "C.TW", "eps_stability_pass": None},
+        ]
+    )
+
+    screened = screen_stocks(frame)
+
+    assert bool(screened.loc[0, "earnings_quality_pass"]) is True
+    assert bool(screened.loc[0, "qualified"]) is True
+
+    assert bool(screened.loc[1, "earnings_quality_pass"]) is False
+    assert bool(screened.loc[1, "qualified"]) is False
+
+    assert pd.isna(screened.loc[2, "earnings_quality_pass"])
+    assert bool(screened.loc[2, "qualified"]) is True  # None/NaN = insufficient history, passes through
+
+
 def test_screen_stocks_uses_financial_sector_specific_rules() -> None:
     frame = pd.DataFrame(
         [

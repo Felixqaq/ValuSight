@@ -1,6164 +1,1241 @@
 {
   "meta": {
-    "updated_at": "2026-04-09T19:44:34.556914+08:00",
-    "total_stocks_scanned": 1956,
-    "total_qualified": 41,
-    "taiex_index": 34861.16,
-    "vix": 21.54
+    "updated_at": "2026-04-17T14:10:23.910486+08:00",
+    "total_stocks_scanned": 1,
+    "total_qualified": 0,
+    "taiex_index": 36804.34,
+    "vix": 17.94
   },
   "market_confidence": {
-    "avg_margin_of_safety": 32.41,
-    "deep_value_signal_count": 41,
+    "avg_margin_of_safety": 0.0,
+    "deep_value_signal_count": 0,
     "avg_fcf_yield": 0.0
   },
   "alpha_insight": {
     "title": "Alpha 機構洞察",
-    "summary": "17 板塊目前累積 20 檔通過篩選，平均估值餘裕約 18.9%，顯示估值條件與風險控制同步改善。",
+    "summary": "目前尚未出現同時符合估值條件與風險控制條件的標的。",
     "cta_label": "下載完整分析報告",
     "cta_url": "/reports/latest.pdf"
   },
-  "featured_stock": null,
-  "stocks": [
-    {
-      "stock_id": "4523",
-      "ticker": "4523.TWO",
-      "name": "永彰科技股份有限公司",
-      "sector": "05",
-      "exchange": "TPEX",
-      "close_price": 29.45,
-      "currency": "TWD",
-      "market_cap": 1912748099.5521545,
-      "market_cap_display": "$1.9B",
-      "week52_high": 40.1,
-      "week52_low": 26.85,
-      "ncav_per_share": 0.01,
-      "fcf_yield": null,
-      "normalized_value": 222.6,
-      "margin_of_safety": 86.77,
-      "margin_of_safety_label": "+86.8% 安全邊際",
-      "altman_z_score": 1232.86,
+  "featured_stock": {
+    "stock_id": "2330",
+    "ticker": "2330.TW",
+    "name": "台灣積體電路製造股份有限公司",
+    "sector": "24",
+    "exchange": "TWSE",
+    "close_price": 2030.0,
+    "currency": "TWD",
+    "market_cap": 52643024777630.0,
+    "market_cap_display": "$52.6T",
+    "week52_high": 2100.0,
+    "week52_low": 816.0,
+    "ncav_per_share": 51.86,
+    "fcf_yield": 1.9,
+    "normalized_value": 318.66,
+    "margin_of_safety": -537.04,
+    "margin_of_safety_label": "-537.0% 安全邊際",
+    "altman_z_score": 14.34,
+    "altman_zone": "安全區",
+    "is_contrarian": false,
+    "contrarian_drop_pct": -3.33,
+    "risk_tags": [
+      "高流動性"
+    ],
+    "health_checks": [
+      {
+        "label": "流動比率 >= 150%",
+        "passed": true,
+        "value": "261.8%"
+      },
+      {
+        "label": "營運現金流連 3 年正值",
+        "passed": false,
+        "value": "N/A"
+      },
+      {
+        "label": "近5年EPS至少4年為正",
+        "passed": true,
+        "value": "近5年正值 5 年"
+      },
+      {
+        "label": "負債權益比 <= 200%",
+        "passed": true,
+        "value": "45.6%"
+      },
+      {
+        "label": "利息保障倍數 > 5x",
+        "passed": true,
+        "value": "47.9x"
+      }
+    ],
+    "price_history": [
+      {
+        "date": "2025-05",
+        "price": 967.0,
+        "intrinsic_value": 318.66
+      },
+      {
+        "date": "2025-06",
+        "price": 1060.0,
+        "intrinsic_value": 318.66
+      },
+      {
+        "date": "2025-07",
+        "price": 1160.0,
+        "intrinsic_value": 318.66
+      },
+      {
+        "date": "2025-08",
+        "price": 1160.0,
+        "intrinsic_value": 318.66
+      },
+      {
+        "date": "2025-09",
+        "price": 1305.0,
+        "intrinsic_value": 318.66
+      },
+      {
+        "date": "2025-10",
+        "price": 1500.0,
+        "intrinsic_value": 318.66
+      },
+      {
+        "date": "2025-11",
+        "price": 1440.0,
+        "intrinsic_value": 318.66
+      },
+      {
+        "date": "2025-12",
+        "price": 1550.0,
+        "intrinsic_value": 318.66
+      },
+      {
+        "date": "2026-01",
+        "price": 1775.0,
+        "intrinsic_value": 318.66
+      },
+      {
+        "date": "2026-02",
+        "price": 1995.0,
+        "intrinsic_value": 318.66
+      },
+      {
+        "date": "2026-03",
+        "price": 1760.0,
+        "intrinsic_value": 318.66
+      },
+      {
+        "date": "2026-04",
+        "price": 2030.0,
+        "intrinsic_value": 318.66
+      }
+    ],
+    "financial_statements": {
+      "income_statement": {
+        "title": "近一年綜合損益表",
+        "periods": [
+          "2025-03-31",
+          "2025-06-30",
+          "2025-09-30",
+          "2025-12-31"
+        ],
+        "rows": [
+          {
+            "key": "ComprehensiveIncomeConsolidatedNetIncomeAttributedNonControllingInterest",
+            "label": "綜合損益總額歸屬於非控制權益",
+            "values": [
+              816497000.0,
+              -3211335000.0,
+              385308000.0,
+              -174100000.0
+            ]
+          },
+          {
+            "key": "CostOfGoodsSold",
+            "label": "營業成本",
+            "values": [
+              345858588000.0,
+              386422631000.0,
+              401375489000.0,
+              394103585000.0
+            ]
+          },
+          {
+            "key": "EPS",
+            "label": "基本每股盈餘",
+            "values": [
+              13.95,
+              15.36,
+              17.44,
+              19.51
+            ]
+          },
+          {
+            "key": "EquityAttributableToOwnersOfParent",
+            "label": "淨利（淨損）歸屬於母公司業主",
+            "values": [
+              361564128000.0,
+              398273102000.0,
+              452301407000.0,
+              505743990000.0
+            ]
+          },
+          {
+            "key": "GrossProfit",
+            "label": "營業毛利（毛損）",
+            "values": [
+              493395076000.0,
+              547369238000.0,
+              588542829000.0,
+              651986836000.0
+            ]
+          },
+          {
+            "key": "IncomeAfterTaxes",
+            "label": "本期淨利（淨損）",
+            "values": [
+              360732661000.0,
+              397493424000.0,
+              451755362000.0,
+              505415333000.0
+            ]
+          },
+          {
+            "key": "IncomeFromContinuingOperations",
+            "label": "繼續營業單位本期淨利（淨損）",
+            "values": [
+              360732661000.0,
+              397493424000.0,
+              451755362000.0,
+              505415333000.0
+            ]
+          },
+          {
+            "key": "NoncontrollingInterests",
+            "label": "淨利（淨損）歸屬於非控制權益",
+            "values": [
+              -831467000.0,
+              -779678000.0,
+              -546045000.0,
+              -328657000.0
+            ]
+          },
+          {
+            "key": "OTHNOE",
+            "label": "其他收益及費損淨額",
+            "values": [
+              -1128212000.0,
+              562739000.0,
+              -93566000.0,
+              1106367000.0
+            ]
+          },
+          {
+            "key": "OperatingExpenses",
+            "label": "營業費用",
+            "values": [
+              85186056000.0,
+              84508339000.0,
+              87764445000.0,
+              88190790000.0
+            ]
+          },
+          {
+            "key": "OperatingIncome",
+            "label": "營業利益（損失）",
+            "values": [
+              407080808000.0,
+              463423638000.0,
+              500684818000.0,
+              564902413000.0
+            ]
+          },
+          {
+            "key": "OtherComprehensiveIncome",
+            "label": "其他綜合損益（淨額）",
+            "values": [
+              31896928000.0,
+              -254501881000.0,
+              95201936000.0,
+              71076498000.0
+            ]
+          },
+          {
+            "key": "PreTaxIncome",
+            "label": "稅前淨利（淨損）",
+            "values": [
+              430895412000.0,
+              493035204000.0,
+              525369023000.0,
+              592363201000.0
+            ]
+          },
+          {
+            "key": "Revenue",
+            "label": "營業收入",
+            "values": [
+              839253664000.0,
+              933791869000.0,
+              989918318000.0,
+              1046090421000.0
+            ]
+          },
+          {
+            "key": "TAX",
+            "label": "所得稅費用（利益）",
+            "values": [
+              70162751000.0,
+              95541780000.0,
+              73613661000.0,
+              86947868000.0
+            ]
+          },
+          {
+            "key": "TotalConsolidatedProfitForThePeriod",
+            "label": "本期綜合損益總額",
+            "values": [
+              392629589000.0,
+              142991543000.0,
+              546957298000.0,
+              576491831000.0
+            ]
+          },
+          {
+            "key": "TotalNonoperatingIncomeAndExpense",
+            "label": "營業外收入及支出",
+            "values": [
+              23814604000.0,
+              29611566000.0,
+              24684205000.0,
+              27460788000.0
+            ]
+          }
+        ]
+      },
+      "balance_sheet": {
+        "title": "近一年資產負債表",
+        "periods": [
+          "2025-03-31",
+          "2025-06-30",
+          "2025-09-30",
+          "2025-12-31"
+        ],
+        "rows": [
+          {
+            "key": "AccountsPayable",
+            "label": "應付帳款",
+            "values": [
+              75637284000.0,
+              83495172000.0,
+              84425148000.0,
+              82551595000.0
+            ]
+          },
+          {
+            "key": "AccountsPayableToRelatedParties",
+            "label": "應付帳款－關係人",
+            "values": [
+              1216344000.0,
+              1276538000.0,
+              1961260000.0,
+              1778730000.0
+            ]
+          },
+          {
+            "key": "AccountsReceivableDuefromRelatedPartiesNet",
+            "label": "應收帳款－關係人淨額",
+            "values": [
+              2267052000.0,
+              2277792000.0,
+              2336343000.0,
+              2739500000.0
+            ]
+          },
+          {
+            "key": "AccountsReceivableNet",
+            "label": "應收帳款淨額",
+            "values": [
+              241682270000.0,
+              233407179000.0,
+              305477496000.0,
+              279051553000.0
+            ]
+          },
+          {
+            "key": "BondsPayable",
+            "label": "應付公司債",
+            "values": [
+              948256974000.0,
+              848534856000.0,
+              880432755000.0,
+              856227503000.0
+            ]
+          },
+          {
+            "key": "CapitalStock",
+            "label": "股本合計",
+            "values": [
+              259326155000.0,
+              259326155000.0,
+              259325245000.0,
+              259325245000.0
+            ]
+          },
+          {
+            "key": "CapitalSurplus",
+            "label": "資本公積合計",
+            "values": [
+              73307187000.0,
+              73326265000.0,
+              73361113000.0,
+              73445601000.0
+            ]
+          },
+          {
+            "key": "CapitalSurplusAdditionalPaidInCapital",
+            "label": "資本公積－發行溢價",
+            "values": [
+              34477418000.0,
+              34477418000.0,
+              35234807000.0,
+              35234807000.0
+            ]
+          },
+          {
+            "key": "CapitalSurplusChangesInEquityOfAssociatesAndJointVenturesAccountedForUsingEquityMethod",
+            "label": "資本公積－採用權益法認列關聯企業及合資股權淨值之變動數",
+            "values": [
+              1229442000.0,
+              1251828000.0,
+              1307625000.0,
+              1365250000.0
+            ]
+          },
+          {
+            "key": "CapitalSurplusDonatedAssetsReceived",
+            "label": "資本公積－受贈資產",
+            "values": [
+              90251000.0,
+              90251000.0,
+              90251000.0,
+              116964000.0
+            ]
+          },
+          {
+            "key": "CapitalSurplusNetAssetsFromMerger",
+            "label": "資本公積－合併溢額",
+            "values": [
+              22800434000.0,
+              22800434000.0,
+              22800434000.0,
+              22800434000.0
+            ]
+          },
+          {
+            "key": "CashAndCashEquivalents",
+            "label": "現金及約當現金",
+            "values": [
+              2394804250000.0,
+              2364524340000.0,
+              2470759384000.0,
+              2767856402000.0
+            ]
+          },
+          {
+            "key": "CurrentAssets",
+            "label": "流動資產合計",
+            "values": [
+              3345663882000.0,
+              3264917475000.0,
+              3436015312000.0,
+              3817130817000.0
+            ]
+          },
+          {
+            "key": "CurrentDerivativeFinancialLiabilitiesForHedging",
+            "label": "避險之金融負債－流動",
+            "values": [
+              3462000.0,
+              2384000.0,
+              2868000.0,
+              817000.0
+            ]
+          },
+          {
+            "key": "CurrentFinancialAssetsAtFairvalueThroughProfitOrLoss",
+            "label": "透過損益按公允價值衡量之金融資產－流動",
+            "values": [
+              54369000.0,
+              1765904000.0,
+              20955000.0,
+              100200000.0
+            ]
+          },
+          {
+            "key": "CurrentFinancialLiabilitiesAtFairValueThroughProfitOrLoss",
+            "label": "透過損益按公允價值衡量之金融負債－流動",
+            "values": [
+              2069289000.0,
+              220702000.0,
+              1184622000.0,
+              3083883000.0
+            ]
+          },
+          {
+            "key": "CurrentLiabilities",
+            "label": "流動負債合計",
+            "values": [
+              1399802998000.0,
+              1377314334000.0,
+              1275906624000.0,
+              1458019289000.0
+            ]
+          },
+          {
+            "key": "CurrentTaxLiabilities",
+            "label": "本期所得稅負債",
+            "values": [
+              217332999000.0,
+              182884380000.0,
+              116731894000.0,
+              202337872000.0
+            ]
+          },
+          {
+            "key": "DeferredTaxAssets",
+            "label": "遞延所得稅資產",
+            "values": [
+              66666777000.0,
+              64996327000.0,
+              62098853000.0,
+              62940253000.0
+            ]
+          },
+          {
+            "key": "Equity",
+            "label": "權益總額",
+            "values": [
+              4601624457000.0,
+              4616631850000.0,
+              5035577802000.0,
+              5460795283000.0
+            ]
+          },
+          {
+            "key": "EquityAttributableToOwnersOfParent",
+            "label": "歸屬於母公司業主之權益合計",
+            "values": [
+              4564162580000.0,
+              4581073975000.0,
+              4998306972000.0,
+              5419595994000.0
+            ]
+          },
+          {
+            "key": "FinancialAssetsAtAmortizedCost",
+            "label": "按攤銷後成本衡量之金融資產－流動",
+            "values": [
+              118298376000.0,
+              104501262000.0,
+              108521394000.0,
+              124945519000.0
+            ]
+          },
+          {
+            "key": "FinancialAssetsAtAmortizedCostNonCurrent",
+            "label": "按攤銷後成本衡量之金融資產－非流動",
+            "values": [
+              98203676000.0,
+              81827491000.0,
+              90093165000.0,
+              110507804000.0
+            ]
+          },
+          {
+            "key": "FinancialAssetsAtFairvalueThroughOtherComprehensiveIncome",
+            "label": "透過其他綜合損益按公允價值衡量之金融資產－流動",
+            "values": [
+              189928311000.0,
+              163637740000.0,
+              171753602000.0,
+              175692690000.0
+            ]
+          },
+          {
+            "key": "FinancialAssetsAtFairvalueThroughOtherComprehensiveIncomeNonCurrent",
+            "label": "透過其他綜合損益按公允價值衡量之金融資產－非流動",
+            "values": [
+              8337662000.0,
+              7605736000.0,
+              8365833000.0,
+              8797170000.0
+            ]
+          },
+          {
+            "key": "HedgingAinancialAssets",
+            "label": "避險之金融資產－流動",
+            "values": [
+              0.0,
+              0.0,
+              1333000.0,
+              0.0
+            ]
+          },
+          {
+            "key": "IntangibleAssets",
+            "label": "無形資產",
+            "values": [
+              25450343000.0,
+              24707294000.0,
+              25558048000.0,
+              24952615000.0
+            ]
+          },
+          {
+            "key": "Inventories",
+            "label": "存貨",
+            "values": [
+              293387615000.0,
+              304193716000.0,
+              288689063000.0,
+              288109485000.0
+            ]
+          },
+          {
+            "key": "InvestmentAccountedForUsingEquityMethod",
+            "label": "採用權益法之投資",
+            "values": [
+              38766658000.0,
+              34162043000.0,
+              36016415000.0,
+              38033271000.0
+            ]
+          },
+          {
+            "key": "LegalReserve",
+            "label": "法定盈餘公積",
+            "values": [
+              311146899000.0,
+              311146899000.0,
+              311146899000.0,
+              311146899000.0
+            ]
+          },
+          {
+            "key": "Liabilities",
+            "label": "負債總額",
+            "values": [
+              2531662963000.0,
+              2389717699000.0,
+              2318529274000.0,
+              2472228595000.0
+            ]
+          },
+          {
+            "key": "LongtermBorrowings",
+            "label": "長期借款",
+            "values": [
+              38726925000.0,
+              35136246000.0,
+              37795501000.0,
+              39834496000.0
+            ]
+          },
+          {
+            "key": "NonCurrentFinancialAssetsAtFairvalueThroughProfitOrLoss",
+            "label": "透過損益按公允價值衡量之金融資產－非流動",
+            "values": [
+              15485300000.0,
+              13831497000.0,
+              14502121000.0,
+              15032128000.0
+            ]
+          },
+          {
+            "key": "NoncontrollingInterests",
+            "label": "非控制權益",
+            "values": [
+              37461877000.0,
+              35557875000.0,
+              37270830000.0,
+              41199289000.0
+            ]
+          },
+          {
+            "key": "NoncurrentAssets",
+            "label": "非流動資產合計",
+            "values": [
+              3787623538000.0,
+              3741432074000.0,
+              3918091764000.0,
+              4115893061000.0
+            ]
+          },
+          {
+            "key": "NoncurrentLiabilities",
+            "label": "非流動負債合計",
+            "values": [
+              1131859965000.0,
+              1012403365000.0,
+              1042622650000.0,
+              1014209306000.0
+            ]
+          },
+          {
+            "key": "NumberOfSharesInEntityHeldByEntityAndByItsSubsidiaries",
+            "label": "母公司暨子公司所持有之母公司庫藏股股數",
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "key": "OrdinaryShare",
+            "label": "普通股股本",
+            "values": [
+              259327332000.0,
+              259326155000.0,
+              259325245000.0,
+              259325245000.0
+            ]
+          },
+          {
+            "key": "OtherCurrentAssets",
+            "label": "其他流動資產",
+            "values": [
+              105241387000.0,
+              88041570000.0,
+              88398147000.0,
+              178367353000.0
+            ]
+          },
+          {
+            "key": "OtherCurrentLiabilities",
+            "label": "其他流動負債",
+            "values": [
+              537503277000.0,
+              538796753000.0,
+              508177383000.0,
+              538049866000.0
+            ]
+          },
+          {
+            "key": "OtherEquityInterest",
+            "label": "其他權益合計",
+            "values": [
+              69251969000.0,
+              -182465738000.0,
+              -87909930000.0,
+              -16676412000.0
+            ]
+          },
+          {
+            "key": "OtherNoncurrentAssets",
+            "label": "其他非流動資產",
+            "values": [
+              92603552000.0,
+              84237416000.0,
+              138847712000.0,
+              119869994000.0
+            ]
+          },
+          {
+            "key": "OtherNoncurrentLiabilities",
+            "label": "其他非流動負債",
+            "values": [
+              111785721000.0,
+              93413671000.0,
+              89453903000.0,
+              82663520000.0
+            ]
+          },
+          {
+            "key": "OtherPayables",
+            "label": "其他應付款",
+            "values": [
+              566040343000.0,
+              570638405000.0,
+              563423449000.0,
+              630216526000.0
+            ]
+          },
+          {
+            "key": "OtherReceivablesDueFromRelatedParties",
+            "label": "其他應收款－關係人淨額",
+            "values": [
+              252000.0,
+              2567972000.0,
+              57595000.0,
+              268115000.0
+            ]
+          },
+          {
+            "key": "PropertyPlantAndEquipment",
+            "label": "不動產、廠房及設備",
+            "values": [
+              3400806154000.0,
+              3386206352000.0,
+              3499340761000.0,
+              3691840916000.0
+            ]
+          },
+          {
+            "key": "RetainedEarnings",
+            "label": "保留盈餘合計",
+            "values": [
+              4162277269000.0,
+              4430887293000.0,
+              4753530544000.0,
+              5103501560000.0
+            ]
+          },
+          {
+            "key": "RightOfUseAsset",
+            "label": "使用權資產",
+            "values": [
+              41303416000.0,
+              43857918000.0,
+              43268856000.0,
+              43918910000.0
+            ]
+          },
+          {
+            "key": "TotalAssets",
+            "label": "資產總額",
+            "values": [
+              7133287420000.0,
+              7006349549000.0,
+              7354107076000.0,
+              7933023878000.0
+            ]
+          },
+          {
+            "key": "TotalLiabilitiesEquity",
+            "label": "負債及權益總計",
+            "values": [
+              7133287420000.0,
+              7006349549000.0,
+              7354107076000.0,
+              7933023878000.0
+            ]
+          },
+          {
+            "key": "UnappropriatedRetainedEarningsAaccumulatedDeficit",
+            "label": "未分配盈餘",
+            "values": [
+              3851130370000.0,
+              4119740394000.0,
+              4260828797000.0,
+              4705070165000.0
+            ]
+          }
+        ]
+      },
+      "cash_flow_statement": {
+        "title": "近一年現金流量表",
+        "periods": [
+          "2025-03-31",
+          "2025-06-30",
+          "2025-09-30",
+          "2025-12-31"
+        ],
+        "rows": [
+          {
+            "key": "AccountsPayable",
+            "label": "應付帳款",
+            "values": [
+              2836726000.0,
+              10694614000.0,
+              11624590000.0,
+              9751037000.0
+            ]
+          },
+          {
+            "key": "AmortizationExpense",
+            "label": "攤銷費用",
+            "values": [
+              2134152000.0,
+              4184797000.0,
+              6279555000.0,
+              8412412000.0
+            ]
+          },
+          {
+            "key": "CashBalancesBeginningOfPeriod",
+            "label": "期初現金及約當現金餘額",
+            "values": [
+              2127627043000.0,
+              2127627043000.0,
+              2127627043000.0,
+              2127627043000.0
+            ]
+          },
+          {
+            "key": "CashBalancesEndOfPeriod",
+            "label": "期末現金及約當現金餘額",
+            "values": [
+              2394804250000.0,
+              2364524340000.0,
+              2470759384000.0,
+              2767856402000.0
+            ]
+          },
+          {
+            "key": "CashBalancesIncrease",
+            "label": "本期現金及約當現金增加（減少）數",
+            "values": [
+              267177207000.0,
+              236897297000.0,
+              343132341000.0,
+              640229359000.0
+            ]
+          },
+          {
+            "key": "CashFlowsFromOperatingActivities",
+            "label": "營業活動之淨現金流入（流出）",
+            "values": [
+              625573672000.0,
+              1122637757000.0,
+              1549466838000.0,
+              2274975625000.0
+            ]
+          },
+          {
+            "key": "CashFlowsProvidedFromFinancingActivities",
+            "label": "籌資活動之淨現金流入（流出）",
+            "values": [
+              -84665592000.0,
+              -204366193000.0,
+              -332659319000.0,
+              -440344692000.0
+            ]
+          },
+          {
+            "key": "CashProvidedByInvestingActivities",
+            "label": "投資活動之淨現金流入（流出）",
+            "values": [
+              -290192426000.0,
+              -518680733000.0,
+              -778433350000.0,
+              -1144393407000.0
+            ]
+          },
+          {
+            "key": "CashReceivedThroughOperations",
+            "label": "營運產生之現金流入（流出）",
+            "values": [
+              627110949000.0,
+              1251521280000.0,
+              1815616658000.0,
+              2542533077000.0
+            ]
+          },
+          {
+            "key": "DecreaseInDepositDeposit",
+            "label": "存出保證金減少",
+            "values": [
+              31337000.0,
+              396772000.0,
+              419019000.0,
+              1456099000.0
+            ]
+          },
+          {
+            "key": "Depreciation",
+            "label": "折舊費用",
+            "values": [
+              173004927000.0,
+              359012194000.0,
+              519704707000.0,
+              679683958000.0
+            ]
+          },
+          {
+            "key": "HedgingFinancialLiabilities",
+            "label": "除列避險之金融負債",
+            "values": [
+              -29621000.0,
+              574700000.0,
+              570358000.0,
+              566873000.0
+            ]
+          },
+          {
+            "key": "IncomeBeforeIncomeTaxFromContinuingOperations",
+            "label": "繼續營業單位稅前淨利（淨損）",
+            "values": [
+              430895412000.0,
+              923930616000.0,
+              1449299639000.0,
+              2041662840000.0
+            ]
+          },
+          {
+            "key": "InterestExpense",
+            "label": "利息費用",
+            "values": [
+              2677274000.0,
+              6368369000.0,
+              9326937000.0,
+              12370387000.0
+            ]
+          },
+          {
+            "key": "InterestIncome",
+            "label": "利息收入",
+            "values": [
+              -24859312000.0,
+              -50051310000.0,
+              -76231655000.0,
+              -105739081000.0
+            ]
+          },
+          {
+            "key": "InventoryIncrease",
+            "label": "存貨（增加）減少",
+            "values": [
+              -5518805000.0,
+              -16324906000.0,
+              -820253000.0,
+              -240675000.0
+            ]
+          },
+          {
+            "key": "NetCashInflowFromOperatingActivities",
+            "label": "營業活動之淨現金流入",
+            "values": [
+              625573672000.0,
+              1122637757000.0,
+              1549466838000.0,
+              2274975625000.0
+            ]
+          },
+          {
+            "key": "NetIncomeBeforeTax",
+            "label": "本期稅前淨利（淨損）",
+            "values": [
+              430895412000.0,
+              923930616000.0,
+              1449299639000.0,
+              2041662840000.0
+            ]
+          },
+          {
+            "key": "OtherInvestingActivities",
+            "label": "其他投資活動",
+            "values": [
+              35149257000.0,
+              67128197000.0,
+              71897986000.0,
+              70555692000.0
+            ]
+          },
+          {
+            "key": "PayTheInterest",
+            "label": "支付之利息",
+            "values": [
+              -2516219000.0,
+              -9738700000.0,
+              -13778562000.0,
+              -19128799000.0
+            ]
+          },
+          {
+            "key": "ProceedsFromLongTermDebt",
+            "label": "舉借長期借款",
+            "values": [
+              5395000000.0,
+              5395000000.0,
+              7626900000.0,
+              10658400000.0
+            ]
+          },
+          {
+            "key": "PropertyAndPlantAndEquipment",
+            "label": "取得不動產、廠房及設備",
+            "values": [
+              -330826730000.0,
+              -628052531000.0,
+              -915504525000.0,
+              -1272410529000.0
+            ]
+          },
+          {
+            "key": "ReceivableIncrease",
+            "label": "應收帳款（增加）減少",
+            "values": [
+              29000965000.0,
+              37276056000.0,
+              -34794261000.0,
+              -8368318000.0
+            ]
+          },
+          {
+            "key": "RedemptionOfBonds",
+            "label": "償還公司債",
+            "values": [
+              -3000000000.0,
+              -13400000000.0,
+              -52560000000.0,
+              -54310000000.0
+            ]
+          },
+          {
+            "key": "RentalPrincipalRepayments",
+            "label": "租賃本金償還",
+            "values": [
+              -891185000.0,
+              -1645424000.0,
+              -2612337000.0,
+              -3496528000.0
+            ]
+          },
+          {
+            "key": "RepaymentOfLongTermDebt",
+            "label": "償還長期借款",
+            "values": [
+              -719167000.0,
+              -1438333000.0,
+              -2157500000.0,
+              -2710000000.0
+            ]
+          },
+          {
+            "key": "TotalIncomeLossItems",
+            "label": "收益費損項目合計",
+            "values": [
+              158390898000.0,
+              302878556000.0,
+              450213963000.0,
+              597622287000.0
+            ]
+          }
+        ]
+      }
+    },
+    "monthly_revenue": [
+      {
+        "date": "2025-05-01",
+        "revenue": 349566940000.0,
+        "revenue_year": 2025,
+        "revenue_month": 4
+      },
+      {
+        "date": "2025-06-01",
+        "revenue": 320515951000.0,
+        "revenue_year": 2025,
+        "revenue_month": 5
+      },
+      {
+        "date": "2025-07-01",
+        "revenue": 263708978000.0,
+        "revenue_year": 2025,
+        "revenue_month": 6
+      },
+      {
+        "date": "2025-08-01",
+        "revenue": 323165707000.0,
+        "revenue_year": 2025,
+        "revenue_month": 7
+      },
+      {
+        "date": "2025-09-01",
+        "revenue": 335771691000.0,
+        "revenue_year": 2025,
+        "revenue_month": 8
+      },
+      {
+        "date": "2025-10-01",
+        "revenue": 330980920000.0,
+        "revenue_year": 2025,
+        "revenue_month": 9
+      },
+      {
+        "date": "2025-11-01",
+        "revenue": 367473051000.0,
+        "revenue_year": 2025,
+        "revenue_month": 10
+      },
+      {
+        "date": "2025-12-01",
+        "revenue": 343613802000.0,
+        "revenue_year": 2025,
+        "revenue_month": 11
+      },
+      {
+        "date": "2026-01-01",
+        "revenue": 335003568000.0,
+        "revenue_year": 2025,
+        "revenue_month": 12
+      },
+      {
+        "date": "2026-02-01",
+        "revenue": 401255128000.0,
+        "revenue_year": 2026,
+        "revenue_month": 1
+      },
+      {
+        "date": "2026-03-01",
+        "revenue": 317656613000.0,
+        "revenue_year": 2026,
+        "revenue_month": 2
+      },
+      {
+        "date": "2026-04-01",
+        "revenue": 415191699000.0,
+        "revenue_year": 2026,
+        "revenue_month": 3
+      }
+    ],
+    "company_details": {
+      "stock_id": "2330",
+      "full_name": "台灣積體電路製造股份有限公司",
+      "ticker": "2330.TW",
+      "exchange": "TWSE",
+      "sector": "24",
+      "report_date": "2025-12-31",
+      "shares_outstanding": 25932524521.0,
+      "market_cap": 52643024777630.0,
+      "market_cap_display": "$52.6T",
+      "close_price": 2030.0,
+      "week52_high": 2100.0,
+      "week52_low": 816.0,
+      "pe_ratio": 31.48,
+      "pb_ratio": 9.98,
+      "dividend_yield": 1.06
+    },
+    "valuation_details": {
+      "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
+      "normalized_eps_formula": "常態化 EPS = 近5年完整年度 EPS 平均（Q4優先）；若歷史不足則退化使用最新年度 EPS",
+      "normalized_eps": 31.87,
+      "latest_annualized_eps": 19.51,
+      "defensive_pe_ratio": 10.0,
+      "normalized_value": 318.66,
+      "normalized_discount": -537.04,
+      "pe_ratio": 31.48,
+      "pb_ratio": 9.98,
+      "dividend_yield": 1.06,
+      "altman_z_score": 14.34,
       "altman_zone": "安全區",
-      "is_contrarian": false,
-      "contrarian_drop_pct": -26.56,
-      "risk_tags": [
-        "高流動性"
-      ],
-      "health_checks": [
-        {
-          "label": "流動比率 >= 150%",
-          "passed": true,
-          "value": "236.7%"
-        },
-        {
-          "label": "營運現金流連 3 年正值",
-          "passed": false,
-          "value": "N/A"
-        },
-        {
-          "label": "負債權益比 <= 200%",
-          "passed": true,
-          "value": "42.6%"
-        },
-        {
-          "label": "利息保障倍數 > 5x",
-          "passed": false,
-          "value": "N/A"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 34.6,
-          "intrinsic_value": 222.6
-        },
-        {
-          "date": "2025-06",
-          "price": 37.3,
-          "intrinsic_value": 222.6
-        },
-        {
-          "date": "2025-07",
-          "price": 34.4,
-          "intrinsic_value": 222.6
-        },
-        {
-          "date": "2025-08",
-          "price": 33.8,
-          "intrinsic_value": 222.6
-        },
-        {
-          "date": "2025-09",
-          "price": 33.5,
-          "intrinsic_value": 222.6
-        },
-        {
-          "date": "2025-10",
-          "price": 34.5,
-          "intrinsic_value": 222.6
-        },
-        {
-          "date": "2025-11",
-          "price": 28.95,
-          "intrinsic_value": 222.6
-        },
-        {
-          "date": "2025-12",
-          "price": 28.75,
-          "intrinsic_value": 222.6
-        },
-        {
-          "date": "2026-01",
-          "price": 28.95,
-          "intrinsic_value": 222.6
-        },
-        {
-          "date": "2026-02",
-          "price": 34.8,
-          "intrinsic_value": 222.6
-        },
-        {
-          "date": "2026-03",
-          "price": 29.3,
-          "intrinsic_value": 222.6
-        },
-        {
-          "date": "2026-04",
-          "price": 29.45,
-          "intrinsic_value": 222.6
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "4523",
-        "full_name": "永彰科技股份有限公司",
-        "ticker": "4523.TWO",
-        "exchange": "TPEX",
-        "sector": "05",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 64949000.0,
-        "market_cap": 1912748099.5521545,
-        "market_cap_display": "$1.9B",
-        "close_price": 29.45,
-        "week52_high": 40.1,
-        "week52_low": 26.85,
-        "pe_ratio": 1.32,
-        "pb_ratio": 0.88,
-        "dividend_yield": 8.97
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 22.26,
-        "latest_annualized_eps": 22.26,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 222.6,
-        "normalized_discount": 86.77,
-        "pe_ratio": 1.32,
-        "pb_ratio": 0.88,
-        "dividend_yield": 8.97,
-        "altman_z_score": 1232.86,
-        "altman_zone": "安全區",
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 1778155.0,
-        "total_liabilities": 931102.0,
-        "shares_outstanding": 64949000.0,
-        "ncav_per_share": 0.01,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "2718",
-      "ticker": "2718.TWO",
-      "name": "全心投資控股股份有限公司",
-      "sector": "14",
-      "exchange": "TPEX",
-      "close_price": 46.3,
-      "currency": "TWD",
-      "market_cap": 4054768733.1848145,
-      "market_cap_display": "$4.1B",
-      "week52_high": 65.5,
-      "week52_low": 43.25,
-      "ncav_per_share": 0.04,
-      "fcf_yield": null,
-      "normalized_value": 169.4,
-      "margin_of_safety": 72.67,
-      "margin_of_safety_label": "+72.7% 安全邊際",
-      "altman_z_score": 1490.05,
-      "altman_zone": "安全區",
-      "is_contrarian": false,
-      "contrarian_drop_pct": -29.31,
-      "risk_tags": [
-        "高流動性"
-      ],
-      "health_checks": [
-        {
-          "label": "流動比率 >= 150%",
-          "passed": true,
-          "value": "456.5%"
-        },
-        {
-          "label": "營運現金流連 3 年正值",
-          "passed": false,
-          "value": "N/A"
-        },
-        {
-          "label": "負債權益比 <= 200%",
-          "passed": true,
-          "value": "26.1%"
-        },
-        {
-          "label": "利息保障倍數 > 5x",
-          "passed": false,
-          "value": "N/A"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 51.6,
-          "intrinsic_value": 169.4
-        },
-        {
-          "date": "2025-06",
-          "price": 49.55,
-          "intrinsic_value": 169.4
-        },
-        {
-          "date": "2025-07",
-          "price": 49.0,
-          "intrinsic_value": 169.4
-        },
-        {
-          "date": "2025-08",
-          "price": 54.7,
-          "intrinsic_value": 169.4
-        },
-        {
-          "date": "2025-09",
-          "price": 59.9,
-          "intrinsic_value": 169.4
-        },
-        {
-          "date": "2025-10",
-          "price": 58.0,
-          "intrinsic_value": 169.4
-        },
-        {
-          "date": "2025-11",
-          "price": 57.1,
-          "intrinsic_value": 169.4
-        },
-        {
-          "date": "2025-12",
-          "price": 51.8,
-          "intrinsic_value": 169.4
-        },
-        {
-          "date": "2026-01",
-          "price": 49.0,
-          "intrinsic_value": 169.4
-        },
-        {
-          "date": "2026-02",
-          "price": 50.1,
-          "intrinsic_value": 169.4
-        },
-        {
-          "date": "2026-03",
-          "price": 46.8,
-          "intrinsic_value": 169.4
-        },
-        {
-          "date": "2026-04",
-          "price": 46.3,
-          "intrinsic_value": 169.4
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "2718",
-        "full_name": "全心投資控股股份有限公司",
-        "ticker": "2718.TWO",
-        "exchange": "TPEX",
-        "sector": "14",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 87576000.0,
-        "market_cap": 4054768733.1848145,
-        "market_cap_display": "$4.1B",
-        "close_price": 46.3,
-        "week52_high": 65.5,
-        "week52_low": 43.25,
-        "pe_ratio": 2.73,
-        "pb_ratio": 0.64,
-        "dividend_yield": 6.51
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 16.94,
-        "latest_annualized_eps": 16.94,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 169.4,
-        "normalized_discount": 72.67,
-        "pe_ratio": 2.73,
-        "pb_ratio": 0.64,
-        "dividend_yield": 6.51,
-        "altman_z_score": 1490.05,
-        "altman_zone": "安全區",
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 5268823.0,
-        "total_liabilities": 1635557.0,
-        "shares_outstanding": 87576000.0,
-        "ncav_per_share": 0.04,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "2102",
-      "ticker": "2102.TW",
-      "name": "泰豐輪胎股份有限公司",
-      "sector": "11",
-      "exchange": "TWSE",
-      "close_price": 20.0,
-      "currency": "TWD",
-      "market_cap": 9466584140.0,
-      "market_cap_display": "$9.5B",
-      "week52_high": 22.25,
-      "week52_low": 15.2,
-      "ncav_per_share": 0.0,
-      "fcf_yield": null,
-      "normalized_value": 62.8,
-      "margin_of_safety": 68.15,
-      "margin_of_safety_label": "+68.2% 安全邊際",
-      "altman_z_score": 2153.7,
-      "altman_zone": "安全區",
-      "is_contrarian": false,
-      "contrarian_drop_pct": -10.11,
-      "risk_tags": [
-        "高流動性"
-      ],
-      "health_checks": [
-        {
-          "label": "流動比率 >= 150%",
-          "passed": true,
-          "value": "1077.2%"
-        },
-        {
-          "label": "營運現金流連 3 年正值",
-          "passed": false,
-          "value": "N/A"
-        },
-        {
-          "label": "負債權益比 <= 200%",
-          "passed": true,
-          "value": "27.3%"
-        },
-        {
-          "label": "利息保障倍數 > 5x",
-          "passed": false,
-          "value": "N/A"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 20.65,
-          "intrinsic_value": 62.8
-        },
-        {
-          "date": "2025-06",
-          "price": 20.25,
-          "intrinsic_value": 62.8
-        },
-        {
-          "date": "2025-07",
-          "price": 20.9,
-          "intrinsic_value": 62.8
-        },
-        {
-          "date": "2025-08",
-          "price": 20.2,
-          "intrinsic_value": 62.8
-        },
-        {
-          "date": "2025-09",
-          "price": 18.85,
-          "intrinsic_value": 62.8
-        },
-        {
-          "date": "2025-10",
-          "price": 19.75,
-          "intrinsic_value": 62.8
-        },
-        {
-          "date": "2025-11",
-          "price": 19.85,
-          "intrinsic_value": 62.8
-        },
-        {
-          "date": "2025-12",
-          "price": 19.55,
-          "intrinsic_value": 62.8
-        },
-        {
-          "date": "2026-01",
-          "price": 20.3,
-          "intrinsic_value": 62.8
-        },
-        {
-          "date": "2026-02",
-          "price": 20.85,
-          "intrinsic_value": 62.8
-        },
-        {
-          "date": "2026-03",
-          "price": 19.55,
-          "intrinsic_value": 62.8
-        },
-        {
-          "date": "2026-04",
-          "price": 20.0,
-          "intrinsic_value": 62.8
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "2102",
-        "full_name": "泰豐輪胎股份有限公司",
-        "ticker": "2102.TW",
-        "exchange": "TWSE",
-        "sector": "11",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 473329207.0,
-        "market_cap": 9466584140.0,
-        "market_cap_display": "$9.5B",
-        "close_price": 20.0,
-        "week52_high": 22.25,
-        "week52_low": 15.2,
-        "pe_ratio": 3.19,
-        "pb_ratio": 0.96,
-        "dividend_yield": null
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 6.28,
-        "latest_annualized_eps": 6.28,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 62.8,
-        "normalized_discount": 68.15,
-        "pe_ratio": 3.19,
-        "pb_ratio": 0.96,
-        "dividend_yield": null,
-        "altman_z_score": 2153.7,
-        "altman_zone": "安全區",
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 3443464.0,
-        "total_liabilities": 2637644.0,
-        "shares_outstanding": 473329207.0,
-        "ncav_per_share": 0.0,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "3708",
-      "ticker": "3708.TW",
-      "name": "上緯國際投資控股股份有限公司",
-      "sector": "35",
-      "exchange": "TWSE",
-      "close_price": 114.0,
-      "currency": "TWD",
-      "market_cap": 11088460002.0,
-      "market_cap_display": "$11.1B",
-      "week52_high": 155.5,
-      "week52_low": 55.5,
-      "ncav_per_share": 0.04,
-      "fcf_yield": null,
-      "normalized_value": 355.7,
-      "margin_of_safety": 67.95,
-      "margin_of_safety_label": "+68.0% 安全邊際",
-      "altman_z_score": 1921.76,
-      "altman_zone": "安全區",
-      "is_contrarian": false,
-      "contrarian_drop_pct": -26.69,
-      "risk_tags": [
-        "高流動性"
-      ],
-      "health_checks": [
-        {
-          "label": "流動比率 >= 150%",
-          "passed": true,
-          "value": "256.0%"
-        },
-        {
-          "label": "營運現金流連 3 年正值",
-          "passed": false,
-          "value": "N/A"
-        },
-        {
-          "label": "負債權益比 <= 200%",
-          "passed": true,
-          "value": "22.7%"
-        },
-        {
-          "label": "利息保障倍數 > 5x",
-          "passed": false,
-          "value": "N/A"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 81.9,
-          "intrinsic_value": 355.7
-        },
-        {
-          "date": "2025-06",
-          "price": 70.1,
-          "intrinsic_value": 355.7
-        },
-        {
-          "date": "2025-07",
-          "price": 121.5,
-          "intrinsic_value": 355.7
-        },
-        {
-          "date": "2025-08",
-          "price": 144.0,
-          "intrinsic_value": 355.7
-        },
-        {
-          "date": "2025-09",
-          "price": 132.5,
-          "intrinsic_value": 355.7
-        },
-        {
-          "date": "2025-10",
-          "price": 124.5,
-          "intrinsic_value": 355.7
-        },
-        {
-          "date": "2025-11",
-          "price": 108.0,
-          "intrinsic_value": 355.7
-        },
-        {
-          "date": "2025-12",
-          "price": 111.0,
-          "intrinsic_value": 355.7
-        },
-        {
-          "date": "2026-01",
-          "price": 116.5,
-          "intrinsic_value": 355.7
-        },
-        {
-          "date": "2026-02",
-          "price": 121.5,
-          "intrinsic_value": 355.7
-        },
-        {
-          "date": "2026-03",
-          "price": 119.0,
-          "intrinsic_value": 355.7
-        },
-        {
-          "date": "2026-04",
-          "price": 114.0,
-          "intrinsic_value": 355.7
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "3708",
-        "full_name": "上緯國際投資控股股份有限公司",
-        "ticker": "3708.TW",
-        "exchange": "TWSE",
-        "sector": "35",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 97267193.0,
-        "market_cap": 11088460002.0,
-        "market_cap_display": "$11.1B",
-        "close_price": 114.0,
-        "week52_high": 155.5,
-        "week52_low": 55.5,
-        "pe_ratio": 3.03,
-        "pb_ratio": 0.76,
-        "dividend_yield": 5.29
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 35.57,
-        "latest_annualized_eps": 35.57,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 355.7,
-        "normalized_discount": 67.95,
-        "pe_ratio": 3.03,
-        "pb_ratio": 0.76,
-        "dividend_yield": 5.29,
-        "altman_z_score": 1921.76,
-        "altman_zone": "安全區",
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 7553968.0,
-        "total_liabilities": 3463345.0,
-        "shares_outstanding": 97267193.0,
-        "ncav_per_share": 0.04,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "3609",
-      "ticker": "3609.TWO",
-      "name": "三一東林科技股份有限公司",
-      "sector": "28",
-      "exchange": "TPEX",
-      "close_price": 25.85,
-      "currency": "TWD",
-      "market_cap": 993141168.605833,
-      "market_cap_display": "$993.1M",
-      "week52_high": 53.4,
-      "week52_low": 25.0,
-      "ncav_per_share": 0.01,
-      "fcf_yield": null,
-      "normalized_value": 64.2,
-      "margin_of_safety": 59.74,
-      "margin_of_safety_label": "+59.7% 安全邊際",
-      "altman_z_score": 1167.62,
-      "altman_zone": "安全區",
-      "is_contrarian": true,
-      "contrarian_drop_pct": -51.59,
-      "risk_tags": [
-        "高流動性",
-        "絕佳逆向機會"
-      ],
-      "health_checks": [
-        {
-          "label": "流動比率 >= 150%",
-          "passed": true,
-          "value": "177.0%"
-        },
-        {
-          "label": "營運現金流連 3 年正值",
-          "passed": false,
-          "value": "N/A"
-        },
-        {
-          "label": "負債權益比 <= 200%",
-          "passed": true,
-          "value": "97.8%"
-        },
-        {
-          "label": "利息保障倍數 > 5x",
-          "passed": false,
-          "value": "N/A"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 41.1,
-          "intrinsic_value": 64.2
-        },
-        {
-          "date": "2025-06",
-          "price": 52.9,
-          "intrinsic_value": 64.2
-        },
-        {
-          "date": "2025-07",
-          "price": 46.0,
-          "intrinsic_value": 64.2
-        },
-        {
-          "date": "2025-08",
-          "price": 42.5,
-          "intrinsic_value": 64.2
-        },
-        {
-          "date": "2025-09",
-          "price": 50.2,
-          "intrinsic_value": 64.2
-        },
-        {
-          "date": "2025-10",
-          "price": 43.05,
-          "intrinsic_value": 64.2
-        },
-        {
-          "date": "2025-11",
-          "price": 45.0,
-          "intrinsic_value": 64.2
-        },
-        {
-          "date": "2025-12",
-          "price": 41.6,
-          "intrinsic_value": 64.2
-        },
-        {
-          "date": "2026-01",
-          "price": 36.1,
-          "intrinsic_value": 64.2
-        },
-        {
-          "date": "2026-02",
-          "price": 35.1,
-          "intrinsic_value": 64.2
-        },
-        {
-          "date": "2026-03",
-          "price": 27.2,
-          "intrinsic_value": 64.2
-        },
-        {
-          "date": "2026-04",
-          "price": 25.85,
-          "intrinsic_value": 64.2
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "3609",
-        "full_name": "三一東林科技股份有限公司",
-        "ticker": "3609.TWO",
-        "exchange": "TPEX",
-        "sector": "28",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 38419387.0,
-        "market_cap": 993141168.605833,
-        "market_cap_display": "$993.1M",
-        "close_price": 25.85,
-        "week52_high": 53.4,
-        "week52_low": 25.0,
-        "pe_ratio": 4.03,
-        "pb_ratio": 1.9,
-        "dividend_yield": 0.0
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 6.42,
-        "latest_annualized_eps": 6.42,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 64.2,
-        "normalized_discount": 59.74,
-        "pe_ratio": 4.03,
-        "pb_ratio": 1.9,
-        "dividend_yield": 0.0,
-        "altman_z_score": 1167.62,
-        "altman_zone": "安全區",
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 723628.0,
-        "total_liabilities": 510477.0,
-        "shares_outstanding": 38419387.0,
-        "ncav_per_share": 0.01,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "4303",
-      "ticker": "4303.TWO",
-      "name": "信立化學工業股份有限公司",
-      "sector": "03",
-      "exchange": "TPEX",
-      "close_price": 54.1,
-      "currency": "TWD",
-      "market_cap": 5118147505.343742,
-      "market_cap_display": "$5.1B",
-      "week52_high": 83.5,
-      "week52_low": 46.83,
-      "ncav_per_share": 0.01,
-      "fcf_yield": null,
-      "normalized_value": 111.5,
-      "margin_of_safety": 51.48,
-      "margin_of_safety_label": "+51.5% 安全邊際",
-      "altman_z_score": 3678.45,
-      "altman_zone": "安全區",
-      "is_contrarian": true,
-      "contrarian_drop_pct": -35.21,
-      "risk_tags": [
-        "高流動性",
-        "絕佳逆向機會"
-      ],
-      "health_checks": [
-        {
-          "label": "流動比率 >= 150%",
-          "passed": true,
-          "value": "247.4%"
-        },
-        {
-          "label": "營運現金流連 3 年正值",
-          "passed": false,
-          "value": "N/A"
-        },
-        {
-          "label": "負債權益比 <= 200%",
-          "passed": true,
-          "value": "23.9%"
-        },
-        {
-          "label": "利息保障倍數 > 5x",
-          "passed": false,
-          "value": "N/A"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 67.17,
-          "intrinsic_value": 111.5
-        },
-        {
-          "date": "2025-06",
-          "price": 63.58,
-          "intrinsic_value": 111.5
-        },
-        {
-          "date": "2025-07",
-          "price": 65.25,
-          "intrinsic_value": 111.5
-        },
-        {
-          "date": "2025-08",
-          "price": 67.8,
-          "intrinsic_value": 111.5
-        },
-        {
-          "date": "2025-09",
-          "price": 75.1,
-          "intrinsic_value": 111.5
-        },
-        {
-          "date": "2025-10",
-          "price": 72.0,
-          "intrinsic_value": 111.5
-        },
-        {
-          "date": "2025-11",
-          "price": 66.3,
-          "intrinsic_value": 111.5
-        },
-        {
-          "date": "2025-12",
-          "price": 60.4,
-          "intrinsic_value": 111.5
-        },
-        {
-          "date": "2026-01",
-          "price": 58.0,
-          "intrinsic_value": 111.5
-        },
-        {
-          "date": "2026-02",
-          "price": 56.4,
-          "intrinsic_value": 111.5
-        },
-        {
-          "date": "2026-03",
-          "price": 54.8,
-          "intrinsic_value": 111.5
-        },
-        {
-          "date": "2026-04",
-          "price": 54.1,
-          "intrinsic_value": 111.5
-        },
-        {
-          "date": "2026-04",
-          "price": 54.1,
-          "intrinsic_value": 111.5
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "4303",
-        "full_name": "信立化學工業股份有限公司",
-        "ticker": "4303.TWO",
-        "exchange": "TPEX",
-        "sector": "03",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 94605317.0,
-        "market_cap": 5118147505.343742,
-        "market_cap_display": "$5.1B",
-        "close_price": 54.1,
-        "week52_high": 83.5,
-        "week52_low": 46.83,
-        "pe_ratio": 4.85,
-        "pb_ratio": 1.47,
-        "dividend_yield": 9.24
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 11.15,
-        "latest_annualized_eps": 11.15,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 111.5,
-        "normalized_discount": 51.48,
-        "pe_ratio": 4.85,
-        "pb_ratio": 1.47,
-        "dividend_yield": 9.24,
-        "altman_z_score": 3678.45,
-        "altman_zone": "安全區",
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 1613908.0,
-        "total_liabilities": 835073.0,
-        "shares_outstanding": 94605317.0,
-        "ncav_per_share": 0.01,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "6596",
-      "ticker": "6596.TWO",
-      "name": "寬宏藝術經紀股份有限公司",
-      "sector": "32",
-      "exchange": "TPEX",
-      "close_price": 96.0,
-      "currency": "TWD",
-      "market_cap": 3648000000.0,
-      "market_cap_display": "$3.6B",
-      "week52_high": 181.0,
-      "week52_low": 73.7,
-      "ncav_per_share": 0.02,
-      "fcf_yield": null,
-      "normalized_value": 188.3,
-      "margin_of_safety": 49.02,
-      "margin_of_safety_label": "+49.0% 安全邊際",
-      "altman_z_score": 1592.74,
-      "altman_zone": "安全區",
-      "is_contrarian": true,
-      "contrarian_drop_pct": -46.96,
-      "risk_tags": [
-        "高流動性",
-        "絕佳逆向機會"
-      ],
-      "health_checks": [
-        {
-          "label": "流動比率 >= 150%",
-          "passed": true,
-          "value": "165.6%"
-        },
-        {
-          "label": "營運現金流連 3 年正值",
-          "passed": false,
-          "value": "N/A"
-        },
-        {
-          "label": "負債權益比 <= 200%",
-          "passed": true,
-          "value": "82.8%"
-        },
-        {
-          "label": "利息保障倍數 > 5x",
-          "passed": false,
-          "value": "N/A"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 126.0,
-          "intrinsic_value": 188.3
-        },
-        {
-          "date": "2025-06",
-          "price": 151.5,
-          "intrinsic_value": 188.3
-        },
-        {
-          "date": "2025-07",
-          "price": 134.0,
-          "intrinsic_value": 188.3
-        },
-        {
-          "date": "2025-08",
-          "price": 171.0,
-          "intrinsic_value": 188.3
-        },
-        {
-          "date": "2025-09",
-          "price": 150.5,
-          "intrinsic_value": 188.3
-        },
-        {
-          "date": "2025-10",
-          "price": 164.0,
-          "intrinsic_value": 188.3
-        },
-        {
-          "date": "2025-11",
-          "price": 140.0,
-          "intrinsic_value": 188.3
-        },
-        {
-          "date": "2025-12",
-          "price": 142.0,
-          "intrinsic_value": 188.3
-        },
-        {
-          "date": "2026-01",
-          "price": 139.5,
-          "intrinsic_value": 188.3
-        },
-        {
-          "date": "2026-02",
-          "price": 144.5,
-          "intrinsic_value": 188.3
-        },
-        {
-          "date": "2026-03",
-          "price": 100.0,
-          "intrinsic_value": 188.3
-        },
-        {
-          "date": "2026-04",
-          "price": 96.0,
-          "intrinsic_value": 188.3
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "6596",
-        "full_name": "寬宏藝術經紀股份有限公司",
-        "ticker": "6596.TWO",
-        "exchange": "TPEX",
-        "sector": "32",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 38000000.0,
-        "market_cap": 3648000000.0,
-        "market_cap_display": "$3.6B",
-        "close_price": 96.0,
-        "week52_high": 181.0,
-        "week52_low": 73.7,
-        "pe_ratio": 5.1,
-        "pb_ratio": 2.19,
-        "dividend_yield": 19.48
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 18.83,
-        "latest_annualized_eps": 18.83,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 188.3,
-        "normalized_discount": 49.02,
-        "pe_ratio": 5.1,
-        "pb_ratio": 2.19,
-        "dividend_yield": 19.48,
-        "altman_z_score": 1592.74,
-        "altman_zone": "安全區",
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 2267004.0,
-        "total_liabilities": 1376559.0,
-        "shares_outstanding": 38000000.0,
-        "ncav_per_share": 0.02,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "2915",
-      "ticker": "2915.TW",
-      "name": "潤泰全球股份有限公司",
-      "sector": "18",
-      "exchange": "TWSE",
-      "close_price": 47.4,
-      "currency": "TWD",
-      "market_cap": 52344711477.85672,
-      "market_cap_display": "$52.3B",
-      "week52_high": 59.0,
-      "week52_low": 46.0,
-      "ncav_per_share": -0.01,
-      "fcf_yield": null,
-      "normalized_value": 92.9,
-      "margin_of_safety": 48.98,
-      "margin_of_safety_label": "+49.0% 安全邊際",
-      "altman_z_score": 2369.48,
-      "altman_zone": "安全區",
-      "is_contrarian": false,
-      "contrarian_drop_pct": -19.66,
-      "risk_tags": [
-        "高流動性"
-      ],
-      "health_checks": [
-        {
-          "label": "流動比率 >= 150%",
-          "passed": true,
-          "value": "416.7%"
-        },
-        {
-          "label": "營運現金流連 3 年正值",
-          "passed": false,
-          "value": "N/A"
-        },
-        {
-          "label": "負債權益比 <= 200%",
-          "passed": true,
-          "value": "12.9%"
-        },
-        {
-          "label": "利息保障倍數 > 5x",
-          "passed": false,
-          "value": "N/A"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 50.5,
-          "intrinsic_value": 92.9
-        },
-        {
-          "date": "2025-06",
-          "price": 53.5,
-          "intrinsic_value": 92.9
-        },
-        {
-          "date": "2025-07",
-          "price": 52.1,
-          "intrinsic_value": 92.9
-        },
-        {
-          "date": "2025-08",
-          "price": 54.1,
-          "intrinsic_value": 92.9
-        },
-        {
-          "date": "2025-09",
-          "price": 52.4,
-          "intrinsic_value": 92.9
-        },
-        {
-          "date": "2025-10",
-          "price": 53.7,
-          "intrinsic_value": 92.9
-        },
-        {
-          "date": "2025-11",
-          "price": 54.8,
-          "intrinsic_value": 92.9
-        },
-        {
-          "date": "2025-12",
-          "price": 55.1,
-          "intrinsic_value": 92.9
-        },
-        {
-          "date": "2026-01",
-          "price": 50.5,
-          "intrinsic_value": 92.9
-        },
-        {
-          "date": "2026-02",
-          "price": 53.2,
-          "intrinsic_value": 92.9
-        },
-        {
-          "date": "2026-03",
-          "price": 46.85,
-          "intrinsic_value": 92.9
-        },
-        {
-          "date": "2026-04",
-          "price": 47.4,
-          "intrinsic_value": 92.9
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "2915",
-        "full_name": "潤泰全球股份有限公司",
-        "ticker": "2915.TW",
-        "exchange": "TWSE",
-        "sector": "18",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 1104318772.0,
-        "market_cap": 52344711477.85672,
-        "market_cap_display": "$52.3B",
-        "close_price": 47.4,
-        "week52_high": 59.0,
-        "week52_low": 46.0,
-        "pe_ratio": 5.28,
-        "pb_ratio": 0.5,
-        "dividend_yield": 3.97
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 9.29,
-        "latest_annualized_eps": 9.29,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 92.9,
-        "normalized_discount": 48.98,
-        "pe_ratio": 5.28,
-        "pb_ratio": 0.5,
-        "dividend_yield": 3.97,
-        "altman_z_score": 2369.48,
-        "altman_zone": "安全區",
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 5600366.0,
-        "total_liabilities": 13262076.0,
-        "shares_outstanding": 1104318772.0,
-        "ncav_per_share": -0.01,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "2498",
-      "ticker": "2498.TW",
-      "name": "宏達國際電子股份有限公司",
-      "sector": "27",
-      "exchange": "TWSE",
-      "close_price": 40.1,
-      "currency": "TWD",
-      "market_cap": 33524444272.93306,
-      "market_cap_display": "$33.5B",
-      "week52_high": 76.9,
-      "week52_low": 31.65,
-      "ncav_per_share": 0.0,
-      "fcf_yield": null,
-      "normalized_value": 72.1,
-      "margin_of_safety": 44.38,
-      "margin_of_safety_label": "+44.4% 安全邊際",
-      "altman_z_score": 1696.42,
-      "altman_zone": "安全區",
-      "is_contrarian": true,
-      "contrarian_drop_pct": -47.85,
-      "risk_tags": [
-        "高流動性",
-        "絕佳逆向機會"
-      ],
-      "health_checks": [
-        {
-          "label": "流動比率 >= 150%",
-          "passed": true,
-          "value": "152.5%"
-        },
-        {
-          "label": "營運現金流連 3 年正值",
-          "passed": false,
-          "value": "N/A"
-        },
-        {
-          "label": "負債權益比 <= 200%",
-          "passed": true,
-          "value": "44.6%"
-        },
-        {
-          "label": "利息保障倍數 > 5x",
-          "passed": false,
-          "value": "N/A"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 38.85,
-          "intrinsic_value": 72.1
-        },
-        {
-          "date": "2025-06",
-          "price": 39.45,
-          "intrinsic_value": 72.1
-        },
-        {
-          "date": "2025-07",
-          "price": 40.35,
-          "intrinsic_value": 72.1
-        },
-        {
-          "date": "2025-08",
-          "price": 70.4,
-          "intrinsic_value": 72.1
-        },
-        {
-          "date": "2025-09",
-          "price": 59.6,
-          "intrinsic_value": 72.1
-        },
-        {
-          "date": "2025-10",
-          "price": 50.5,
-          "intrinsic_value": 72.1
-        },
-        {
-          "date": "2025-11",
-          "price": 49.95,
-          "intrinsic_value": 72.1
-        },
-        {
-          "date": "2025-12",
-          "price": 49.2,
-          "intrinsic_value": 72.1
-        },
-        {
-          "date": "2026-01",
-          "price": 44.85,
-          "intrinsic_value": 72.1
-        },
-        {
-          "date": "2026-02",
-          "price": 45.4,
-          "intrinsic_value": 72.1
-        },
-        {
-          "date": "2026-03",
-          "price": 39.2,
-          "intrinsic_value": 72.1
-        },
-        {
-          "date": "2026-04",
-          "price": 40.1,
-          "intrinsic_value": 72.1
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "2498",
-        "full_name": "宏達國際電子股份有限公司",
-        "ticker": "2498.TW",
-        "exchange": "TWSE",
-        "sector": "27",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 836021086.0,
-        "market_cap": 33524444272.93306,
-        "market_cap_display": "$33.5B",
-        "close_price": 40.1,
-        "week52_high": 76.9,
-        "week52_low": 31.65,
-        "pe_ratio": 5.64,
-        "pb_ratio": 1.28,
-        "dividend_yield": null
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 7.21,
-        "latest_annualized_eps": 7.21,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 72.1,
-        "normalized_discount": 44.38,
-        "pe_ratio": 5.64,
-        "pb_ratio": 1.28,
-        "dividend_yield": null,
-        "altman_z_score": 1696.42,
-        "altman_zone": "安全區",
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 14429472.0,
-        "total_liabilities": 11858018.0,
-        "shares_outstanding": 836021086.0,
-        "ncav_per_share": 0.0,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "1608",
-      "ticker": "1608.TW",
-      "name": "華榮電線電纜股份有限公司",
-      "sector": "06",
-      "exchange": "TWSE",
-      "close_price": 32.0,
-      "currency": "TWD",
-      "market_cap": 20248752192.0,
-      "market_cap_display": "$20.2B",
-      "week52_high": 41.9,
-      "week52_low": 18.95,
-      "ncav_per_share": 0.0,
-      "fcf_yield": null,
-      "normalized_value": 55.0,
-      "margin_of_safety": 41.82,
-      "margin_of_safety_label": "+41.8% 安全邊際",
-      "altman_z_score": 2092.15,
-      "altman_zone": "安全區",
-      "is_contrarian": false,
-      "contrarian_drop_pct": -23.63,
-      "risk_tags": [
-        "高流動性"
-      ],
-      "health_checks": [
-        {
-          "label": "流動比率 >= 150%",
-          "passed": true,
-          "value": "182.8%"
-        },
-        {
-          "label": "營運現金流連 3 年正值",
-          "passed": false,
-          "value": "N/A"
-        },
-        {
-          "label": "負債權益比 <= 200%",
-          "passed": true,
-          "value": "60.7%"
-        },
-        {
-          "label": "利息保障倍數 > 5x",
-          "passed": false,
-          "value": "N/A"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 24.1,
-          "intrinsic_value": 55.0
-        },
-        {
-          "date": "2025-06",
-          "price": 25.6,
-          "intrinsic_value": 55.0
-        },
-        {
-          "date": "2025-07",
-          "price": 26.5,
-          "intrinsic_value": 55.0
-        },
-        {
-          "date": "2025-08",
-          "price": 30.25,
-          "intrinsic_value": 55.0
-        },
-        {
-          "date": "2025-09",
-          "price": 32.0,
-          "intrinsic_value": 55.0
-        },
-        {
-          "date": "2025-10",
-          "price": 33.05,
-          "intrinsic_value": 55.0
-        },
-        {
-          "date": "2025-11",
-          "price": 34.6,
-          "intrinsic_value": 55.0
-        },
-        {
-          "date": "2025-12",
-          "price": 38.35,
-          "intrinsic_value": 55.0
-        },
-        {
-          "date": "2026-01",
-          "price": 38.15,
-          "intrinsic_value": 55.0
-        },
-        {
-          "date": "2026-02",
-          "price": 36.3,
-          "intrinsic_value": 55.0
-        },
-        {
-          "date": "2026-03",
-          "price": 31.15,
-          "intrinsic_value": 55.0
-        },
-        {
-          "date": "2026-04",
-          "price": 32.0,
-          "intrinsic_value": 55.0
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "1608",
-        "full_name": "華榮電線電纜股份有限公司",
-        "ticker": "1608.TW",
-        "exchange": "TWSE",
-        "sector": "06",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 632773506.0,
-        "market_cap": 20248752192.0,
-        "market_cap_display": "$20.2B",
-        "close_price": 32.0,
-        "week52_high": 41.9,
-        "week52_low": 18.95,
-        "pe_ratio": 5.87,
-        "pb_ratio": 1.43,
-        "dividend_yield": 6.19
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 5.5,
-        "latest_annualized_eps": 5.5,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 55.0,
-        "normalized_discount": 41.82,
-        "pe_ratio": 5.87,
-        "pb_ratio": 1.43,
-        "dividend_yield": 6.19,
-        "altman_z_score": 2092.15,
-        "altman_zone": "安全區",
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 8873080.0,
-        "total_liabilities": 5811185.0,
-        "shares_outstanding": 632773506.0,
-        "ncav_per_share": 0.0,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "9949",
-      "ticker": "9949.TWO",
-      "name": "琉園股份有限公司",
-      "sector": "32",
-      "exchange": "TPEX",
-      "close_price": 32.5,
-      "currency": "TWD",
-      "market_cap": 1431084200.0,
-      "market_cap_display": "$1.4B",
-      "week52_high": 33.0,
-      "week52_low": 16.6,
-      "ncav_per_share": 0.01,
-      "fcf_yield": null,
-      "normalized_value": 52.9,
-      "margin_of_safety": 38.56,
-      "margin_of_safety_label": "+38.6% 安全邊際",
-      "altman_z_score": 8421.58,
-      "altman_zone": "安全區",
-      "is_contrarian": false,
-      "contrarian_drop_pct": -1.52,
-      "risk_tags": [
-        "高流動性"
-      ],
-      "health_checks": [
-        {
-          "label": "流動比率 >= 150%",
-          "passed": true,
-          "value": "686.0%"
-        },
-        {
-          "label": "營運現金流連 3 年正值",
-          "passed": false,
-          "value": "N/A"
-        },
-        {
-          "label": "負債權益比 <= 200%",
-          "passed": true,
-          "value": "17.8%"
-        },
-        {
-          "label": "利息保障倍數 > 5x",
-          "passed": false,
-          "value": "N/A"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 18.65,
-          "intrinsic_value": 52.9
-        },
-        {
-          "date": "2025-06",
-          "price": 17.65,
-          "intrinsic_value": 52.9
-        },
-        {
-          "date": "2025-07",
-          "price": 17.2,
-          "intrinsic_value": 52.9
-        },
-        {
-          "date": "2025-08",
-          "price": 17.3,
-          "intrinsic_value": 52.9
-        },
-        {
-          "date": "2025-09",
-          "price": 23.0,
-          "intrinsic_value": 52.9
-        },
-        {
-          "date": "2025-10",
-          "price": 21.35,
-          "intrinsic_value": 52.9
-        },
-        {
-          "date": "2025-11",
-          "price": 25.1,
-          "intrinsic_value": 52.9
-        },
-        {
-          "date": "2025-12",
-          "price": 27.8,
-          "intrinsic_value": 52.9
-        },
-        {
-          "date": "2026-01",
-          "price": 26.65,
-          "intrinsic_value": 52.9
-        },
-        {
-          "date": "2026-02",
-          "price": 28.25,
-          "intrinsic_value": 52.9
-        },
-        {
-          "date": "2026-03",
-          "price": 32.85,
-          "intrinsic_value": 52.9
-        },
-        {
-          "date": "2026-04",
-          "price": 32.5,
-          "intrinsic_value": 52.9
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "9949",
-        "full_name": "琉園股份有限公司",
-        "ticker": "9949.TWO",
-        "exchange": "TPEX",
-        "sector": "32",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 44033360.0,
-        "market_cap": 1431084200.0,
-        "market_cap_display": "$1.4B",
-        "close_price": 32.5,
-        "week52_high": 33.0,
-        "week52_low": 16.6,
-        "pe_ratio": 6.14,
-        "pb_ratio": 2.49,
-        "dividend_yield": 6.77
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 5.29,
-        "latest_annualized_eps": 5.29,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 52.9,
-        "normalized_discount": 38.56,
-        "pe_ratio": 6.14,
-        "pb_ratio": 2.49,
-        "dividend_yield": 6.77,
-        "altman_z_score": 8421.58,
-        "altman_zone": "安全區",
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 553746.0,
-        "total_liabilities": 101970.0,
-        "shares_outstanding": 44033360.0,
-        "ncav_per_share": 0.01,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "2603",
-      "ticker": "2603.TW",
-      "name": "長榮海運股份有限公司",
-      "sector": "15",
-      "exchange": "TWSE",
-      "close_price": 203.0,
-      "currency": "TWD",
-      "market_cap": 439503728188.0,
-      "market_cap_display": "$439.5B",
-      "week52_high": 265.0,
-      "week52_low": 171.0,
-      "ncav_per_share": -0.03,
-      "fcf_yield": null,
-      "normalized_value": 316.8,
-      "margin_of_safety": 35.92,
-      "margin_of_safety_label": "+35.9% 安全邊際",
-      "altman_z_score": 857.48,
-      "altman_zone": "安全區",
-      "is_contrarian": false,
-      "contrarian_drop_pct": -23.4,
-      "risk_tags": [
-        "高流動性"
-      ],
-      "health_checks": [
-        {
-          "label": "流動比率 >= 150%",
-          "passed": true,
-          "value": "159.7%"
-        },
-        {
-          "label": "營運現金流連 3 年正值",
-          "passed": false,
-          "value": "N/A"
-        },
-        {
-          "label": "負債權益比 <= 200%",
-          "passed": true,
-          "value": "54.6%"
-        },
-        {
-          "label": "利息保障倍數 > 5x",
-          "passed": false,
-          "value": "N/A"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 244.5,
-          "intrinsic_value": 316.8
-        },
-        {
-          "date": "2025-06",
-          "price": 199.0,
-          "intrinsic_value": 316.8
-        },
-        {
-          "date": "2025-07",
-          "price": 198.0,
-          "intrinsic_value": 316.8
-        },
-        {
-          "date": "2025-08",
-          "price": 185.5,
-          "intrinsic_value": 316.8
-        },
-        {
-          "date": "2025-09",
-          "price": 179.0,
-          "intrinsic_value": 316.8
-        },
-        {
-          "date": "2025-10",
-          "price": 193.5,
-          "intrinsic_value": 316.8
-        },
-        {
-          "date": "2025-11",
-          "price": 179.5,
-          "intrinsic_value": 316.8
-        },
-        {
-          "date": "2025-12",
-          "price": 190.0,
-          "intrinsic_value": 316.8
-        },
-        {
-          "date": "2026-01",
-          "price": 186.0,
-          "intrinsic_value": 316.8
-        },
-        {
-          "date": "2026-02",
-          "price": 197.0,
-          "intrinsic_value": 316.8
-        },
-        {
-          "date": "2026-03",
-          "price": 199.5,
-          "intrinsic_value": 316.8
-        },
-        {
-          "date": "2026-04",
-          "price": 203.0,
-          "intrinsic_value": 316.8
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "2603",
-        "full_name": "長榮海運股份有限公司",
-        "ticker": "2603.TW",
-        "exchange": "TWSE",
-        "sector": "15",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 2165042996.0,
-        "market_cap": 439503728188.0,
-        "market_cap_display": "$439.5B",
-        "close_price": 203.0,
-        "week52_high": 265.0,
-        "week52_low": 171.0,
-        "pe_ratio": 6.38,
-        "pb_ratio": 0.78,
-        "dividend_yield": 7.92
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 31.68,
-        "latest_annualized_eps": 31.68,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 316.8,
-        "normalized_discount": 35.92,
-        "pe_ratio": 6.38,
-        "pb_ratio": 0.78,
-        "dividend_yield": 7.92,
-        "altman_z_score": 857.48,
-        "altman_zone": "安全區",
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 233728195.0,
-        "total_liabilities": 308108445.0,
-        "shares_outstanding": 2165042996.0,
-        "ncav_per_share": -0.03,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "9945",
-      "ticker": "9945.TW",
-      "name": "潤泰創新國際股份有限公司",
-      "sector": "20",
-      "exchange": "TWSE",
-      "close_price": 25.7,
-      "currency": "TWD",
-      "market_cap": 73096586880.17154,
-      "market_cap_display": "$73.1B",
-      "week52_high": 32.95,
-      "week52_low": 24.5,
-      "ncav_per_share": -0.01,
-      "fcf_yield": null,
-      "normalized_value": 39.3,
-      "margin_of_safety": 34.61,
-      "margin_of_safety_label": "+34.6% 安全邊際",
-      "altman_z_score": 508.33,
-      "altman_zone": "安全區",
-      "is_contrarian": false,
-      "contrarian_drop_pct": -22.0,
-      "risk_tags": [
-        "高流動性"
-      ],
-      "health_checks": [
-        {
-          "label": "流動比率 >= 150%",
-          "passed": true,
-          "value": "205.8%"
-        },
-        {
-          "label": "營運現金流連 3 年正值",
-          "passed": false,
-          "value": "N/A"
-        },
-        {
-          "label": "負債權益比 <= 200%",
-          "passed": true,
-          "value": "85.4%"
-        },
-        {
-          "label": "利息保障倍數 > 5x",
-          "passed": false,
-          "value": "N/A"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 29.9,
-          "intrinsic_value": 39.3
-        },
-        {
-          "date": "2025-06",
-          "price": 29.75,
-          "intrinsic_value": 39.3
-        },
-        {
-          "date": "2025-07",
-          "price": 29.95,
-          "intrinsic_value": 39.3
-        },
-        {
-          "date": "2025-08",
-          "price": 30.15,
-          "intrinsic_value": 39.3
-        },
-        {
-          "date": "2025-09",
-          "price": 29.6,
-          "intrinsic_value": 39.3
-        },
-        {
-          "date": "2025-10",
-          "price": 29.8,
-          "intrinsic_value": 39.3
-        },
-        {
-          "date": "2025-11",
-          "price": 30.15,
-          "intrinsic_value": 39.3
-        },
-        {
-          "date": "2025-12",
-          "price": 29.8,
-          "intrinsic_value": 39.3
-        },
-        {
-          "date": "2026-01",
-          "price": 28.8,
-          "intrinsic_value": 39.3
-        },
-        {
-          "date": "2026-02",
-          "price": 29.5,
-          "intrinsic_value": 39.3
-        },
-        {
-          "date": "2026-03",
-          "price": 24.85,
-          "intrinsic_value": 39.3
-        },
-        {
-          "date": "2026-04",
-          "price": 25.7,
-          "intrinsic_value": 39.3
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "9945",
-        "full_name": "潤泰創新國際股份有限公司",
-        "ticker": "9945.TW",
-        "exchange": "TWSE",
-        "sector": "20",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 2844225086.0,
-        "market_cap": 73096586880.17154,
-        "market_cap_display": "$73.1B",
-        "close_price": 25.7,
-        "week52_high": 32.95,
-        "week52_low": 24.5,
-        "pe_ratio": 6.77,
-        "pb_ratio": 0.72,
-        "dividend_yield": 4.3
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 3.93,
-        "latest_annualized_eps": 3.93,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 39.3,
-        "normalized_discount": 34.61,
-        "pe_ratio": 6.77,
-        "pb_ratio": 0.72,
-        "dividend_yield": 4.3,
-        "altman_z_score": 508.33,
-        "altman_zone": "安全區",
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 57602917.0,
-        "total_liabilities": 86477477.0,
-        "shares_outstanding": 2844225086.0,
-        "ncav_per_share": -0.01,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "2528",
-      "ticker": "2528.TW",
-      "name": "皇普建設股份有限公司",
-      "sector": "14",
-      "exchange": "TWSE",
-      "close_price": 24.1,
-      "currency": "TWD",
-      "market_cap": 10460038020.267958,
-      "market_cap_display": "$10.5B",
-      "week52_high": 37.24,
-      "week52_low": 24.0,
-      "ncav_per_share": 0.02,
-      "fcf_yield": null,
-      "normalized_value": 36.5,
-      "margin_of_safety": 33.97,
-      "margin_of_safety_label": "+34.0% 安全邊際",
-      "altman_z_score": 432.25,
-      "altman_zone": "安全區",
-      "is_contrarian": true,
-      "contrarian_drop_pct": -35.28,
-      "risk_tags": [
-        "高流動性",
-        "絕佳逆向機會"
-      ],
-      "health_checks": [
-        {
-          "label": "流動比率 >= 150%",
-          "passed": true,
-          "value": "188.6%"
-        },
-        {
-          "label": "營運現金流連 3 年正值",
-          "passed": false,
-          "value": "N/A"
-        },
-        {
-          "label": "負債權益比 <= 200%",
-          "passed": true,
-          "value": "184.7%"
-        },
-        {
-          "label": "利息保障倍數 > 5x",
-          "passed": false,
-          "value": "N/A"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 34.62,
-          "intrinsic_value": 36.5
-        },
-        {
-          "date": "2025-06",
-          "price": 29.62,
-          "intrinsic_value": 36.5
-        },
-        {
-          "date": "2025-07",
-          "price": 26.75,
-          "intrinsic_value": 36.5
-        },
-        {
-          "date": "2025-08",
-          "price": 28.25,
-          "intrinsic_value": 36.5
-        },
-        {
-          "date": "2025-09",
-          "price": 28.95,
-          "intrinsic_value": 36.5
-        },
-        {
-          "date": "2025-10",
-          "price": 30.9,
-          "intrinsic_value": 36.5
-        },
-        {
-          "date": "2025-11",
-          "price": 30.35,
-          "intrinsic_value": 36.5
-        },
-        {
-          "date": "2025-12",
-          "price": 30.15,
-          "intrinsic_value": 36.5
-        },
-        {
-          "date": "2026-01",
-          "price": 27.4,
-          "intrinsic_value": 36.5
-        },
-        {
-          "date": "2026-02",
-          "price": 28.55,
-          "intrinsic_value": 36.5
-        },
-        {
-          "date": "2026-03",
-          "price": 25.05,
-          "intrinsic_value": 36.5
-        },
-        {
-          "date": "2026-04",
-          "price": 24.1,
-          "intrinsic_value": 36.5
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "2528",
-        "full_name": "皇普建設股份有限公司",
-        "ticker": "2528.TW",
-        "exchange": "TWSE",
-        "sector": "14",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 434026467.0,
-        "market_cap": 10460038020.267958,
-        "market_cap_display": "$10.5B",
-        "close_price": 24.1,
-        "week52_high": 37.24,
-        "week52_low": 24.0,
-        "pe_ratio": 6.94,
-        "pb_ratio": 1.35,
-        "dividend_yield": 12.24
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 3.65,
-        "latest_annualized_eps": 3.65,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 36.5,
-        "normalized_discount": 33.97,
-        "pe_ratio": 6.94,
-        "pb_ratio": 1.35,
-        "dividend_yield": 12.24,
-        "altman_z_score": 432.25,
-        "altman_zone": "安全區",
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 21655367.0,
-        "total_liabilities": 14569687.0,
-        "shares_outstanding": 434026467.0,
-        "ncav_per_share": 0.02,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "2816",
-      "ticker": "2816.TW",
-      "name": "旺旺友聯產物保險股份有限公司",
-      "sector": "17",
-      "exchange": "TWSE",
-      "close_price": 30.9,
-      "currency": "TWD",
-      "market_cap": 6909487114.700317,
-      "market_cap_display": "$6.9B",
-      "week52_high": 31.9,
-      "week52_low": 25.0,
-      "ncav_per_share": null,
-      "fcf_yield": null,
-      "normalized_value": 46.6,
-      "margin_of_safety": 33.69,
-      "margin_of_safety_label": "+33.7% 安全邊際",
-      "altman_z_score": null,
-      "altman_zone": null,
-      "is_contrarian": false,
-      "contrarian_drop_pct": -3.13,
-      "risk_tags": [
-        "資本穩健",
-        "低淨值比"
-      ],
-      "health_checks": [
-        {
-          "label": "股東權益 / 資產 >= 5%",
-          "passed": true,
-          "value": "31.6%"
-        },
-        {
-          "label": "年化 EPS > 0",
-          "passed": true,
-          "value": "4.66"
-        },
-        {
-          "label": "P/B <= 1.5x",
-          "passed": true,
-          "value": "0.86x"
-        },
-        {
-          "label": "P/E <= 15x",
-          "passed": true,
-          "value": "6.66x"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 26.3,
-          "intrinsic_value": 46.6
-        },
-        {
-          "date": "2025-06",
-          "price": 26.5,
-          "intrinsic_value": 46.6
-        },
-        {
-          "date": "2025-07",
-          "price": 25.9,
-          "intrinsic_value": 46.6
-        },
-        {
-          "date": "2025-08",
-          "price": 26.1,
-          "intrinsic_value": 46.6
-        },
-        {
-          "date": "2025-09",
-          "price": 26.8,
-          "intrinsic_value": 46.6
-        },
-        {
-          "date": "2025-10",
-          "price": 26.85,
-          "intrinsic_value": 46.6
-        },
-        {
-          "date": "2025-11",
-          "price": 30.05,
-          "intrinsic_value": 46.6
-        },
-        {
-          "date": "2025-12",
-          "price": 28.9,
-          "intrinsic_value": 46.6
-        },
-        {
-          "date": "2026-01",
-          "price": 28.7,
-          "intrinsic_value": 46.6
-        },
-        {
-          "date": "2026-02",
-          "price": 30.95,
-          "intrinsic_value": 46.6
-        },
-        {
-          "date": "2026-03",
-          "price": 30.8,
-          "intrinsic_value": 46.6
-        },
-        {
-          "date": "2026-04",
-          "price": 30.9,
-          "intrinsic_value": 46.6
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "2816",
-        "full_name": "旺旺友聯產物保險股份有限公司",
-        "ticker": "2816.TW",
-        "exchange": "TWSE",
-        "sector": "17",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 223608000.0,
-        "market_cap": 6909487114.700317,
-        "market_cap_display": "$6.9B",
-        "close_price": 30.9,
-        "week52_high": 31.9,
-        "week52_low": 25.0,
-        "pe_ratio": 6.66,
-        "pb_ratio": 0.86,
-        "dividend_yield": 4.83
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 4.66,
-        "latest_annualized_eps": 4.66,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 46.6,
-        "normalized_discount": 33.69,
-        "pe_ratio": 6.66,
-        "pb_ratio": 0.86,
-        "dividend_yield": 4.83,
-        "altman_z_score": null,
-        "altman_zone": null,
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": null,
-        "total_liabilities": 17407484.0,
-        "shares_outstanding": 223608000.0,
-        "ncav_per_share": null,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "5519",
-      "ticker": "5519.TW",
-      "name": "隆大營建事業股份有限公司",
-      "sector": "14",
-      "exchange": "TWSE",
-      "close_price": 33.35,
-      "currency": "TWD",
-      "market_cap": 7310225618.531647,
-      "market_cap_display": "$7.3B",
-      "week52_high": 37.45,
-      "week52_low": 27.2,
-      "ncav_per_share": 0.02,
-      "fcf_yield": null,
-      "normalized_value": 49.6,
-      "margin_of_safety": 32.76,
-      "margin_of_safety_label": "+32.8% 安全邊際",
-      "altman_z_score": 514.04,
-      "altman_zone": "安全區",
-      "is_contrarian": false,
-      "contrarian_drop_pct": -10.95,
-      "risk_tags": [
-        "高流動性"
-      ],
-      "health_checks": [
-        {
-          "label": "流動比率 >= 150%",
-          "passed": true,
-          "value": "384.8%"
-        },
-        {
-          "label": "營運現金流連 3 年正值",
-          "passed": false,
-          "value": "N/A"
-        },
-        {
-          "label": "負債權益比 <= 200%",
-          "passed": true,
-          "value": "137.7%"
-        },
-        {
-          "label": "利息保障倍數 > 5x",
-          "passed": false,
-          "value": "N/A"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 35.4,
-          "intrinsic_value": 49.6
-        },
-        {
-          "date": "2025-06",
-          "price": 29.95,
-          "intrinsic_value": 49.6
-        },
-        {
-          "date": "2025-07",
-          "price": 27.95,
-          "intrinsic_value": 49.6
-        },
-        {
-          "date": "2025-08",
-          "price": 27.75,
-          "intrinsic_value": 49.6
-        },
-        {
-          "date": "2025-09",
-          "price": 29.3,
-          "intrinsic_value": 49.6
-        },
-        {
-          "date": "2025-10",
-          "price": 28.55,
-          "intrinsic_value": 49.6
-        },
-        {
-          "date": "2025-11",
-          "price": 32.95,
-          "intrinsic_value": 49.6
-        },
-        {
-          "date": "2025-12",
-          "price": 33.0,
-          "intrinsic_value": 49.6
-        },
-        {
-          "date": "2026-01",
-          "price": 30.85,
-          "intrinsic_value": 49.6
-        },
-        {
-          "date": "2026-02",
-          "price": 32.35,
-          "intrinsic_value": 49.6
-        },
-        {
-          "date": "2026-03",
-          "price": 32.85,
-          "intrinsic_value": 49.6
-        },
-        {
-          "date": "2026-04",
-          "price": 33.35,
-          "intrinsic_value": 49.6
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "5519",
-        "full_name": "隆大營建事業股份有限公司",
-        "ticker": "5519.TW",
-        "exchange": "TWSE",
-        "sector": "14",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 219197180.0,
-        "market_cap": 7310225618.531647,
-        "market_cap_display": "$7.3B",
-        "close_price": 33.35,
-        "week52_high": 37.45,
-        "week52_low": 27.2,
-        "pe_ratio": 6.73,
-        "pb_ratio": 1.18,
-        "dividend_yield": 11.38
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 4.96,
-        "latest_annualized_eps": 4.96,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 49.6,
-        "normalized_discount": 32.76,
-        "pe_ratio": 6.73,
-        "pb_ratio": 1.18,
-        "dividend_yield": 11.38,
-        "altman_z_score": 514.04,
-        "altman_zone": "安全區",
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 14029435.0,
-        "total_liabilities": 8564105.0,
-        "shares_outstanding": 219197180.0,
-        "ncav_per_share": 0.02,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "2323",
-      "ticker": "2323.TW",
-      "name": "中環股份有限公司",
-      "sector": "26",
-      "exchange": "TWSE",
-      "close_price": 10.85,
-      "currency": "TWD",
-      "market_cap": 11819429774.353409,
-      "market_cap_display": "$11.8B",
-      "week52_high": 13.1,
-      "week52_low": 6.67,
-      "ncav_per_share": 0.01,
-      "fcf_yield": null,
-      "normalized_value": 15.8,
-      "margin_of_safety": 31.33,
-      "margin_of_safety_label": "+31.3% 安全邊際",
-      "altman_z_score": 768.77,
-      "altman_zone": "安全區",
-      "is_contrarian": false,
-      "contrarian_drop_pct": -17.18,
-      "risk_tags": [
-        "高流動性"
-      ],
-      "health_checks": [
-        {
-          "label": "流動比率 >= 150%",
-          "passed": true,
-          "value": "337.9%"
-        },
-        {
-          "label": "營運現金流連 3 年正值",
-          "passed": false,
-          "value": "N/A"
-        },
-        {
-          "label": "負債權益比 <= 200%",
-          "passed": true,
-          "value": "48.0%"
-        },
-        {
-          "label": "利息保障倍數 > 5x",
-          "passed": false,
-          "value": "N/A"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 8.24,
-          "intrinsic_value": 15.8
-        },
-        {
-          "date": "2025-06",
-          "price": 8.01,
-          "intrinsic_value": 15.8
-        },
-        {
-          "date": "2025-07",
-          "price": 7.92,
-          "intrinsic_value": 15.8
-        },
-        {
-          "date": "2025-08",
-          "price": 8.97,
-          "intrinsic_value": 15.8
-        },
-        {
-          "date": "2025-09",
-          "price": 9.0,
-          "intrinsic_value": 15.8
-        },
-        {
-          "date": "2025-10",
-          "price": 9.13,
-          "intrinsic_value": 15.8
-        },
-        {
-          "date": "2025-11",
-          "price": 9.46,
-          "intrinsic_value": 15.8
-        },
-        {
-          "date": "2025-12",
-          "price": 10.8,
-          "intrinsic_value": 15.8
-        },
-        {
-          "date": "2026-01",
-          "price": 10.75,
-          "intrinsic_value": 15.8
-        },
-        {
-          "date": "2026-02",
-          "price": 11.25,
-          "intrinsic_value": 15.8
-        },
-        {
-          "date": "2026-03",
-          "price": 10.65,
-          "intrinsic_value": 15.8
-        },
-        {
-          "date": "2026-04",
-          "price": 10.85,
-          "intrinsic_value": 15.8
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "2323",
-        "full_name": "中環股份有限公司",
-        "ticker": "2323.TW",
-        "exchange": "TWSE",
-        "sector": "26",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 1089348328.0,
-        "market_cap": 11819429774.353409,
-        "market_cap_display": "$11.8B",
-        "close_price": 10.85,
-        "week52_high": 13.1,
-        "week52_low": 6.67,
-        "pe_ratio": 7.09,
-        "pb_ratio": 0.63,
-        "dividend_yield": 1.79
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 1.58,
-        "latest_annualized_eps": 1.58,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 15.8,
-        "normalized_discount": 31.33,
-        "pe_ratio": 7.09,
-        "pb_ratio": 0.63,
-        "dividend_yield": 1.79,
-        "altman_z_score": 768.77,
-        "altman_zone": "安全區",
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 18093228.0,
-        "total_liabilities": 9234883.0,
-        "shares_outstanding": 1089348328.0,
-        "ncav_per_share": 0.01,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "6171",
-      "ticker": "6171.TWO",
-      "name": "大城地產股份有限公司",
-      "sector": "14",
-      "exchange": "TPEX",
-      "close_price": 26.35,
-      "currency": "TWD",
-      "market_cap": 2635000038.1469727,
-      "market_cap_display": "$2.6B",
-      "week52_high": 37.1,
-      "week52_low": 26.3,
-      "ncav_per_share": 0.03,
-      "fcf_yield": null,
-      "normalized_value": 38.2,
-      "margin_of_safety": 31.02,
-      "margin_of_safety_label": "+31.0% 安全邊際",
-      "altman_z_score": 887.41,
-      "altman_zone": "安全區",
-      "is_contrarian": false,
-      "contrarian_drop_pct": -28.98,
-      "risk_tags": [
-        "高流動性"
-      ],
-      "health_checks": [
-        {
-          "label": "流動比率 >= 150%",
-          "passed": true,
-          "value": "241.4%"
-        },
-        {
-          "label": "營運現金流連 3 年正值",
-          "passed": false,
-          "value": "N/A"
-        },
-        {
-          "label": "負債權益比 <= 200%",
-          "passed": true,
-          "value": "70.4%"
-        },
-        {
-          "label": "利息保障倍數 > 5x",
-          "passed": false,
-          "value": "N/A"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 35.8,
-          "intrinsic_value": 38.2
-        },
-        {
-          "date": "2025-06",
-          "price": 35.2,
-          "intrinsic_value": 38.2
-        },
-        {
-          "date": "2025-07",
-          "price": 32.85,
-          "intrinsic_value": 38.2
-        },
-        {
-          "date": "2025-08",
-          "price": 31.15,
-          "intrinsic_value": 38.2
-        },
-        {
-          "date": "2025-09",
-          "price": 29.85,
-          "intrinsic_value": 38.2
-        },
-        {
-          "date": "2025-10",
-          "price": 27.85,
-          "intrinsic_value": 38.2
-        },
-        {
-          "date": "2025-11",
-          "price": 28.05,
-          "intrinsic_value": 38.2
-        },
-        {
-          "date": "2025-12",
-          "price": 29.0,
-          "intrinsic_value": 38.2
-        },
-        {
-          "date": "2026-01",
-          "price": 27.55,
-          "intrinsic_value": 38.2
-        },
-        {
-          "date": "2026-02",
-          "price": 28.0,
-          "intrinsic_value": 38.2
-        },
-        {
-          "date": "2026-03",
-          "price": 26.6,
-          "intrinsic_value": 38.2
-        },
-        {
-          "date": "2026-04",
-          "price": 26.35,
-          "intrinsic_value": 38.2
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "6171",
-        "full_name": "大城地產股份有限公司",
-        "ticker": "6171.TWO",
-        "exchange": "TPEX",
-        "sector": "14",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 100000000.0,
-        "market_cap": 2635000038.1469727,
-        "market_cap_display": "$2.6B",
-        "close_price": 26.35,
-        "week52_high": 37.1,
-        "week52_low": 26.3,
-        "pe_ratio": 6.9,
-        "pb_ratio": 1.04,
-        "dividend_yield": 7.59
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 3.82,
-        "latest_annualized_eps": 3.82,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 38.2,
-        "normalized_discount": 31.02,
-        "pe_ratio": 6.9,
-        "pb_ratio": 1.04,
-        "dividend_yield": 7.59,
-        "altman_z_score": 887.41,
-        "altman_zone": "安全區",
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 4308998.0,
-        "total_liabilities": 1785158.0,
-        "shares_outstanding": 100000000.0,
-        "ncav_per_share": 0.03,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "5511",
-      "ticker": "5511.TWO",
-      "name": "德昌營造股份有限公司",
-      "sector": "14",
-      "exchange": "TPEX",
-      "close_price": 73.5,
-      "currency": "TWD",
-      "market_cap": 8337840000.0,
-      "market_cap_display": "$8.3B",
-      "week52_high": 75.8,
-      "week52_low": 49.0,
-      "ncav_per_share": 0.04,
-      "fcf_yield": null,
-      "normalized_value": 106.4,
-      "margin_of_safety": 30.92,
-      "margin_of_safety_label": "+30.9% 安全邊際",
-      "altman_z_score": 678.9,
-      "altman_zone": "安全區",
-      "is_contrarian": false,
-      "contrarian_drop_pct": -3.03,
-      "risk_tags": [
-        "高流動性"
-      ],
-      "health_checks": [
-        {
-          "label": "流動比率 >= 150%",
-          "passed": true,
-          "value": "180.6%"
-        },
-        {
-          "label": "營運現金流連 3 年正值",
-          "passed": false,
-          "value": "N/A"
-        },
-        {
-          "label": "負債權益比 <= 200%",
-          "passed": true,
-          "value": "107.3%"
-        },
-        {
-          "label": "利息保障倍數 > 5x",
-          "passed": false,
-          "value": "N/A"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 59.1,
-          "intrinsic_value": 106.4
-        },
-        {
-          "date": "2025-06",
-          "price": 60.4,
-          "intrinsic_value": 106.4
-        },
-        {
-          "date": "2025-07",
-          "price": 57.0,
-          "intrinsic_value": 106.4
-        },
-        {
-          "date": "2025-08",
-          "price": 60.8,
-          "intrinsic_value": 106.4
-        },
-        {
-          "date": "2025-09",
-          "price": 61.4,
-          "intrinsic_value": 106.4
-        },
-        {
-          "date": "2025-10",
-          "price": 61.9,
-          "intrinsic_value": 106.4
-        },
-        {
-          "date": "2025-11",
-          "price": 65.6,
-          "intrinsic_value": 106.4
-        },
-        {
-          "date": "2025-12",
-          "price": 65.5,
-          "intrinsic_value": 106.4
-        },
-        {
-          "date": "2026-01",
-          "price": 67.4,
-          "intrinsic_value": 106.4
-        },
-        {
-          "date": "2026-02",
-          "price": 66.9,
-          "intrinsic_value": 106.4
-        },
-        {
-          "date": "2026-03",
-          "price": 73.9,
-          "intrinsic_value": 106.4
-        },
-        {
-          "date": "2026-04",
-          "price": 73.5,
-          "intrinsic_value": 106.4
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "5511",
-        "full_name": "德昌營造股份有限公司",
-        "ticker": "5511.TWO",
-        "exchange": "TPEX",
-        "sector": "14",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 113440000.0,
-        "market_cap": 8337840000.0,
-        "market_cap_display": "$8.3B",
-        "close_price": 73.5,
-        "week52_high": 75.8,
-        "week52_low": 49.0,
-        "pe_ratio": 6.91,
-        "pb_ratio": 1.21,
-        "dividend_yield": 7.6
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 10.64,
-        "latest_annualized_eps": 10.64,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 106.4,
-        "normalized_discount": 30.92,
-        "pe_ratio": 6.91,
-        "pb_ratio": 1.21,
-        "dividend_yield": 7.6,
-        "altman_z_score": 678.9,
-        "altman_zone": "安全區",
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 11668859.0,
-        "total_liabilities": 7391503.0,
-        "shares_outstanding": 113440000.0,
-        "ncav_per_share": 0.04,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "4763",
-      "ticker": "4763.TW",
-      "name": "濟南大自然新材料股份有限公司",
-      "sector": "21",
-      "exchange": "TWSE",
-      "close_price": 42.15,
-      "currency": "TWD",
-      "market_cap": 41692533649.81804,
-      "market_cap_display": "$41.7B",
-      "week52_high": 102.0,
-      "week52_low": 40.95,
-      "ncav_per_share": 0.02,
-      "fcf_yield": null,
-      "normalized_value": 61.0,
-      "margin_of_safety": 30.9,
-      "margin_of_safety_label": "+30.9% 安全邊際",
-      "altman_z_score": 14170.38,
-      "altman_zone": "安全區",
-      "is_contrarian": true,
-      "contrarian_drop_pct": -58.68,
-      "risk_tags": [
-        "高流動性",
-        "絕佳逆向機會"
-      ],
-      "health_checks": [
-        {
-          "label": "流動比率 >= 150%",
-          "passed": true,
-          "value": "992.0%"
-        },
-        {
-          "label": "營運現金流連 3 年正值",
-          "passed": false,
-          "value": "N/A"
-        },
-        {
-          "label": "負債權益比 <= 200%",
-          "passed": true,
-          "value": "8.9%"
-        },
-        {
-          "label": "利息保障倍數 > 5x",
-          "passed": false,
-          "value": "N/A"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 85.9,
-          "intrinsic_value": 61.0
-        },
-        {
-          "date": "2025-06",
-          "price": 90.5,
-          "intrinsic_value": 61.0
-        },
-        {
-          "date": "2025-07",
-          "price": 80.1,
-          "intrinsic_value": 61.0
-        },
-        {
-          "date": "2025-08",
-          "price": 73.0,
-          "intrinsic_value": 61.0
-        },
-        {
-          "date": "2025-09",
-          "price": 63.0,
-          "intrinsic_value": 61.0
-        },
-        {
-          "date": "2025-10",
-          "price": 60.4,
-          "intrinsic_value": 61.0
-        },
-        {
-          "date": "2025-11",
-          "price": 55.5,
-          "intrinsic_value": 61.0
-        },
-        {
-          "date": "2025-12",
-          "price": 51.9,
-          "intrinsic_value": 61.0
-        },
-        {
-          "date": "2026-01",
-          "price": 49.25,
-          "intrinsic_value": 61.0
-        },
-        {
-          "date": "2026-02",
-          "price": 47.2,
-          "intrinsic_value": 61.0
-        },
-        {
-          "date": "2026-03",
-          "price": 42.05,
-          "intrinsic_value": 61.0
-        },
-        {
-          "date": "2026-04",
-          "price": 42.15,
-          "intrinsic_value": 61.0
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "4763",
-        "full_name": "濟南大自然新材料股份有限公司",
-        "ticker": "4763.TW",
-        "exchange": "TWSE",
-        "sector": "21",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 989146670.0,
-        "market_cap": 41692533649.81804,
-        "market_cap_display": "$41.7B",
-        "close_price": 42.15,
-        "week52_high": 102.0,
-        "week52_low": 40.95,
-        "pe_ratio": 7.05,
-        "pb_ratio": 2.14,
-        "dividend_yield": 7.09
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 6.1,
-        "latest_annualized_eps": 6.1,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 61.0,
-        "normalized_discount": 30.9,
-        "pe_ratio": 7.05,
-        "pb_ratio": 2.14,
-        "dividend_yield": 7.09,
-        "altman_z_score": 14170.38,
-        "altman_zone": "安全區",
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 17516866.0,
-        "total_liabilities": 1765770.0,
-        "shares_outstanding": 989146670.0,
-        "ncav_per_share": 0.02,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "9904",
-      "ticker": "9904.TW",
-      "name": "寶成工業股份有限公司",
-      "sector": "37",
-      "exchange": "TWSE",
-      "close_price": 28.55,
-      "currency": "TWD",
-      "market_cap": 84130772682.92978,
-      "market_cap_display": "$84.1B",
-      "week52_high": 35.05,
-      "week52_low": 26.2,
-      "ncav_per_share": 0.01,
-      "fcf_yield": null,
-      "normalized_value": 41.0,
-      "margin_of_safety": 30.37,
-      "margin_of_safety_label": "+30.4% 安全邊際",
-      "altman_z_score": 385.74,
-      "altman_zone": "安全區",
-      "is_contrarian": false,
-      "contrarian_drop_pct": -18.54,
-      "risk_tags": [
-        "高流動性"
-      ],
-      "health_checks": [
-        {
-          "label": "流動比率 >= 150%",
-          "passed": true,
-          "value": "189.1%"
-        },
-        {
-          "label": "營運現金流連 3 年正值",
-          "passed": false,
-          "value": "N/A"
-        },
-        {
-          "label": "負債權益比 <= 200%",
-          "passed": true,
-          "value": "93.2%"
-        },
-        {
-          "label": "利息保障倍數 > 5x",
-          "passed": false,
-          "value": "N/A"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 31.2,
-          "intrinsic_value": 41.0
-        },
-        {
-          "date": "2025-06",
-          "price": 30.95,
-          "intrinsic_value": 41.0
-        },
-        {
-          "date": "2025-07",
-          "price": 28.3,
-          "intrinsic_value": 41.0
-        },
-        {
-          "date": "2025-08",
-          "price": 28.85,
-          "intrinsic_value": 41.0
-        },
-        {
-          "date": "2025-09",
-          "price": 28.85,
-          "intrinsic_value": 41.0
-        },
-        {
-          "date": "2025-10",
-          "price": 29.3,
-          "intrinsic_value": 41.0
-        },
-        {
-          "date": "2025-11",
-          "price": 30.6,
-          "intrinsic_value": 41.0
-        },
-        {
-          "date": "2025-12",
-          "price": 30.15,
-          "intrinsic_value": 41.0
-        },
-        {
-          "date": "2026-01",
-          "price": 30.45,
-          "intrinsic_value": 41.0
-        },
-        {
-          "date": "2026-02",
-          "price": 31.05,
-          "intrinsic_value": 41.0
-        },
-        {
-          "date": "2026-03",
-          "price": 28.3,
-          "intrinsic_value": 41.0
-        },
-        {
-          "date": "2026-04",
-          "price": 28.55,
-          "intrinsic_value": 41.0
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "9904",
-        "full_name": "寶成工業股份有限公司",
-        "ticker": "9904.TW",
-        "exchange": "TWSE",
-        "sector": "37",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 2946787213.0,
-        "market_cap": 84130772682.92978,
-        "market_cap_display": "$84.1B",
-        "close_price": 28.55,
-        "week52_high": 35.05,
-        "week52_low": 26.2,
-        "pe_ratio": 7.05,
-        "pb_ratio": 0.6,
-        "dividend_yield": 5.88
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 4.1,
-        "latest_annualized_eps": 4.1,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 41.0,
-        "normalized_discount": 30.37,
-        "pe_ratio": 7.05,
-        "pb_ratio": 0.6,
-        "dividend_yield": 5.88,
-        "altman_z_score": 385.74,
-        "altman_zone": "安全區",
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 161076170.0,
-        "total_liabilities": 131387978.0,
-        "shares_outstanding": 2946787213.0,
-        "ncav_per_share": 0.01,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "2615",
-      "ticker": "2615.TW",
-      "name": "萬海航運股份有限公司",
-      "sector": "15",
-      "exchange": "TWSE",
-      "close_price": 78.3,
-      "currency": "TWD",
-      "market_cap": 219721263305.57886,
-      "market_cap_display": "$219.7B",
-      "week52_high": 133.5,
-      "week52_low": 61.1,
-      "ncav_per_share": 0.0,
-      "fcf_yield": null,
-      "normalized_value": 112.1,
-      "margin_of_safety": 30.15,
-      "margin_of_safety_label": "+30.2% 安全邊際",
-      "altman_z_score": 989.19,
-      "altman_zone": "安全區",
-      "is_contrarian": true,
-      "contrarian_drop_pct": -41.35,
-      "risk_tags": [
-        "高流動性",
-        "絕佳逆向機會"
-      ],
-      "health_checks": [
-        {
-          "label": "流動比率 >= 150%",
-          "passed": true,
-          "value": "435.6%"
-        },
-        {
-          "label": "營運現金流連 3 年正值",
-          "passed": false,
-          "value": "N/A"
-        },
-        {
-          "label": "負債權益比 <= 200%",
-          "passed": true,
-          "value": "48.5%"
-        },
-        {
-          "label": "利息保障倍數 > 5x",
-          "passed": false,
-          "value": "N/A"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 108.0,
-          "intrinsic_value": 112.1
-        },
-        {
-          "date": "2025-06",
-          "price": 89.0,
-          "intrinsic_value": 112.1
-        },
-        {
-          "date": "2025-07",
-          "price": 88.7,
-          "intrinsic_value": 112.1
-        },
-        {
-          "date": "2025-08",
-          "price": 82.8,
-          "intrinsic_value": 112.1
-        },
-        {
-          "date": "2025-09",
-          "price": 74.3,
-          "intrinsic_value": 112.1
-        },
-        {
-          "date": "2025-10",
-          "price": 82.1,
-          "intrinsic_value": 112.1
-        },
-        {
-          "date": "2025-11",
-          "price": 80.6,
-          "intrinsic_value": 112.1
-        },
-        {
-          "date": "2025-12",
-          "price": 78.8,
-          "intrinsic_value": 112.1
-        },
-        {
-          "date": "2026-01",
-          "price": 73.5,
-          "intrinsic_value": 112.1
-        },
-        {
-          "date": "2026-02",
-          "price": 76.4,
-          "intrinsic_value": 112.1
-        },
-        {
-          "date": "2026-03",
-          "price": 77.1,
-          "intrinsic_value": 112.1
-        },
-        {
-          "date": "2026-04",
-          "price": 78.3,
-          "intrinsic_value": 112.1
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "2615",
-        "full_name": "萬海航運股份有限公司",
-        "ticker": "2615.TW",
-        "exchange": "TWSE",
-        "sector": "15",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 2806146293.0,
-        "market_cap": 219721263305.57886,
-        "market_cap_display": "$219.7B",
-        "close_price": 78.3,
-        "week52_high": 133.5,
-        "week52_low": 61.1,
-        "pe_ratio": 7.03,
-        "pb_ratio": 0.8,
-        "dividend_yield": 3.81
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 11.21,
-        "latest_annualized_eps": 11.21,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 112.1,
-        "normalized_discount": 30.15,
-        "pe_ratio": 7.03,
-        "pb_ratio": 0.8,
-        "dividend_yield": 3.81,
-        "altman_z_score": 989.19,
-        "altman_zone": "安全區",
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 142303955.0,
-        "total_liabilities": 133506508.0,
-        "shares_outstanding": 2806146293.0,
-        "ncav_per_share": 0.0,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "2851",
-      "ticker": "2851.TW",
-      "name": "中央再保險股份有限公司",
-      "sector": "17",
-      "exchange": "TWSE",
-      "close_price": 31.0,
-      "currency": "TWD",
-      "market_cap": 24812051250.0,
-      "market_cap_display": "$24.8B",
-      "week52_high": 31.8,
-      "week52_low": 21.95,
-      "ncav_per_share": null,
-      "fcf_yield": null,
-      "normalized_value": 36.6,
-      "margin_of_safety": 15.3,
-      "margin_of_safety_label": "+15.3% 安全邊際",
-      "altman_z_score": null,
-      "altman_zone": null,
-      "is_contrarian": false,
-      "contrarian_drop_pct": -2.52,
-      "risk_tags": [
-        "資本穩健",
-        "低淨值比"
-      ],
-      "health_checks": [
-        {
-          "label": "股東權益 / 資產 >= 5%",
-          "passed": true,
-          "value": "36.3%"
-        },
-        {
-          "label": "年化 EPS > 0",
-          "passed": true,
-          "value": "3.66"
-        },
-        {
-          "label": "P/B <= 1.5x",
-          "passed": true,
-          "value": "1.15x"
-        },
-        {
-          "label": "P/E <= 15x",
-          "passed": true,
-          "value": "8.50x"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 24.9,
-          "intrinsic_value": 36.6
-        },
-        {
-          "date": "2025-06",
-          "price": 22.8,
-          "intrinsic_value": 36.6
-        },
-        {
-          "date": "2025-07",
-          "price": 23.15,
-          "intrinsic_value": 36.6
-        },
-        {
-          "date": "2025-08",
-          "price": 23.55,
-          "intrinsic_value": 36.6
-        },
-        {
-          "date": "2025-09",
-          "price": 24.05,
-          "intrinsic_value": 36.6
-        },
-        {
-          "date": "2025-10",
-          "price": 24.55,
-          "intrinsic_value": 36.6
-        },
-        {
-          "date": "2025-11",
-          "price": 26.25,
-          "intrinsic_value": 36.6
-        },
-        {
-          "date": "2025-12",
-          "price": 26.25,
-          "intrinsic_value": 36.6
-        },
-        {
-          "date": "2026-01",
-          "price": 26.6,
-          "intrinsic_value": 36.6
-        },
-        {
-          "date": "2026-02",
-          "price": 27.65,
-          "intrinsic_value": 36.6
-        },
-        {
-          "date": "2026-03",
-          "price": 30.75,
-          "intrinsic_value": 36.6
-        },
-        {
-          "date": "2026-04",
-          "price": 31.0,
-          "intrinsic_value": 36.6
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "2851",
-        "full_name": "中央再保險股份有限公司",
-        "ticker": "2851.TW",
-        "exchange": "TWSE",
-        "sector": "17",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 800388750.0,
-        "market_cap": 24812051250.0,
-        "market_cap_display": "$24.8B",
-        "close_price": 31.0,
-        "week52_high": 31.8,
-        "week52_low": 21.95,
-        "pe_ratio": 8.5,
-        "pb_ratio": 1.15,
-        "dividend_yield": 7.07
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 3.66,
-        "latest_annualized_eps": 3.66,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 36.6,
-        "normalized_discount": 15.3,
-        "pe_ratio": 8.5,
-        "pb_ratio": 1.15,
-        "dividend_yield": 7.07,
-        "altman_z_score": null,
-        "altman_zone": null,
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": null,
-        "total_liabilities": 38129142.0,
-        "shares_outstanding": 800388750.0,
-        "ncav_per_share": null,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "2852",
-      "ticker": "2852.TW",
-      "name": "第一產物保險股份有限公司",
-      "sector": "17",
-      "exchange": "TWSE",
-      "close_price": 25.95,
-      "currency": "TWD",
-      "market_cap": 7815200424.569733,
-      "market_cap_display": "$7.8B",
-      "week52_high": 30.1,
-      "week52_low": 24.5,
-      "ncav_per_share": null,
-      "fcf_yield": null,
-      "normalized_value": 29.2,
-      "margin_of_safety": 11.13,
-      "margin_of_safety_label": "+11.1% 安全邊際",
-      "altman_z_score": null,
-      "altman_zone": null,
-      "is_contrarian": false,
-      "contrarian_drop_pct": -13.79,
-      "risk_tags": [
-        "資本穩健",
-        "低淨值比"
-      ],
-      "health_checks": [
-        {
-          "label": "股東權益 / 資產 >= 5%",
-          "passed": true,
-          "value": "45.3%"
-        },
-        {
-          "label": "年化 EPS > 0",
-          "passed": true,
-          "value": "2.92"
-        },
-        {
-          "label": "P/B <= 1.5x",
-          "passed": true,
-          "value": "0.85x"
-        },
-        {
-          "label": "P/E <= 15x",
-          "passed": true,
-          "value": "8.89x"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 27.8,
-          "intrinsic_value": 29.2
-        },
-        {
-          "date": "2025-06",
-          "price": 28.85,
-          "intrinsic_value": 29.2
-        },
-        {
-          "date": "2025-07",
-          "price": 24.65,
-          "intrinsic_value": 29.2
-        },
-        {
-          "date": "2025-08",
-          "price": 26.3,
-          "intrinsic_value": 29.2
-        },
-        {
-          "date": "2025-09",
-          "price": 26.8,
-          "intrinsic_value": 29.2
-        },
-        {
-          "date": "2025-10",
-          "price": 26.3,
-          "intrinsic_value": 29.2
-        },
-        {
-          "date": "2025-11",
-          "price": 28.05,
-          "intrinsic_value": 29.2
-        },
-        {
-          "date": "2025-12",
-          "price": 27.75,
-          "intrinsic_value": 29.2
-        },
-        {
-          "date": "2026-01",
-          "price": 27.1,
-          "intrinsic_value": 29.2
-        },
-        {
-          "date": "2026-02",
-          "price": 27.4,
-          "intrinsic_value": 29.2
-        },
-        {
-          "date": "2026-03",
-          "price": 25.65,
-          "intrinsic_value": 29.2
-        },
-        {
-          "date": "2026-04",
-          "price": 25.95,
-          "intrinsic_value": 29.2
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "2852",
-        "full_name": "第一產物保險股份有限公司",
-        "ticker": "2852.TW",
-        "exchange": "TWSE",
-        "sector": "17",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 301163784.0,
-        "market_cap": 7815200424.569733,
-        "market_cap_display": "$7.8B",
-        "close_price": 25.95,
-        "week52_high": 30.1,
-        "week52_low": 24.5,
-        "pe_ratio": 8.89,
-        "pb_ratio": 0.85,
-        "dividend_yield": 6.4
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 2.92,
-        "latest_annualized_eps": 2.92,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 29.2,
-        "normalized_discount": 11.13,
-        "pe_ratio": 8.89,
-        "pb_ratio": 0.85,
-        "dividend_yield": 6.4,
-        "altman_z_score": null,
-        "altman_zone": null,
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": null,
-        "total_liabilities": 11065699.0,
-        "shares_outstanding": 301163784.0,
-        "ncav_per_share": null,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "2832",
-      "ticker": "2832.TW",
-      "name": "台灣產物保險股份有限公司",
-      "sector": "17",
-      "exchange": "TWSE",
-      "close_price": 47.3,
-      "currency": "TWD",
-      "market_cap": 11992455050.564117,
-      "market_cap_display": "$12.0B",
-      "week52_high": 54.9,
-      "week52_low": 42.29,
-      "ncav_per_share": null,
-      "fcf_yield": null,
-      "normalized_value": 39.1,
-      "margin_of_safety": -20.97,
-      "margin_of_safety_label": "-21.0% 安全邊際",
-      "altman_z_score": null,
-      "altman_zone": null,
-      "is_contrarian": false,
-      "contrarian_drop_pct": -13.84,
-      "risk_tags": [
-        "資本穩健",
-        "低淨值比"
-      ],
-      "health_checks": [
-        {
-          "label": "股東權益 / 資產 >= 5%",
-          "passed": true,
-          "value": "46.2%"
-        },
-        {
-          "label": "年化 EPS > 0",
-          "passed": true,
-          "value": "3.91"
-        },
-        {
-          "label": "P/B <= 1.5x",
-          "passed": true,
-          "value": "1.02x"
-        },
-        {
-          "label": "P/E <= 15x",
-          "passed": true,
-          "value": "9.70x"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 49.36,
-          "intrinsic_value": 39.1
-        },
-        {
-          "date": "2025-06",
-          "price": 45.07,
-          "intrinsic_value": 39.1
-        },
-        {
-          "date": "2025-07",
-          "price": 43.21,
-          "intrinsic_value": 39.1
-        },
-        {
-          "date": "2025-08",
-          "price": 47.36,
-          "intrinsic_value": 39.1
-        },
-        {
-          "date": "2025-09",
-          "price": 53.57,
-          "intrinsic_value": 39.1
-        },
-        {
-          "date": "2025-10",
-          "price": 51.43,
-          "intrinsic_value": 39.1
-        },
-        {
-          "date": "2025-11",
-          "price": 53.3,
-          "intrinsic_value": 39.1
-        },
-        {
-          "date": "2025-12",
-          "price": 50.3,
-          "intrinsic_value": 39.1
-        },
-        {
-          "date": "2026-01",
-          "price": 49.0,
-          "intrinsic_value": 39.1
-        },
-        {
-          "date": "2026-02",
-          "price": 49.6,
-          "intrinsic_value": 39.1
-        },
-        {
-          "date": "2026-03",
-          "price": 46.5,
-          "intrinsic_value": 39.1
-        },
-        {
-          "date": "2026-04",
-          "price": 47.3,
-          "intrinsic_value": 39.1
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "2832",
-        "full_name": "台灣產物保險股份有限公司",
-        "ticker": "2832.TW",
-        "exchange": "TWSE",
-        "sector": "17",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 253540280.0,
-        "market_cap": 11992455050.564117,
-        "market_cap_display": "$12.0B",
-        "close_price": 47.3,
-        "week52_high": 54.9,
-        "week52_low": 42.29,
-        "pe_ratio": 9.7,
-        "pb_ratio": 1.02,
-        "dividend_yield": 4.21
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 3.91,
-        "latest_annualized_eps": 3.91,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 39.1,
-        "normalized_discount": -20.97,
-        "pe_ratio": 9.7,
-        "pb_ratio": 1.02,
-        "dividend_yield": 4.21,
-        "altman_z_score": null,
-        "altman_zone": null,
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": null,
-        "total_liabilities": 13778767.0,
-        "shares_outstanding": 253540280.0,
-        "ncav_per_share": null,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "2834",
-      "ticker": "2834.TW",
-      "name": "臺灣中小企業銀行股份有限公司",
-      "sector": "17",
-      "exchange": "TWSE",
-      "close_price": 15.35,
-      "currency": "TWD",
-      "market_cap": 149172253089.2964,
-      "market_cap_display": "$149.2B",
-      "week52_high": 16.4,
-      "week52_low": 12.08,
-      "ncav_per_share": null,
-      "fcf_yield": null,
-      "normalized_value": 12.6,
-      "margin_of_safety": -21.83,
-      "margin_of_safety_label": "-21.8% 安全邊際",
-      "altman_z_score": null,
-      "altman_zone": null,
-      "is_contrarian": false,
-      "contrarian_drop_pct": -6.4,
-      "risk_tags": [
-        "資本穩健",
-        "低淨值比"
-      ],
-      "health_checks": [
-        {
-          "label": "股東權益 / 資產 >= 5%",
-          "passed": true,
-          "value": "5.9%"
-        },
-        {
-          "label": "年化 EPS > 0",
-          "passed": true,
-          "value": "1.26"
-        },
-        {
-          "label": "P/B <= 1.5x",
-          "passed": true,
-          "value": "1.02x"
-        },
-        {
-          "label": "P/E <= 15x",
-          "passed": true,
-          "value": "12.18x"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 13.92,
-          "intrinsic_value": 12.6
-        },
-        {
-          "date": "2025-06",
-          "price": 14.48,
-          "intrinsic_value": 12.6
-        },
-        {
-          "date": "2025-07",
-          "price": 15.19,
-          "intrinsic_value": 12.6
-        },
-        {
-          "date": "2025-08",
-          "price": 15.1,
-          "intrinsic_value": 12.6
-        },
-        {
-          "date": "2025-09",
-          "price": 15.75,
-          "intrinsic_value": 12.6
-        },
-        {
-          "date": "2025-10",
-          "price": 15.35,
-          "intrinsic_value": 12.6
-        },
-        {
-          "date": "2025-11",
-          "price": 15.85,
-          "intrinsic_value": 12.6
-        },
-        {
-          "date": "2025-12",
-          "price": 16.0,
-          "intrinsic_value": 12.6
-        },
-        {
-          "date": "2026-01",
-          "price": 15.4,
-          "intrinsic_value": 12.6
-        },
-        {
-          "date": "2026-02",
-          "price": 16.4,
-          "intrinsic_value": 12.6
-        },
-        {
-          "date": "2026-03",
-          "price": 15.0,
-          "intrinsic_value": 12.6
-        },
-        {
-          "date": "2026-04",
-          "price": 15.35,
-          "intrinsic_value": 12.6
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "2834",
-        "full_name": "臺灣中小企業銀行股份有限公司",
-        "ticker": "2834.TW",
-        "exchange": "TWSE",
-        "sector": "17",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 9718061849.0,
-        "market_cap": 149172253089.2964,
-        "market_cap_display": "$149.2B",
-        "close_price": 15.35,
-        "week52_high": 16.4,
-        "week52_low": 12.08,
-        "pe_ratio": 12.18,
-        "pb_ratio": 1.02,
-        "dividend_yield": 5.21
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 1.26,
-        "latest_annualized_eps": 1.26,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 12.6,
-        "normalized_discount": -21.83,
-        "pe_ratio": 12.18,
-        "pb_ratio": 1.02,
-        "dividend_yield": 5.21,
-        "altman_z_score": null,
-        "altman_zone": null,
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": null,
-        "total_liabilities": 2362100079.0,
-        "shares_outstanding": 9718061849.0,
-        "ncav_per_share": null,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "2820",
-      "ticker": "2820.TW",
-      "name": "中華票券金融股份有限公司",
-      "sector": "17",
-      "exchange": "TWSE",
-      "close_price": 17.0,
-      "currency": "TWD",
-      "market_cap": 22830320000.0,
-      "market_cap_display": "$22.8B",
-      "week52_high": 17.65,
-      "week52_low": 14.25,
-      "ncav_per_share": null,
-      "fcf_yield": null,
-      "normalized_value": 13.4,
-      "margin_of_safety": -26.87,
-      "margin_of_safety_label": "-26.9% 安全邊際",
-      "altman_z_score": null,
-      "altman_zone": null,
-      "is_contrarian": false,
-      "contrarian_drop_pct": -3.68,
-      "risk_tags": [
-        "資本穩健",
-        "低淨值比"
-      ],
-      "health_checks": [
-        {
-          "label": "股東權益 / 資產 >= 5%",
-          "passed": true,
-          "value": "10.5%"
-        },
-        {
-          "label": "年化 EPS > 0",
-          "passed": true,
-          "value": "1.34"
-        },
-        {
-          "label": "P/B <= 1.5x",
-          "passed": true,
-          "value": "0.82x"
-        },
-        {
-          "label": "P/E <= 15x",
-          "passed": true,
-          "value": "12.65x"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 15.5,
-          "intrinsic_value": 13.4
-        },
-        {
-          "date": "2025-06",
-          "price": 14.9,
-          "intrinsic_value": 13.4
-        },
-        {
-          "date": "2025-07",
-          "price": 15.15,
-          "intrinsic_value": 13.4
-        },
-        {
-          "date": "2025-08",
-          "price": 16.6,
-          "intrinsic_value": 13.4
-        },
-        {
-          "date": "2025-09",
-          "price": 16.25,
-          "intrinsic_value": 13.4
-        },
-        {
-          "date": "2025-10",
-          "price": 16.65,
-          "intrinsic_value": 13.4
-        },
-        {
-          "date": "2025-11",
-          "price": 16.7,
-          "intrinsic_value": 13.4
-        },
-        {
-          "date": "2025-12",
-          "price": 16.9,
-          "intrinsic_value": 13.4
-        },
-        {
-          "date": "2026-01",
-          "price": 16.25,
-          "intrinsic_value": 13.4
-        },
-        {
-          "date": "2026-02",
-          "price": 17.15,
-          "intrinsic_value": 13.4
-        },
-        {
-          "date": "2026-03",
-          "price": 16.8,
-          "intrinsic_value": 13.4
-        },
-        {
-          "date": "2026-04",
-          "price": 17.0,
-          "intrinsic_value": 13.4
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "2820",
-        "full_name": "中華票券金融股份有限公司",
-        "ticker": "2820.TW",
-        "exchange": "TWSE",
-        "sector": "17",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 1342960000.0,
-        "market_cap": 22830320000.0,
-        "market_cap_display": "$22.8B",
-        "close_price": 17.0,
-        "week52_high": 17.65,
-        "week52_low": 14.25,
-        "pe_ratio": 12.65,
-        "pb_ratio": 0.82,
-        "dividend_yield": 5.31
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 1.34,
-        "latest_annualized_eps": 1.34,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 13.4,
-        "normalized_discount": -26.87,
-        "pe_ratio": 12.65,
-        "pb_ratio": 0.82,
-        "dividend_yield": 5.31,
-        "altman_z_score": null,
-        "altman_zone": null,
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": null,
-        "total_liabilities": 237291407.0,
-        "shares_outstanding": 1342960000.0,
-        "ncav_per_share": null,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "5876",
-      "ticker": "5876.TW",
-      "name": "上海商業儲蓄銀行股份有限公司",
-      "sector": "17",
-      "exchange": "TWSE",
-      "close_price": 39.75,
-      "currency": "TWD",
-      "market_cap": 193248724815.0,
-      "market_cap_display": "$193.2B",
-      "week52_high": 48.25,
-      "week52_low": 37.6,
-      "ncav_per_share": null,
-      "fcf_yield": null,
-      "normalized_value": 30.6,
-      "margin_of_safety": -29.9,
-      "margin_of_safety_label": "-29.9% 安全邊際",
-      "altman_z_score": null,
-      "altman_zone": null,
-      "is_contrarian": false,
-      "contrarian_drop_pct": -17.62,
-      "risk_tags": [
-        "資本穩健",
-        "低淨值比"
-      ],
-      "health_checks": [
-        {
-          "label": "股東權益 / 資產 >= 5%",
-          "passed": true,
-          "value": "8.4%"
-        },
-        {
-          "label": "年化 EPS > 0",
-          "passed": true,
-          "value": "3.06"
-        },
-        {
-          "label": "P/B <= 1.5x",
-          "passed": true,
-          "value": "0.94x"
-        },
-        {
-          "label": "P/E <= 15x",
-          "passed": true,
-          "value": "12.92x"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 46.55,
-          "intrinsic_value": 30.6
-        },
-        {
-          "date": "2025-06",
-          "price": 46.4,
-          "intrinsic_value": 30.6
-        },
-        {
-          "date": "2025-07",
-          "price": 43.0,
-          "intrinsic_value": 30.6
-        },
-        {
-          "date": "2025-08",
-          "price": 41.0,
-          "intrinsic_value": 30.6
-        },
-        {
-          "date": "2025-09",
-          "price": 42.05,
-          "intrinsic_value": 30.6
-        },
-        {
-          "date": "2025-10",
-          "price": 39.6,
-          "intrinsic_value": 30.6
-        },
-        {
-          "date": "2025-11",
-          "price": 39.1,
-          "intrinsic_value": 30.6
-        },
-        {
-          "date": "2025-12",
-          "price": 40.6,
-          "intrinsic_value": 30.6
-        },
-        {
-          "date": "2026-01",
-          "price": 39.5,
-          "intrinsic_value": 30.6
-        },
-        {
-          "date": "2026-02",
-          "price": 40.15,
-          "intrinsic_value": 30.6
-        },
-        {
-          "date": "2026-03",
-          "price": 39.0,
-          "intrinsic_value": 30.6
-        },
-        {
-          "date": "2026-04",
-          "price": 39.75,
-          "intrinsic_value": 30.6
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "5876",
-        "full_name": "上海商業儲蓄銀行股份有限公司",
-        "ticker": "5876.TW",
-        "exchange": "TWSE",
-        "sector": "17",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 4861603140.0,
-        "market_cap": 193248724815.0,
-        "market_cap_display": "$193.2B",
-        "close_price": 39.75,
-        "week52_high": 48.25,
-        "week52_low": 37.6,
-        "pe_ratio": 12.92,
-        "pb_ratio": 0.94,
-        "dividend_yield": 4.55
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 3.06,
-        "latest_annualized_eps": 3.06,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 30.6,
-        "normalized_discount": -29.9,
-        "pe_ratio": 12.92,
-        "pb_ratio": 0.94,
-        "dividend_yield": 4.55,
-        "altman_z_score": null,
-        "altman_zone": null,
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": null,
-        "total_liabilities": 2165314332.0,
-        "shares_outstanding": 4861603140.0,
-        "ncav_per_share": null,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "2845",
-      "ticker": "2845.TW",
-      "name": "遠東國際商業銀行股份有限公司",
-      "sector": "17",
-      "exchange": "TWSE",
-      "close_price": 12.65,
-      "currency": "TWD",
-      "market_cap": 61545849991.19116,
-      "market_cap_display": "$61.5B",
-      "week52_high": 13.54,
-      "week52_low": 11.19,
-      "ncav_per_share": null,
-      "fcf_yield": null,
-      "normalized_value": 9.3,
-      "margin_of_safety": -36.02,
-      "margin_of_safety_label": "-36.0% 安全邊際",
-      "altman_z_score": null,
-      "altman_zone": null,
-      "is_contrarian": false,
-      "contrarian_drop_pct": -6.59,
-      "risk_tags": [
-        "資本穩健",
-        "低淨值比"
-      ],
-      "health_checks": [
-        {
-          "label": "股東權益 / 資產 >= 5%",
-          "passed": true,
-          "value": "8.0%"
-        },
-        {
-          "label": "年化 EPS > 0",
-          "passed": true,
-          "value": "0.93"
-        },
-        {
-          "label": "P/B <= 1.5x",
-          "passed": true,
-          "value": "0.88x"
-        },
-        {
-          "label": "P/E <= 15x",
-          "passed": true,
-          "value": "14.71x"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 12.44,
-          "intrinsic_value": 9.3
-        },
-        {
-          "date": "2025-06",
-          "price": 12.39,
-          "intrinsic_value": 9.3
-        },
-        {
-          "date": "2025-07",
-          "price": 12.92,
-          "intrinsic_value": 9.3
-        },
-        {
-          "date": "2025-08",
-          "price": 12.97,
-          "intrinsic_value": 9.3
-        },
-        {
-          "date": "2025-09",
-          "price": 12.45,
-          "intrinsic_value": 9.3
-        },
-        {
-          "date": "2025-10",
-          "price": 12.65,
-          "intrinsic_value": 9.3
-        },
-        {
-          "date": "2025-11",
-          "price": 12.6,
-          "intrinsic_value": 9.3
-        },
-        {
-          "date": "2025-12",
-          "price": 12.85,
-          "intrinsic_value": 9.3
-        },
-        {
-          "date": "2026-01",
-          "price": 12.5,
-          "intrinsic_value": 9.3
-        },
-        {
-          "date": "2026-02",
-          "price": 12.95,
-          "intrinsic_value": 9.3
-        },
-        {
-          "date": "2026-03",
-          "price": 12.45,
-          "intrinsic_value": 9.3
-        },
-        {
-          "date": "2026-04",
-          "price": 12.65,
-          "intrinsic_value": 9.3
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "2845",
-        "full_name": "遠東國際商業銀行股份有限公司",
-        "ticker": "2845.TW",
-        "exchange": "TWSE",
-        "sector": "17",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 4865284731.0,
-        "market_cap": 61545849991.19116,
-        "market_cap_display": "$61.5B",
-        "close_price": 12.65,
-        "week52_high": 13.54,
-        "week52_low": 11.19,
-        "pe_ratio": 14.71,
-        "pb_ratio": 0.88,
-        "dividend_yield": 4.98
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 0.93,
-        "latest_annualized_eps": 0.93,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 9.3,
-        "normalized_discount": -36.02,
-        "pe_ratio": 14.71,
-        "pb_ratio": 0.88,
-        "dividend_yield": 4.98,
-        "altman_z_score": null,
-        "altman_zone": null,
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": null,
-        "total_liabilities": 803862226.0,
-        "shares_outstanding": 4865284731.0,
-        "ncav_per_share": null,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "6026",
-      "ticker": "6026.TWO",
-      "name": "福邦證券股份有限公司",
-      "sector": "17",
-      "exchange": "TPEX",
-      "close_price": 14.75,
-      "currency": "TWD",
-      "market_cap": 5843387154.75,
-      "market_cap_display": "$5.8B",
-      "week52_high": 15.9,
-      "week52_low": 10.7,
-      "ncav_per_share": 10.75,
-      "fcf_yield": null,
-      "normalized_value": 10.2,
-      "margin_of_safety": -37.21,
-      "margin_of_safety_label": "-37.2% 安全邊際",
-      "altman_z_score": null,
-      "altman_zone": null,
-      "is_contrarian": false,
-      "contrarian_drop_pct": -7.23,
-      "risk_tags": [
-        "資本穩健",
-        "低淨值比"
-      ],
-      "health_checks": [
-        {
-          "label": "股東權益 / 資產 >= 5%",
-          "passed": true,
-          "value": "41.3%"
-        },
-        {
-          "label": "年化 EPS > 0",
-          "passed": true,
-          "value": "1.02"
-        },
-        {
-          "label": "P/B <= 1.5x",
-          "passed": true,
-          "value": "0.96x"
-        },
-        {
-          "label": "P/E <= 15x",
-          "passed": true,
-          "value": "8.58x"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 12.3,
-          "intrinsic_value": 10.2
-        },
-        {
-          "date": "2025-06",
-          "price": 11.0,
-          "intrinsic_value": 10.2
-        },
-        {
-          "date": "2025-07",
-          "price": 11.1,
-          "intrinsic_value": 10.2
-        },
-        {
-          "date": "2025-08",
-          "price": 11.45,
-          "intrinsic_value": 10.2
-        },
-        {
-          "date": "2025-09",
-          "price": 11.3,
-          "intrinsic_value": 10.2
-        },
-        {
-          "date": "2025-10",
-          "price": 11.9,
-          "intrinsic_value": 10.2
-        },
-        {
-          "date": "2025-11",
-          "price": 12.1,
-          "intrinsic_value": 10.2
-        },
-        {
-          "date": "2025-12",
-          "price": 13.2,
-          "intrinsic_value": 10.2
-        },
-        {
-          "date": "2026-01",
-          "price": 15.05,
-          "intrinsic_value": 10.2
-        },
-        {
-          "date": "2026-02",
-          "price": 14.8,
-          "intrinsic_value": 10.2
-        },
-        {
-          "date": "2026-03",
-          "price": 14.45,
-          "intrinsic_value": 10.2
-        },
-        {
-          "date": "2026-04",
-          "price": 14.75,
-          "intrinsic_value": 10.2
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "6026",
-        "full_name": "福邦證券股份有限公司",
-        "ticker": "6026.TWO",
-        "exchange": "TPEX",
-        "sector": "17",
-        "report_date": "2025-12-31",
-        "shares_outstanding": 396161841.0,
-        "market_cap": 5843387154.75,
-        "market_cap_display": "$5.8B",
-        "close_price": 14.75,
-        "week52_high": 15.9,
-        "week52_low": 10.7,
-        "pe_ratio": 8.58,
-        "pb_ratio": 0.96,
-        "dividend_yield": 9.25
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 1.02,
-        "latest_annualized_eps": 1.02,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 10.2,
-        "normalized_discount": -44.61,
-        "pe_ratio": 8.58,
-        "pb_ratio": 0.96,
-        "dividend_yield": 9.25,
-        "altman_z_score": null,
-        "altman_zone": null,
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 12965411000.0,
-        "total_liabilities": 8706787000.0,
-        "shares_outstanding": 396161841.0,
-        "ncav_per_share": 10.75,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "2812",
-      "ticker": "2812.TW",
-      "name": "台中商業銀行股份有限公司",
-      "sector": "17",
-      "exchange": "TWSE",
-      "close_price": 21.05,
-      "currency": "TWD",
-      "market_cap": 126755221042.91402,
-      "market_cap_display": "$126.8B",
-      "week52_high": 23.3,
-      "week52_low": 16.5,
-      "ncav_per_share": null,
-      "fcf_yield": null,
-      "normalized_value": 15.3,
-      "margin_of_safety": -37.58,
-      "margin_of_safety_label": "-37.6% 安全邊際",
-      "altman_z_score": null,
-      "altman_zone": null,
-      "is_contrarian": false,
-      "contrarian_drop_pct": -9.66,
-      "risk_tags": [
-        "資本穩健",
-        "低淨值比"
-      ],
-      "health_checks": [
-        {
-          "label": "股東權益 / 資產 >= 5%",
-          "passed": true,
-          "value": "9.0%"
-        },
-        {
-          "label": "年化 EPS > 0",
-          "passed": true,
-          "value": "1.53"
-        },
-        {
-          "label": "P/B <= 1.5x",
-          "passed": true,
-          "value": "1.38x"
-        },
-        {
-          "label": "P/E <= 15x",
-          "passed": true,
-          "value": "14.00x"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 19.15,
-          "intrinsic_value": 15.3
-        },
-        {
-          "date": "2025-06",
-          "price": 20.46,
-          "intrinsic_value": 15.3
-        },
-        {
-          "date": "2025-07",
-          "price": 20.74,
-          "intrinsic_value": 15.3
-        },
-        {
-          "date": "2025-08",
-          "price": 21.3,
-          "intrinsic_value": 15.3
-        },
-        {
-          "date": "2025-09",
-          "price": 22.7,
-          "intrinsic_value": 15.3
-        },
-        {
-          "date": "2025-10",
-          "price": 21.4,
-          "intrinsic_value": 15.3
-        },
-        {
-          "date": "2025-11",
-          "price": 20.85,
-          "intrinsic_value": 15.3
-        },
-        {
-          "date": "2025-12",
-          "price": 20.8,
-          "intrinsic_value": 15.3
-        },
-        {
-          "date": "2026-01",
-          "price": 20.0,
-          "intrinsic_value": 15.3
-        },
-        {
-          "date": "2026-02",
-          "price": 21.1,
-          "intrinsic_value": 15.3
-        },
-        {
-          "date": "2026-03",
-          "price": 20.55,
-          "intrinsic_value": 15.3
-        },
-        {
-          "date": "2026-04",
-          "price": 21.05,
-          "intrinsic_value": 15.3
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "2812",
-        "full_name": "台中商業銀行股份有限公司",
-        "ticker": "2812.TW",
-        "exchange": "TWSE",
-        "sector": "17",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 6021625921.0,
-        "market_cap": 126755221042.91402,
-        "market_cap_display": "$126.8B",
-        "close_price": 21.05,
-        "week52_high": 23.3,
-        "week52_low": 16.5,
-        "pe_ratio": 14.0,
-        "pb_ratio": 1.38,
-        "dividend_yield": 5.05
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 1.53,
-        "latest_annualized_eps": 1.53,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 15.3,
-        "normalized_discount": -37.58,
-        "pe_ratio": 14.0,
-        "pb_ratio": 1.38,
-        "dividend_yield": 5.05,
-        "altman_z_score": null,
-        "altman_zone": null,
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": null,
-        "total_liabilities": 922762875.0,
-        "shares_outstanding": 6021625921.0,
-        "ncav_per_share": null,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "2801",
-      "ticker": "2801.TW",
-      "name": "彰化商業銀行股份有限公司",
-      "sector": "17",
-      "exchange": "TWSE",
-      "close_price": 21.0,
-      "currency": "TWD",
-      "market_cap": 247086971313.0,
-      "market_cap_display": "$247.1B",
-      "week52_high": 21.95,
-      "week52_low": 15.62,
-      "ncav_per_share": null,
-      "fcf_yield": null,
-      "normalized_value": 15.1,
-      "margin_of_safety": -39.07,
-      "margin_of_safety_label": "-39.1% 安全邊際",
-      "altman_z_score": null,
-      "altman_zone": null,
-      "is_contrarian": false,
-      "contrarian_drop_pct": -4.33,
-      "risk_tags": [
-        "資本穩健",
-        "低淨值比"
-      ],
-      "health_checks": [
-        {
-          "label": "股東權益 / 資產 >= 5%",
-          "passed": true,
-          "value": "6.5%"
-        },
-        {
-          "label": "年化 EPS > 0",
-          "passed": true,
-          "value": "1.51"
-        },
-        {
-          "label": "P/B <= 1.5x",
-          "passed": true,
-          "value": "1.12x"
-        },
-        {
-          "label": "P/E <= 15x",
-          "passed": true,
-          "value": "13.84x"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 17.38,
-          "intrinsic_value": 15.1
-        },
-        {
-          "date": "2025-06",
-          "price": 17.81,
-          "intrinsic_value": 15.1
-        },
-        {
-          "date": "2025-07",
-          "price": 18.5,
-          "intrinsic_value": 15.1
-        },
-        {
-          "date": "2025-08",
-          "price": 19.2,
-          "intrinsic_value": 15.1
-        },
-        {
-          "date": "2025-09",
-          "price": 19.65,
-          "intrinsic_value": 15.1
-        },
-        {
-          "date": "2025-10",
-          "price": 19.8,
-          "intrinsic_value": 15.1
-        },
-        {
-          "date": "2025-11",
-          "price": 20.2,
-          "intrinsic_value": 15.1
-        },
-        {
-          "date": "2025-12",
-          "price": 20.45,
-          "intrinsic_value": 15.1
-        },
-        {
-          "date": "2026-01",
-          "price": 20.4,
-          "intrinsic_value": 15.1
-        },
-        {
-          "date": "2026-02",
-          "price": 21.6,
-          "intrinsic_value": 15.1
-        },
-        {
-          "date": "2026-03",
-          "price": 20.4,
-          "intrinsic_value": 15.1
-        },
-        {
-          "date": "2026-04",
-          "price": 21.0,
-          "intrinsic_value": 15.1
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "2801",
-        "full_name": "彰化商業銀行股份有限公司",
-        "ticker": "2801.TW",
-        "exchange": "TWSE",
-        "sector": "17",
-        "report_date": "2026-04-09",
-        "shares_outstanding": 11766046253.0,
-        "market_cap": 247086971313.0,
-        "market_cap_display": "$247.1B",
-        "close_price": 21.0,
-        "week52_high": 21.95,
-        "week52_low": 15.62,
-        "pe_ratio": 13.84,
-        "pb_ratio": 1.12,
-        "dividend_yield": 4.78
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 1.51,
-        "latest_annualized_eps": 1.51,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 15.1,
-        "normalized_discount": -39.07,
-        "pe_ratio": 13.84,
-        "pb_ratio": 1.12,
-        "dividend_yield": 4.78,
-        "altman_z_score": null,
-        "altman_zone": null,
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": null,
-        "total_liabilities": 3156684183.0,
-        "shares_outstanding": 11766046253.0,
-        "ncav_per_share": null,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "6021",
-      "ticker": "6021.TWO",
-      "name": "美好證券股份有限公司",
-      "sector": "17",
-      "exchange": "TPEX",
-      "close_price": 30.0,
-      "currency": "TWD",
-      "market_cap": 9371729220.0,
-      "market_cap_display": "$9.4B",
-      "week52_high": 35.9,
-      "week52_low": 19.55,
-      "ncav_per_share": 20.78,
-      "fcf_yield": null,
-      "normalized_value": 13.1,
-      "margin_of_safety": -44.34,
-      "margin_of_safety_label": "-44.3% 安全邊際",
-      "altman_z_score": null,
-      "altman_zone": null,
-      "is_contrarian": false,
-      "contrarian_drop_pct": -16.43,
-      "risk_tags": [
-        "資本穩健",
-        "低淨值比"
-      ],
-      "health_checks": [
-        {
-          "label": "股東權益 / 資產 >= 5%",
-          "passed": true,
-          "value": "30.0%"
-        },
-        {
-          "label": "年化 EPS > 0",
-          "passed": true,
-          "value": "1.31"
-        },
-        {
-          "label": "P/B <= 1.5x",
-          "passed": true,
-          "value": "0.96x"
-        },
-        {
-          "label": "P/E <= 15x",
-          "passed": true,
-          "value": "7.96x"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 21.1,
-          "intrinsic_value": 13.1
-        },
-        {
-          "date": "2025-06",
-          "price": 20.55,
-          "intrinsic_value": 13.1
-        },
-        {
-          "date": "2025-07",
-          "price": 20.1,
-          "intrinsic_value": 13.1
-        },
-        {
-          "date": "2025-08",
-          "price": 20.35,
-          "intrinsic_value": 13.1
-        },
-        {
-          "date": "2025-09",
-          "price": 21.8,
-          "intrinsic_value": 13.1
-        },
-        {
-          "date": "2025-10",
-          "price": 25.65,
-          "intrinsic_value": 13.1
-        },
-        {
-          "date": "2025-11",
-          "price": 25.6,
-          "intrinsic_value": 13.1
-        },
-        {
-          "date": "2025-12",
-          "price": 25.55,
-          "intrinsic_value": 13.1
-        },
-        {
-          "date": "2026-01",
-          "price": 31.6,
-          "intrinsic_value": 13.1
-        },
-        {
-          "date": "2026-02",
-          "price": 35.3,
-          "intrinsic_value": 13.1
-        },
-        {
-          "date": "2026-03",
-          "price": 29.15,
-          "intrinsic_value": 13.1
-        },
-        {
-          "date": "2026-04",
-          "price": 30.0,
-          "intrinsic_value": 13.1
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "6021",
-        "full_name": "美好證券股份有限公司",
-        "ticker": "6021.TWO",
-        "exchange": "TPEX",
-        "sector": "17",
-        "report_date": "2025-12-31",
-        "shares_outstanding": 312390974.0,
-        "market_cap": 9371729220.0,
-        "market_cap_display": "$9.4B",
-        "close_price": 30.0,
-        "week52_high": 35.9,
-        "week52_low": 19.55,
-        "pe_ratio": 7.96,
-        "pb_ratio": 0.96,
-        "dividend_yield": 6.67
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 1.31,
-        "latest_annualized_eps": 1.31,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 13.1,
-        "normalized_discount": -129.01,
-        "pe_ratio": 7.96,
-        "pb_ratio": 0.96,
-        "dividend_yield": 6.67,
-        "altman_z_score": null,
-        "altman_zone": null,
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 29298070000.0,
-        "total_liabilities": 22805236000.0,
-        "shares_outstanding": 312390974.0,
-        "ncav_per_share": 20.78,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "6024",
-      "ticker": "6024.TW",
-      "name": "群益期貨股份有限公司",
-      "sector": "17",
-      "exchange": "TWSE",
-      "close_price": 56.5,
-      "currency": "TWD",
-      "market_cap": 14121473496.0,
-      "market_cap_display": "$14.1B",
-      "week52_high": 57.4,
-      "week52_low": 43.1,
-      "ncav_per_share": 37.42,
-      "fcf_yield": null,
-      "normalized_value": 14.8,
-      "margin_of_safety": -50.99,
-      "margin_of_safety_label": "-51.0% 安全邊際",
-      "altman_z_score": null,
-      "altman_zone": null,
-      "is_contrarian": false,
-      "contrarian_drop_pct": -1.57,
-      "risk_tags": [
-        "資本穩健",
-        "低淨值比"
-      ],
-      "health_checks": [
-        {
-          "label": "股東權益 / 資產 >= 5%",
-          "passed": true,
-          "value": "14.1%"
-        },
-        {
-          "label": "年化 EPS > 0",
-          "passed": true,
-          "value": "1.48"
-        },
-        {
-          "label": "P/B <= 1.5x",
-          "passed": true,
-          "value": "1.38x"
-        },
-        {
-          "label": "P/E <= 15x",
-          "passed": true,
-          "value": "10.77x"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 50.5,
-          "intrinsic_value": 14.8
-        },
-        {
-          "date": "2025-06",
-          "price": 47.55,
-          "intrinsic_value": 14.8
-        },
-        {
-          "date": "2025-07",
-          "price": 48.65,
-          "intrinsic_value": 14.8
-        },
-        {
-          "date": "2025-08",
-          "price": 49.25,
-          "intrinsic_value": 14.8
-        },
-        {
-          "date": "2025-09",
-          "price": 48.35,
-          "intrinsic_value": 14.8
-        },
-        {
-          "date": "2025-10",
-          "price": 49.5,
-          "intrinsic_value": 14.8
-        },
-        {
-          "date": "2025-11",
-          "price": 49.9,
-          "intrinsic_value": 14.8
-        },
-        {
-          "date": "2025-12",
-          "price": 51.0,
-          "intrinsic_value": 14.8
-        },
-        {
-          "date": "2026-01",
-          "price": 51.4,
-          "intrinsic_value": 14.8
-        },
-        {
-          "date": "2026-02",
-          "price": 53.1,
-          "intrinsic_value": 14.8
-        },
-        {
-          "date": "2026-03",
-          "price": 56.0,
-          "intrinsic_value": 14.8
-        },
-        {
-          "date": "2026-04",
-          "price": 56.5,
-          "intrinsic_value": 14.8
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "6024",
-        "full_name": "群益期貨股份有限公司",
-        "ticker": "6024.TW",
-        "exchange": "TWSE",
-        "sector": "17",
-        "report_date": "2025-12-31",
-        "shares_outstanding": 249937584.0,
-        "market_cap": 14121473496.0,
-        "market_cap_display": "$14.1B",
-        "close_price": 56.5,
-        "week52_high": 57.4,
-        "week52_low": 43.1,
-        "pe_ratio": 10.77,
-        "pb_ratio": 1.38,
-        "dividend_yield": 6.05
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 1.48,
-        "latest_annualized_eps": 1.48,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 14.8,
-        "normalized_discount": -281.76,
-        "pe_ratio": 10.77,
-        "pb_ratio": 1.38,
-        "dividend_yield": 6.05,
-        "altman_z_score": null,
-        "altman_zone": null,
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 73032602000.0,
-        "total_liabilities": 63679944000.0,
-        "shares_outstanding": 249937584.0,
-        "ncav_per_share": 37.42,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "5864",
-      "ticker": "5864.TWO",
-      "name": "致和證券股份有限公司",
-      "sector": "17",
-      "exchange": "TPEX",
-      "close_price": 23.4,
-      "currency": "TWD",
-      "market_cap": 10635196211.423698,
-      "market_cap_display": "$10.6B",
-      "week52_high": 27.55,
-      "week52_low": 10.8,
-      "ncav_per_share": 14.47,
-      "fcf_yield": null,
-      "normalized_value": 13.9,
-      "margin_of_safety": -61.73,
-      "margin_of_safety_label": "-61.7% 安全邊際",
-      "altman_z_score": null,
-      "altman_zone": null,
-      "is_contrarian": false,
-      "contrarian_drop_pct": -15.06,
-      "risk_tags": [
-        "資本穩健",
-        "低淨值比"
-      ],
-      "health_checks": [
-        {
-          "label": "股東權益 / 資產 >= 5%",
-          "passed": true,
-          "value": "65.5%"
-        },
-        {
-          "label": "年化 EPS > 0",
-          "passed": true,
-          "value": "1.39"
-        },
-        {
-          "label": "P/B <= 1.5x",
-          "passed": true,
-          "value": "1.30x"
-        },
-        {
-          "label": "P/E <= 15x",
-          "passed": true,
-          "value": "9.14x"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 13.15,
-          "intrinsic_value": 13.9
-        },
-        {
-          "date": "2025-06",
-          "price": 13.35,
-          "intrinsic_value": 13.9
-        },
-        {
-          "date": "2025-07",
-          "price": 12.0,
-          "intrinsic_value": 13.9
-        },
-        {
-          "date": "2025-08",
-          "price": 14.25,
-          "intrinsic_value": 13.9
-        },
-        {
-          "date": "2025-09",
-          "price": 14.4,
-          "intrinsic_value": 13.9
-        },
-        {
-          "date": "2025-10",
-          "price": 16.0,
-          "intrinsic_value": 13.9
-        },
-        {
-          "date": "2025-11",
-          "price": 15.1,
-          "intrinsic_value": 13.9
-        },
-        {
-          "date": "2025-12",
-          "price": 15.2,
-          "intrinsic_value": 13.9
-        },
-        {
-          "date": "2026-01",
-          "price": 24.0,
-          "intrinsic_value": 13.9
-        },
-        {
-          "date": "2026-02",
-          "price": 27.45,
-          "intrinsic_value": 13.9
-        },
-        {
-          "date": "2026-03",
-          "price": 23.3,
-          "intrinsic_value": 13.9
-        },
-        {
-          "date": "2026-04",
-          "price": 23.4,
-          "intrinsic_value": 13.9
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "5864",
-        "full_name": "致和證券股份有限公司",
-        "ticker": "5864.TWO",
-        "exchange": "TPEX",
-        "sector": "17",
-        "report_date": "2025-12-31",
-        "shares_outstanding": 454495572.0,
-        "market_cap": 10635196211.423698,
-        "market_cap_display": "$10.6B",
-        "close_price": 23.4,
-        "week52_high": 27.55,
-        "week52_low": 10.8,
-        "pe_ratio": 9.14,
-        "pb_ratio": 1.3,
-        "dividend_yield": 6.84
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 1.39,
-        "latest_annualized_eps": 1.39,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 13.9,
-        "normalized_discount": -68.35,
-        "pe_ratio": 9.14,
-        "pb_ratio": 1.3,
-        "dividend_yield": 6.84,
-        "altman_z_score": null,
-        "altman_zone": null,
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 10868791000.0,
-        "total_liabilities": 4292834000.0,
-        "shares_outstanding": 454495572.0,
-        "ncav_per_share": 14.47,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "2855",
-      "ticker": "2855.TW",
-      "name": "統一綜合證券股份有限公司",
-      "sector": "17",
-      "exchange": "TWSE",
-      "close_price": 31.4,
-      "currency": "TWD",
-      "market_cap": 50284413998.30885,
-      "market_cap_display": "$50.3B",
-      "week52_high": 34.15,
-      "week52_low": 17.86,
-      "ncav_per_share": 17.9,
-      "fcf_yield": null,
-      "normalized_value": 13.3,
-      "margin_of_safety": -75.42,
-      "margin_of_safety_label": "-75.4% 安全邊際",
-      "altman_z_score": null,
-      "altman_zone": null,
-      "is_contrarian": false,
-      "contrarian_drop_pct": -8.05,
-      "risk_tags": [
-        "資本穩健",
-        "低淨值比"
-      ],
-      "health_checks": [
-        {
-          "label": "股東權益 / 資產 >= 5%",
-          "passed": true,
-          "value": "15.8%"
-        },
-        {
-          "label": "年化 EPS > 0",
-          "passed": true,
-          "value": "1.33"
-        },
-        {
-          "label": "P/B <= 1.5x",
-          "passed": true,
-          "value": "1.35x"
-        },
-        {
-          "label": "P/E <= 15x",
-          "passed": true,
-          "value": "11.03x"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 20.64,
-          "intrinsic_value": 13.3
-        },
-        {
-          "date": "2025-06",
-          "price": 20.5,
-          "intrinsic_value": 13.3
-        },
-        {
-          "date": "2025-07",
-          "price": 18.9,
-          "intrinsic_value": 13.3
-        },
-        {
-          "date": "2025-08",
-          "price": 20.85,
-          "intrinsic_value": 13.3
-        },
-        {
-          "date": "2025-09",
-          "price": 23.35,
-          "intrinsic_value": 13.3
-        },
-        {
-          "date": "2025-10",
-          "price": 23.7,
-          "intrinsic_value": 13.3
-        },
-        {
-          "date": "2025-11",
-          "price": 24.5,
-          "intrinsic_value": 13.3
-        },
-        {
-          "date": "2025-12",
-          "price": 23.9,
-          "intrinsic_value": 13.3
-        },
-        {
-          "date": "2026-01",
-          "price": 29.4,
-          "intrinsic_value": 13.3
-        },
-        {
-          "date": "2026-02",
-          "price": 32.25,
-          "intrinsic_value": 13.3
-        },
-        {
-          "date": "2026-03",
-          "price": 31.85,
-          "intrinsic_value": 13.3
-        },
-        {
-          "date": "2026-04",
-          "price": 31.4,
-          "intrinsic_value": 13.3
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "2855",
-        "full_name": "統一綜合證券股份有限公司",
-        "ticker": "2855.TW",
-        "exchange": "TWSE",
-        "sector": "17",
-        "report_date": "2025-12-31",
-        "shares_outstanding": 1601414478.0,
-        "market_cap": 50284413998.30885,
-        "market_cap_display": "$50.3B",
-        "close_price": 31.4,
-        "week52_high": 34.15,
-        "week52_low": 17.86,
-        "pe_ratio": 11.03,
-        "pb_ratio": 1.35,
-        "dividend_yield": 6.37
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 1.33,
-        "latest_annualized_eps": 1.33,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 13.3,
-        "normalized_discount": -136.09,
-        "pe_ratio": 11.03,
-        "pb_ratio": 1.35,
-        "dividend_yield": 6.37,
-        "altman_z_score": null,
-        "altman_zone": null,
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 238967988000.0,
-        "total_liabilities": 210302088000.0,
-        "shares_outstanding": 1601414478.0,
-        "ncav_per_share": 17.9,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "6016",
-      "ticker": "6016.TWO",
-      "name": "康和綜合證券股份有限公司",
-      "sector": "17",
-      "exchange": "TPEX",
-      "close_price": 16.7,
-      "currency": "TWD",
-      "market_cap": 11466145507.430801,
-      "market_cap_display": "$11.5B",
-      "week52_high": 18.2,
-      "week52_low": 9.73,
-      "ncav_per_share": 8.3,
-      "fcf_yield": null,
-      "normalized_value": 8.7,
-      "margin_of_safety": -91.95,
-      "margin_of_safety_label": "-92.0% 安全邊際",
-      "altman_z_score": null,
-      "altman_zone": null,
-      "is_contrarian": false,
-      "contrarian_drop_pct": -8.24,
-      "risk_tags": [
-        "資本穩健",
-        "低淨值比"
-      ],
-      "health_checks": [
-        {
-          "label": "股東權益 / 資產 >= 5%",
-          "passed": true,
-          "value": "21.2%"
-        },
-        {
-          "label": "年化 EPS > 0",
-          "passed": true,
-          "value": "0.87"
-        },
-        {
-          "label": "P/B <= 1.5x",
-          "passed": true,
-          "value": "1.02x"
-        },
-        {
-          "label": "P/E <= 15x",
-          "passed": true,
-          "value": "8.43x"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 10.68,
-          "intrinsic_value": 8.7
-        },
-        {
-          "date": "2025-06",
-          "price": 10.41,
-          "intrinsic_value": 8.7
-        },
-        {
-          "date": "2025-07",
-          "price": 10.68,
-          "intrinsic_value": 8.7
-        },
-        {
-          "date": "2025-08",
-          "price": 12.2,
-          "intrinsic_value": 8.7
-        },
-        {
-          "date": "2025-09",
-          "price": 13.15,
-          "intrinsic_value": 8.7
-        },
-        {
-          "date": "2025-10",
-          "price": 12.75,
-          "intrinsic_value": 8.7
-        },
-        {
-          "date": "2025-11",
-          "price": 12.75,
-          "intrinsic_value": 8.7
-        },
-        {
-          "date": "2025-12",
-          "price": 13.05,
-          "intrinsic_value": 8.7
-        },
-        {
-          "date": "2026-01",
-          "price": 16.7,
-          "intrinsic_value": 8.7
-        },
-        {
-          "date": "2026-02",
-          "price": 18.05,
-          "intrinsic_value": 8.7
-        },
-        {
-          "date": "2026-03",
-          "price": 16.35,
-          "intrinsic_value": 8.7
-        },
-        {
-          "date": "2026-04",
-          "price": 16.7,
-          "intrinsic_value": 8.7
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "6016",
-        "full_name": "康和綜合證券股份有限公司",
-        "ticker": "6016.TWO",
-        "exchange": "TPEX",
-        "sector": "17",
-        "report_date": "2025-12-31",
-        "shares_outstanding": 686595508.0,
-        "market_cap": 11466145507.430801,
-        "market_cap_display": "$11.5B",
-        "close_price": 16.7,
-        "week52_high": 18.2,
-        "week52_low": 9.73,
-        "pe_ratio": 8.43,
-        "pb_ratio": 1.02,
-        "dividend_yield": 8.41
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 0.87,
-        "latest_annualized_eps": 0.87,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 8.7,
-        "normalized_discount": -91.95,
-        "pe_ratio": 8.43,
-        "pb_ratio": 1.02,
-        "dividend_yield": 8.41,
-        "altman_z_score": null,
-        "altman_zone": null,
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 47626445000.0,
-        "total_liabilities": 41927745000.0,
-        "shares_outstanding": 686595508.0,
-        "ncav_per_share": 8.3,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "6005",
-      "ticker": "6005.TW",
-      "name": "群益金鼎證券股份有限公司",
-      "sector": "17",
-      "exchange": "TWSE",
-      "close_price": 28.3,
-      "currency": "TWD",
-      "market_cap": 61436697488.82857,
-      "market_cap_display": "$61.4B",
-      "week52_high": 32.2,
-      "week52_low": 19.35,
-      "ncav_per_share": 11.34,
-      "fcf_yield": null,
-      "normalized_value": 7.7,
-      "margin_of_safety": -149.65,
-      "margin_of_safety_label": "-149.7% 安全邊際",
-      "altman_z_score": null,
-      "altman_zone": null,
-      "is_contrarian": false,
-      "contrarian_drop_pct": -12.11,
-      "risk_tags": [
-        "資本穩健",
-        "低淨值比"
-      ],
-      "health_checks": [
-        {
-          "label": "股東權益 / 資產 >= 5%",
-          "passed": true,
-          "value": "14.0%"
-        },
-        {
-          "label": "年化 EPS > 0",
-          "passed": true,
-          "value": "0.77"
-        },
-        {
-          "label": "P/B <= 1.5x",
-          "passed": true,
-          "value": "1.39x"
-        },
-        {
-          "label": "P/E <= 15x",
-          "passed": true,
-          "value": "11.04x"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 24.95,
-          "intrinsic_value": 7.7
-        },
-        {
-          "date": "2025-06",
-          "price": 19.6,
-          "intrinsic_value": 7.7
-        },
-        {
-          "date": "2025-07",
-          "price": 20.3,
-          "intrinsic_value": 7.7
-        },
-        {
-          "date": "2025-08",
-          "price": 21.8,
-          "intrinsic_value": 7.7
-        },
-        {
-          "date": "2025-09",
-          "price": 24.65,
-          "intrinsic_value": 7.7
-        },
-        {
-          "date": "2025-10",
-          "price": 24.45,
-          "intrinsic_value": 7.7
-        },
-        {
-          "date": "2025-11",
-          "price": 25.4,
-          "intrinsic_value": 7.7
-        },
-        {
-          "date": "2025-12",
-          "price": 23.95,
-          "intrinsic_value": 7.7
-        },
-        {
-          "date": "2026-01",
-          "price": 29.7,
-          "intrinsic_value": 7.7
-        },
-        {
-          "date": "2026-02",
-          "price": 32.1,
-          "intrinsic_value": 7.7
-        },
-        {
-          "date": "2026-03",
-          "price": 27.4,
-          "intrinsic_value": 7.7
-        },
-        {
-          "date": "2026-04",
-          "price": 28.3,
-          "intrinsic_value": 7.7
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "6005",
-        "full_name": "群益金鼎證券股份有限公司",
-        "ticker": "6005.TW",
-        "exchange": "TWSE",
-        "sector": "17",
-        "report_date": "2025-12-31",
-        "shares_outstanding": 2170908097.0,
-        "market_cap": 61436697488.82857,
-        "market_cap_display": "$61.4B",
-        "close_price": 28.3,
-        "week52_high": 32.2,
-        "week52_low": 19.35,
-        "pe_ratio": 11.04,
-        "pb_ratio": 1.39,
-        "dividend_yield": 5.15
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 0.77,
-        "latest_annualized_eps": 0.77,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 7.7,
-        "normalized_discount": -267.53,
-        "pe_ratio": 11.04,
-        "pb_ratio": 1.39,
-        "dividend_yield": 5.15,
-        "altman_z_score": null,
-        "altman_zone": null,
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": 331803807000.0,
-        "total_liabilities": 307194873000.0,
-        "shares_outstanding": 2170908097.0,
-        "ncav_per_share": 11.34,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "2883",
-      "ticker": "2883.TW",
-      "name": "凱基金融控股股份有限公司",
-      "sector": "17",
-      "exchange": "TWSE",
-      "close_price": 21.3,
-      "currency": "TWD",
-      "market_cap": 361564229001.2195,
-      "market_cap_display": "$361.6B",
-      "week52_high": 22.05,
-      "week52_low": 13.81,
-      "ncav_per_share": null,
-      "fcf_yield": null,
-      "normalized_value": 6.5,
-      "margin_of_safety": -227.69,
-      "margin_of_safety_label": "-227.7% 安全邊際",
-      "altman_z_score": null,
-      "altman_zone": null,
-      "is_contrarian": false,
-      "contrarian_drop_pct": -3.4,
-      "risk_tags": [
-        "資本穩健",
-        "低淨值比"
-      ],
-      "health_checks": [
-        {
-          "label": "股東權益 / 資產 >= 5%",
-          "passed": true,
-          "value": "7.9%"
-        },
-        {
-          "label": "年化 EPS > 0",
-          "passed": true,
-          "value": "0.65"
-        },
-        {
-          "label": "P/B <= 1.5x",
-          "passed": true,
-          "value": "1.21x"
-        },
-        {
-          "label": "P/E <= 15x",
-          "passed": true,
-          "value": "13.18x"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 17.13,
-          "intrinsic_value": 6.5
-        },
-        {
-          "date": "2025-06",
-          "price": 14.8,
-          "intrinsic_value": 6.5
-        },
-        {
-          "date": "2025-07",
-          "price": 15.05,
-          "intrinsic_value": 6.5
-        },
-        {
-          "date": "2025-08",
-          "price": 15.25,
-          "intrinsic_value": 6.5
-        },
-        {
-          "date": "2025-09",
-          "price": 14.95,
-          "intrinsic_value": 6.5
-        },
-        {
-          "date": "2025-10",
-          "price": 15.9,
-          "intrinsic_value": 6.5
-        },
-        {
-          "date": "2025-11",
-          "price": 15.75,
-          "intrinsic_value": 6.5
-        },
-        {
-          "date": "2025-12",
-          "price": 17.25,
-          "intrinsic_value": 6.5
-        },
-        {
-          "date": "2026-01",
-          "price": 18.05,
-          "intrinsic_value": 6.5
-        },
-        {
-          "date": "2026-02",
-          "price": 21.95,
-          "intrinsic_value": 6.5
-        },
-        {
-          "date": "2026-03",
-          "price": 19.25,
-          "intrinsic_value": 6.5
-        },
-        {
-          "date": "2026-04",
-          "price": 21.3,
-          "intrinsic_value": 6.5
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "2883",
-        "full_name": "凱基金融控股股份有限公司",
-        "ticker": "2883.TW",
-        "exchange": "TWSE",
-        "sector": "17",
-        "report_date": "2025-12-31",
-        "shares_outstanding": 16974847040.0,
-        "market_cap": 361564229001.2195,
-        "market_cap_display": "$361.6B",
-        "close_price": 21.3,
-        "week52_high": 22.05,
-        "week52_low": 13.81,
-        "pe_ratio": 13.18,
-        "pb_ratio": 1.21,
-        "dividend_yield": 4.45
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 0.65,
-        "latest_annualized_eps": 0.65,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 6.5,
-        "normalized_discount": -227.69,
-        "pe_ratio": 13.18,
-        "pb_ratio": 1.21,
-        "dividend_yield": 4.45,
-        "altman_z_score": null,
-        "altman_zone": null,
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": null,
-        "total_liabilities": 3792612298000.0,
-        "shares_outstanding": 16974847040.0,
-        "ncav_per_share": null,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "2882",
-      "ticker": "2882.TW",
-      "name": "國泰金融控股股份有限公司",
-      "sector": "17",
-      "exchange": "TWSE",
-      "close_price": 73.6,
-      "currency": "TWD",
-      "market_cap": 1079653843037.3617,
-      "market_cap_display": "$1.1T",
-      "week52_high": 81.6,
-      "week52_low": 49.5,
-      "ncav_per_share": null,
-      "fcf_yield": null,
-      "normalized_value": 22.2,
-      "margin_of_safety": -231.53,
-      "margin_of_safety_label": "-231.5% 安全邊際",
-      "altman_z_score": null,
-      "altman_zone": null,
-      "is_contrarian": false,
-      "contrarian_drop_pct": -9.8,
-      "risk_tags": [
-        "資本穩健",
-        "低淨值比"
-      ],
-      "health_checks": [
-        {
-          "label": "股東權益 / 資產 >= 5%",
-          "passed": true,
-          "value": "6.5%"
-        },
-        {
-          "label": "年化 EPS > 0",
-          "passed": true,
-          "value": "2.22"
-        },
-        {
-          "label": "P/B <= 1.5x",
-          "passed": true,
-          "value": "1.29x"
-        },
-        {
-          "label": "P/E <= 15x",
-          "passed": true,
-          "value": "11.16x"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 59.8,
-          "intrinsic_value": 22.2
-        },
-        {
-          "date": "2025-06",
-          "price": 62.8,
-          "intrinsic_value": 22.2
-        },
-        {
-          "date": "2025-07",
-          "price": 60.9,
-          "intrinsic_value": 22.2
-        },
-        {
-          "date": "2025-08",
-          "price": 61.5,
-          "intrinsic_value": 22.2
-        },
-        {
-          "date": "2025-09",
-          "price": 65.6,
-          "intrinsic_value": 22.2
-        },
-        {
-          "date": "2025-10",
-          "price": 64.0,
-          "intrinsic_value": 22.2
-        },
-        {
-          "date": "2025-11",
-          "price": 64.2,
-          "intrinsic_value": 22.2
-        },
-        {
-          "date": "2025-12",
-          "price": 75.8,
-          "intrinsic_value": 22.2
-        },
-        {
-          "date": "2026-01",
-          "price": 75.4,
-          "intrinsic_value": 22.2
-        },
-        {
-          "date": "2026-02",
-          "price": 79.7,
-          "intrinsic_value": 22.2
-        },
-        {
-          "date": "2026-03",
-          "price": 70.3,
-          "intrinsic_value": 22.2
-        },
-        {
-          "date": "2026-04",
-          "price": 73.6,
-          "intrinsic_value": 22.2
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "2882",
-        "full_name": "國泰金融控股股份有限公司",
-        "ticker": "2882.TW",
-        "exchange": "TWSE",
-        "sector": "17",
-        "report_date": "2025-12-31",
-        "shares_outstanding": 14669210128.0,
-        "market_cap": 1079653843037.3617,
-        "market_cap_display": "$1.1T",
-        "close_price": 73.6,
-        "week52_high": 81.6,
-        "week52_low": 49.5,
-        "pe_ratio": 11.16,
-        "pb_ratio": 1.29,
-        "dividend_yield": 4.74
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 2.22,
-        "latest_annualized_eps": 2.22,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 22.2,
-        "normalized_discount": -231.53,
-        "pe_ratio": 11.16,
-        "pb_ratio": 1.29,
-        "dividend_yield": 4.74,
-        "altman_z_score": null,
-        "altman_zone": null,
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": null,
-        "total_liabilities": 13407230263000.0,
-        "shares_outstanding": 14669210128.0,
-        "ncav_per_share": null,
-        "fcf": null,
-        "fcf_yield": null
-      }
-    },
-    {
-      "stock_id": "2881",
-      "ticker": "2881.TW",
-      "name": "富邦金融控股股份有限公司",
-      "sector": "17",
-      "exchange": "TWSE",
-      "close_price": 88.5,
-      "currency": "TWD",
-      "market_cap": 1239651798252.0,
-      "market_cap_display": "$1.2T",
-      "week52_high": 98.8,
-      "week52_low": 70.34,
-      "ncav_per_share": null,
-      "fcf_yield": null,
-      "normalized_value": 21.4,
-      "margin_of_safety": -313.55,
-      "margin_of_safety_label": "-313.6% 安全邊際",
-      "altman_z_score": null,
-      "altman_zone": null,
-      "is_contrarian": false,
-      "contrarian_drop_pct": -10.43,
-      "risk_tags": [
-        "資本穩健",
-        "低淨值比"
-      ],
-      "health_checks": [
-        {
-          "label": "股東權益 / 資產 >= 5%",
-          "passed": true,
-          "value": "7.7%"
-        },
-        {
-          "label": "年化 EPS > 0",
-          "passed": true,
-          "value": "2.14"
-        },
-        {
-          "label": "P/B <= 1.5x",
-          "passed": true,
-          "value": "1.42x"
-        },
-        {
-          "label": "P/E <= 15x",
-          "passed": true,
-          "value": "11.51x"
-        }
-      ],
-      "price_history": [
-        {
-          "date": "2025-05",
-          "price": 77.66,
-          "intrinsic_value": 21.4
-        },
-        {
-          "date": "2025-06",
-          "price": 85.17,
-          "intrinsic_value": 21.4
-        },
-        {
-          "date": "2025-07",
-          "price": 80.39,
-          "intrinsic_value": 21.4
-        },
-        {
-          "date": "2025-08",
-          "price": 81.85,
-          "intrinsic_value": 21.4
-        },
-        {
-          "date": "2025-09",
-          "price": 88.3,
-          "intrinsic_value": 21.4
-        },
-        {
-          "date": "2025-10",
-          "price": 91.2,
-          "intrinsic_value": 21.4
-        },
-        {
-          "date": "2025-11",
-          "price": 92.6,
-          "intrinsic_value": 21.4
-        },
-        {
-          "date": "2025-12",
-          "price": 96.1,
-          "intrinsic_value": 21.4
-        },
-        {
-          "date": "2026-01",
-          "price": 90.9,
-          "intrinsic_value": 21.4
-        },
-        {
-          "date": "2026-02",
-          "price": 94.2,
-          "intrinsic_value": 21.4
-        },
-        {
-          "date": "2026-03",
-          "price": 86.0,
-          "intrinsic_value": 21.4
-        },
-        {
-          "date": "2026-04",
-          "price": 88.5,
-          "intrinsic_value": 21.4
-        }
-      ],
-      "financial_statements": null,
-      "monthly_revenue": [],
-      "company_details": {
-        "stock_id": "2881",
-        "full_name": "富邦金融控股股份有限公司",
-        "ticker": "2881.TW",
-        "exchange": "TWSE",
-        "sector": "17",
-        "report_date": "2025-12-31",
-        "shares_outstanding": 14007364952.0,
-        "market_cap": 1239651798252.0,
-        "market_cap_display": "$1.2T",
-        "close_price": 88.5,
-        "week52_high": 98.8,
-        "week52_low": 70.34,
-        "pe_ratio": 11.51,
-        "pb_ratio": 1.42,
-        "dividend_yield": 4.76
-      },
-      "valuation_details": {
-        "normalized_formula": "常態化價值 = 常態化 EPS × 防禦性 PE",
-        "normalized_eps_formula": "常態化 EPS = 歷史 EPS 平均；若 eps_year_2~5 缺值則直接採用 eps_year_1",
-        "normalized_eps": 2.14,
-        "latest_annualized_eps": 2.14,
-        "defensive_pe_ratio": 10.0,
-        "normalized_value": 21.4,
-        "normalized_discount": -313.55,
-        "pe_ratio": 11.51,
-        "pb_ratio": 1.42,
-        "dividend_yield": 4.76,
-        "altman_z_score": null,
-        "altman_zone": null,
-        "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
-        "current_assets": null,
-        "total_liabilities": 11877670227000.0,
-        "shares_outstanding": 14007364952.0,
-        "ncav_per_share": null,
-        "fcf": null,
-        "fcf_yield": null
-      }
+      "ncav_formula": "NCAV 每股 = (流動資產 - 總負債) ÷ 流通在外股數",
+      "current_assets": 3817130817000.0,
+      "total_liabilities": 2472228595000.0,
+      "shares_outstanding": 25932524521.0,
+      "ncav_per_share": 51.86,
+      "fcf": 1002565096000.0,
+      "fcf_yield": 1.9,
+      "eps_year_1": 19.51,
+      "eps_year_2": 45.26,
+      "eps_year_3": 32.34,
+      "eps_year_4": 39.2,
+      "eps_year_5": 23.02,
+      "eps_history_count": 5.0,
+      "eps_positive_years_5y": 5.0,
+      "eps_negative_years_5y": 0.0,
+      "eps_stability_pass": true
     }
-  ]
+  },
+  "stocks": []
 }

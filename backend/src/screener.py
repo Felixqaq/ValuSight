@@ -95,6 +95,15 @@ def _build_health_checks(row: pd.Series) -> list[dict[str, Any]]:
             ),
         },
         {
+            "label": "近5年EPS至少4年為正",
+            "passed": _flag_is_true(row.get("earnings_quality_pass")),
+            "value": (
+                f"近5年正值 {row.get('eps_positive_years_5y', np.nan):.0f} 年"
+                if pd.notna(row.get("eps_positive_years_5y"))
+                else "N/A"
+            ),
+        },
+        {
             "label": "負債權益比 <= 200%",
             "passed": _flag_is_true(row.get("debt_to_equity_pass")),
             "value": f"{row.get('debt_to_equity_ratio', np.nan):.1f}%" if pd.notna(row.get("debt_to_equity_ratio")) else "N/A",
@@ -243,7 +252,19 @@ def screen_stocks(frame: pd.DataFrame) -> pd.DataFrame:
     )
     screened["interest_coverage_pass"] = interest_coverage_pass
 
-    screened["qualified"] = screened["safety_margin_pass"] & screened["risk_control_pass"]
+    if "eps_stability_pass" in screened.columns:
+        screened["earnings_quality_pass"] = screened["eps_stability_pass"]
+    else:
+        screened["earnings_quality_pass"] = pd.Series(None, index=screened.index, dtype="object")
+
+    # None earnings_quality_pass means insufficient history → passes through
+    earnings_quality_ok = (
+        screened["earnings_quality_pass"].isna()
+        | screened["earnings_quality_pass"].fillna(False).astype(bool)
+    )
+    screened["qualified"] = (
+        screened["safety_margin_pass"] & screened["risk_control_pass"] & earnings_quality_ok
+    )
     screened["risk_tags"] = screened.apply(_build_risk_tags, axis=1)
     screened["health_checks"] = screened.apply(_build_health_checks, axis=1)
     return screened

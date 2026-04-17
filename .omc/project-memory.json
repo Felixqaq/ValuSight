@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastScanned": 1775719524658,
+  "lastScanned": 1776401932722,
   "projectRoot": "/home/felix/Research/ValuSight",
   "techStack": {
     "languages": [],
@@ -35,7 +35,7 @@
       "path": "backend",
       "purpose": null,
       "fileCount": 5,
-      "lastAccessed": 1775719524656,
+      "lastAccessed": 1776401932720,
       "keyFiles": [
         "README.md",
         "example.env",
@@ -47,7 +47,7 @@
       "path": "docs",
       "purpose": "Documentation",
       "fileCount": 2,
-      "lastAccessed": 1775719524656,
+      "lastAccessed": 1776401932720,
       "keyFiles": [
         "SPEC.md",
         "TAIWAN_DATA_SOURCE_NOTES.md"
@@ -57,7 +57,7 @@
       "path": "frontend",
       "purpose": null,
       "fileCount": 13,
-      "lastAccessed": 1775719524657,
+      "lastAccessed": 1776401932720,
       "keyFiles": [
         "AGENTS.md",
         "CLAUDE.md",
@@ -70,7 +70,7 @@
       "path": "backend/src",
       "purpose": "Source code",
       "fileCount": 6,
-      "lastAccessed": 1775719524657,
+      "lastAccessed": 1776401932721,
       "keyFiles": [
         "__init__.py",
         "data_fetcher.py",
@@ -81,7 +81,7 @@
       "path": "backend/tests",
       "purpose": "Test files",
       "fileCount": 4,
-      "lastAccessed": 1775719524657,
+      "lastAccessed": 1776401932721,
       "keyFiles": [
         "test_data_fetcher.py",
         "test_exporter.py",
@@ -92,7 +92,7 @@
       "path": "frontend/app",
       "purpose": "Application code",
       "fileCount": 4,
-      "lastAccessed": 1775719524658,
+      "lastAccessed": 1776401932721,
       "keyFiles": [
         "favicon.ico",
         "globals.css",
@@ -103,11 +103,23 @@
       "path": "frontend/components",
       "purpose": "UI components",
       "fileCount": 0,
-      "lastAccessed": 1775719524658,
+      "lastAccessed": 1776401932722,
       "keyFiles": []
     }
   },
   "hotPaths": [
+    {
+      "path": "backend/src/data_fetcher.py",
+      "accessCount": 18,
+      "lastAccessed": 1776407558062,
+      "type": "file"
+    },
+    {
+      "path": "backend/src/exporter.py",
+      "accessCount": 4,
+      "lastAccessed": 1776406151922,
+      "type": "file"
+    },
     {
       "path": "",
       "accessCount": 1,
@@ -118,6 +130,54 @@
       "path": "docs/SPEC.md",
       "accessCount": 1,
       "lastAccessed": 1775720213665,
+      "type": "file"
+    },
+    {
+      "path": "TODO.md",
+      "accessCount": 1,
+      "lastAccessed": 1776402013025,
+      "type": "file"
+    },
+    {
+      "path": "backend/src/valuation.py",
+      "accessCount": 1,
+      "lastAccessed": 1776402016661,
+      "type": "file"
+    },
+    {
+      "path": "backend/src/screener.py",
+      "accessCount": 1,
+      "lastAccessed": 1776402016888,
+      "type": "file"
+    },
+    {
+      "path": "backend/tests/test_data_fetcher.py",
+      "accessCount": 1,
+      "lastAccessed": 1776402020883,
+      "type": "file"
+    },
+    {
+      "path": "backend/tests/test_valuation.py",
+      "accessCount": 1,
+      "lastAccessed": 1776402021410,
+      "type": "file"
+    },
+    {
+      "path": "backend/tests/test_screener.py",
+      "accessCount": 1,
+      "lastAccessed": 1776402021524,
+      "type": "file"
+    },
+    {
+      "path": "backend/src/main.py",
+      "accessCount": 1,
+      "lastAccessed": 1776407458163,
+      "type": "file"
+    },
+    {
+      "path": "backend/src/eps_batch_fetcher.py",
+      "accessCount": 1,
+      "lastAccessed": 1776407519212,
       "type": "file"
     }
   ],

@@ -1,0 +1,73 @@
+name: EPS History Batch Fetcher
+
+on:
+  schedule:
+    - cron: "0 16 * * *"   # 00:00 Asia/Taipei — batch 0 (~490 stocks)
+    - cron: "0 17 * * *"   # 01:00 Asia/Taipei — batch 1 (~490 stocks)
+    - cron: "0 18 * * *"   # 02:00 Asia/Taipei — batch 2 (~490 stocks)
+    - cron: "0 19 * * *"   # 03:00 Asia/Taipei — batch 3 (~490 stocks)
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: "批次編號 (0–3)"
+        required: true
+        type: choice
+        options: ["0", "1", "2", "3"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eps-batch-fetcher
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    env:
+      FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: uv sync
+
+      - name: Determine batch number
+        id: batch
+        run: |
+          if [ -n "${{ github.event.inputs.batch }}" ]; then
+            echo "num=${{ github.event.inputs.batch }}" >> "$GITHUB_OUTPUT"
+          else
+            HOUR=$(TZ=Asia/Taipei date +%-H)
+            case $HOUR in
+              0)  echo "num=0" >> "$GITHUB_OUTPUT" ;;
+              1)  echo "num=1" >> "$GITHUB_OUTPUT" ;;
+              2)  echo "num=2" >> "$GITHUB_OUTPUT" ;;
+              3)  echo "num=3" >> "$GITHUB_OUTPUT" ;;
+              *)  echo "num=0" >> "$GITHUB_OUTPUT" ;;
+            esac
+          fi
+
+      - name: Run EPS batch fetcher
+        working-directory: backend
+        run: uv run python -m src.eps_batch_fetcher --batch ${{ steps.batch.outputs.num }}
+
+      - name: Commit updated cache
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add backend/data/eps_history_cache.json
+          if git diff --staged --quiet; then
+            echo "No changes — cache unchanged"
+          else
+            git pull --rebase origin master
+            git commit -m "chore: update EPS history cache (batch ${{ steps.batch.outputs.num }})"
+            git push origin master
+          fi
