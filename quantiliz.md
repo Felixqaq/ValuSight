@@ -302,7 +302,7 @@ earnings_quality_ok = earnings_quality_pass is None or earnings_quality_pass is 
 
 ### 5.5 輔助檢查但非 gating 的指標
 
-### 利息保障倍數
+#### 利息保障倍數
 
 ```python
 interest_coverage = operating_income / abs(finance_costs)
@@ -314,7 +314,7 @@ interest_coverage_pass = interest_coverage > 5
 - 輸出到 `health_checks`
 - 不直接進入最終 `qualified` 條件
 
-### 近三年營運現金流檢查
+#### 近三年營運現金流檢查
 
 若存在 `operating_cash_flow_year_1~3`，則:
 
@@ -327,7 +327,7 @@ operating_cash_flow_3y_pass = all(operating_cash_flow_year_* > 0)
 - 作為健康檢查顯示
 - 因全市場歷史 OCF coverage 不完整，尚未作為硬性 gating
 
-### 逆向訊號
+#### 逆向訊號
 
 ```python
 contrarian_drop_pct = (close_price - week52_high) / week52_high * 100
@@ -450,7 +450,305 @@ avg_fcf_yield = mean(fcf_yield of qualified stocks)
 
 ---
 
-## 10. 建議下一步擴充方向
+## 10. 根據研究報告可新增的量化方式
+
+根據你整理的研究報告，若要在 ValuSight 之上進一步新增量化方式，最適合的做法不是一次把所有學術模型都塞進主流程，而是分成三層:
+
+- A 級: 可立即落地  
+  大多能用現有欄位或少量衍生欄位完成。
+- B 級: 需補資料後落地  
+  方法本身合理，但需要更多財報、總體或文本資料。
+- C 級: 研究型高階模型  
+  更適合獨立模組、情境分析或機構級資產定價，不建議直接塞進第一版全市場 screener。
+
+### 10.1 A 級: 可立即新增的量化方式
+
+#### A1. 簡化剩餘收益估值法 RIM Proxy
+
+這是最適合從目前系統延伸出的新增方法之一，因為它和 `Normalized Earnings` 相比更接近正式估值模型，且對金融股也有理論基礎。
+
+可用現有欄位先做簡化版:
+
+```python
+book_value_per_share = shareholder_equity / shares_outstanding
+residual_income_per_share = eps_year_1 - (cost_of_equity * book_value_per_share)
+rim_value = book_value_per_share + residual_income_per_share * persistence_factor
+```
+
+建議參數:
+
+- `cost_of_equity`: 8% 到 12%
+- `persistence_factor`: 3 到 6 年的折現乘數，或均值回歸衰減函數
+
+適用情境:
+
+- 資產密集型產業
+- 金融股
+- 帳面價值仍具解釋力的企業
+
+新增價值:
+
+- 可以補足目前金融股只靠 `P/B + P/E` 門檻判斷的不足
+- 也能讓非金融股多一條不依賴 `NCAV` 的價值估計路徑
+
+#### A2. 股息折現代理模型 DDM Proxy
+
+對穩定配息股，可先建立簡化版 DDM，而不必一開始就做完整多階段股息預測。
+
+```python
+dividend_per_share = close_price * dividend_yield / 100
+ddm_value = dividend_per_share * (1 + g) / (r - g)
+```
+
+建議參數:
+
+- `g`: 1% 到 3% 的保守長期配息成長率
+- `r`: 8% 到 12% 的股權成本
+
+適用情境:
+
+- 金融股
+- 公用事業
+- 高殖利率成熟公司
+
+新增價值:
+
+- 可把現在的 `dividend_yield` 從展示欄位升級成正式估值輸入
+- 能補上你研究報告裡 DDM 方法的落地版本
+
+#### A3. 量化基本面綜合分數 Quantamental Composite Score
+
+目前系統的 `qualified` 屬於硬門檻判斷，但還缺一個更細緻的排序分數。可新增一個總分模型，把估值、品質、風險、逆向訊號整合成 ranking score。
+
+```python
+composite_score = (
+    0.30 * valuation_score
+    + 0.25 * quality_score
+    + 0.20 * risk_score
+    + 0.15 * cashflow_score
+    + 0.10 * contrarian_score
+)
+```
+
+可用目前欄位拆解:
+
+- `valuation_score`: `margin_of_safety`、`normalized_discount`、金融股 `value_buffer`
+- `quality_score`: `eps_positive_years_5y`、`earnings_quality_pass`
+- `risk_score`: `current_ratio_pass`、`debt_to_equity_pass`、`altman_z_score`
+- `cashflow_score`: `fcf_yield`、`operating_cash_flow_3y_pass`
+- `contrarian_score`: `contrarian_drop_pct`
+
+新增價值:
+
+- 讓通過篩選的股票不只是二元通過/失敗，而是能做優先級排序
+- 非常適合作為前端榜單與 watchlist 排序依據
+
+#### A4. 金融股殘餘價值分數 Financial Residual Score
+
+金融股目前只用門檻法，建議新增一個更連續型的分數，避免僅靠 `pass/fail` 丟失細節。
+
+```python
+financial_residual_score = (
+    w1 * pb_gap_score
+    + w2 * pe_gap_score
+    + w3 * equity_to_assets_score
+    + w4 * eps_stability_score
+)
+```
+
+其中:
+
+- `pb_gap_score`: `1 - pb_ratio / 1.5`
+- `pe_gap_score`: `1 - pe_ratio / 15`
+- `equity_to_assets_score`: `equity_to_assets_ratio / 5`
+- `eps_stability_score`: 近 5 年正 EPS 年數比例
+
+新增價值:
+
+- 讓金融股也能像一般產業一樣有連續型的估值/品質排序
+- 可作為後續金融股專屬模型的過渡版本
+
+#### A5. 市場風險情境調整係數 Regime Adjustment
+
+研究報告提到 ERP 與風險偏好是動態的。ValuSight 目前已有 `vix`，可以先做簡化版市場 regime 調整。
+
+示意做法:
+
+```python
+if vix >= 25:
+    required_discount_ratio = 0.60
+elif vix >= 18:
+    required_discount_ratio = 0.65
+else:
+    required_discount_ratio = 0.70
+```
+
+應用方式:
+
+- 用來動態調整 `safety_margin_pass`
+- 或用來調整 `composite_score`
+
+新增價值:
+
+- 讓模型從固定門檻進化為市場情境感知型框架
+- 是最簡單能反映 ERP / 風險厭惡變化的方法
+
+### 10.2 B 級: 補資料後可新增的量化方式
+
+#### B1. 多階段 DCF 模型
+
+若後續能補齊較完整的現金流歷史與成長率資料，可導入簡化多階段 DCF:
+
+```python
+intrinsic_value = sum(FCF_t / (1 + WACC) ** t) + terminal_value / (1 + WACC) ** n
+terminal_value = FCF_n * (1 + g_terminal) / (WACC - g_terminal)
+```
+
+建議資料需求:
+
+- 至少 3 到 5 年 FCF 歷史
+- 成長率假設
+- 無風險利率與 ERP
+- WACC 或股權成本
+
+適合定位:
+
+- 作為 detail panel 的進階估值卡
+- 不一定要直接成為全市場第一層硬性篩選
+
+#### B2. 動態 ERP / WACC 校準
+
+研究報告強調折現率不應固定。若後續補上總體資料，可加入:
+
+```python
+cost_of_equity = risk_free_rate + beta * equity_risk_premium
+```
+
+可再衍生:
+
+- 高風險市場時提高折現率
+- 不同產業使用不同長期成長率
+- 終值成長率加入均值回歸與上限控制
+
+新增價值:
+
+- 可讓 DCF、RIM、DDM 都不再依賴固定常數
+- 使估值更接近研究報告中的「動態校準」精神
+
+#### B3. 無形資產密集度分數 Intangible Intensity Score
+
+研究報告提到傳統財報會低估 AI、研發、品牌與資料資產。若能補抓研發費用、行銷費用、資本化政策或文字揭露，可建立:
+
+```python
+intangible_score = (
+    a1 * r_and_d_ratio
+    + a2 * sg_and_a_ratio
+    + a3 * patent_or_ip_signal
+    + a4 * narrative_ai_signal
+)
+```
+
+適用情境:
+
+- 科技股
+- 平台型公司
+- 品牌與資料驅動企業
+
+新增價值:
+
+- 補正傳統 `P/B`、`NCAV` 對輕資產公司的系統性低估
+
+#### B4. NLP 情緒與敘事訊號
+
+若未來加入新聞、法說會逐字稿或公告文本，可新增:
+
+```python
+sentiment_score = positive_tone - negative_tone
+narrative_quality_score = strategy_clarity + capital_discipline + risk_disclosure
+```
+
+可應用於:
+
+- 管理層語氣變化監控
+- 財報電話會議情緒偏移
+- 市場敘事與基本面偏離偵測
+
+#### B5. 機器學習錯估定價分數 ML Mispricing Signal
+
+研究報告提到 ML 可直接估公平價值或錯估程度。若後續累積夠多歷史特徵，可做:
+
+```python
+fair_value_ml = model(features)
+mispricing_score = (fair_value_ml - close_price) / fair_value_ml
+```
+
+候選模型:
+
+- XGBoost
+- Random Forest
+- LSTM
+- 混合型 DCF + ML growth forecast
+
+新增價值:
+
+- 可作為傳統估值模型的第二意見
+- 對高波動與非線性產業特別有用
+
+### 10.3 C 級: 研究型高階量化方式
+
+#### C1. VAR / SDF 總體資產定價框架
+
+這類模型理論強，但更適合:
+
+- 資產配置
+- 機構 ALM
+- 利率或多資產定價
+
+不建議直接放進現階段台股個股篩選主流程。
+
+#### C2. Monte Carlo 內在價值區間
+
+若未來做 detail page 的進階分析，可把估值從單點改成區間:
+
+```python
+intrinsic_value_band = percentile(simulated_values, [10, 50, 90])
+```
+
+用途:
+
+- 顯示悲觀 / 基準 / 樂觀情境
+- 量化終值成長率與折現率敏感度
+
+#### C3. Heston / SLV / 衍生商品定價模組
+
+這類方法比較適合:
+
+- 選擇權
+- 可轉債
+- 結構型商品
+- 路徑相依資產
+
+目前不屬於 ValuSight 第一階段主軸，但可作為未來研究延伸。
+
+### 10.4 最值得優先新增的 5 種方式
+
+若以「資料成本低、和現有系統相容、能立即提升篩選品質」來排序，建議優先順序如下:
+
+1. `Quantamental Composite Score`
+2. `Financial Residual Score`
+3. `RIM Proxy`
+4. `DDM Proxy`
+5. `Regime Adjustment`
+
+原因:
+
+- 都能和現有欄位高度相容
+- 不必等完整新資料倉儲建好
+- 可先做 ranking / explainability，再決定是否升級成 gating 條件
+
+---
+
+## 11. 建議下一步擴充方向
 
 若要讓本文件對應到未來系統演進，建議按以下順序擴充:
 
@@ -471,7 +769,7 @@ avg_fcf_yield = mean(fcf_yield of qualified stocks)
 
 ---
 
-## 11. 結論
+## 12. 結論
 
 你目前查到的方法可以分成「研究上完整的估值理論」與「系統上可穩定批次執行的量化代理算法」兩大類。ValuSight 現階段已經落地的是後者，也就是:
 
