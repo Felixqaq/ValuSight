@@ -1740,14 +1740,22 @@ def fetch_financials(
         fallback_frames: list[pd.DataFrame] = []
         for stock_id in fallback_stock_ids:
             try:
-                fallback_frames.append(
-                    _fetch_yfinance_financial_snapshot(
+                fallback_frame = _fetch_finmind_financial_fallback(
+                    stock_id,
+                    session=request_session,
+                )
+            except Exception as exc:  # noqa: BLE001
+                LOGGER.warning("Failed to fetch FinMind fallback details for %s: %s", stock_id, exc)
+                try:
+                    fallback_frame = _fetch_yfinance_financial_snapshot(
                         stock_id,
                         market_type_lookup.get(stock_id),
                     )
-                )
-            except Exception as exc:  # noqa: BLE001
-                LOGGER.warning("Failed to fetch yfinance fallback details for %s: %s", stock_id, exc)
+                except Exception as yf_exc:  # noqa: BLE001
+                    LOGGER.warning("Failed to fetch yfinance fallback details for %s: %s", stock_id, yf_exc)
+                    continue
+            if not fallback_frame.empty:
+                fallback_frames.append(fallback_frame)
         if fallback_frames:
             financials = _merge_financial_enrichment(
                 financials,
@@ -1763,13 +1771,20 @@ def fetch_financials(
             else None
         )
         try:
-            pilot_frame = _fetch_yfinance_pilot_financial_detail(
+            pilot_frame = _fetch_finmind_pilot_financial_detail(
                 pilot_stock_id,
-                pilot_market_type,
+                session=request_session,
             )
         except Exception as exc:  # noqa: BLE001
-            LOGGER.warning("Failed to fetch yfinance pilot details for %s: %s", pilot_stock_id, exc)
-            pilot_frame = _empty_financial_snapshot_frame(include_detail_columns=True)
+            LOGGER.warning("Failed to fetch FinMind pilot details for %s: %s", pilot_stock_id, exc)
+            try:
+                pilot_frame = _fetch_yfinance_pilot_financial_detail(
+                    pilot_stock_id,
+                    pilot_market_type,
+                )
+            except Exception as yf_exc:  # noqa: BLE001
+                LOGGER.warning("Failed to fetch yfinance pilot details for %s: %s", pilot_stock_id, yf_exc)
+                pilot_frame = _empty_financial_snapshot_frame(include_detail_columns=True)
 
         if not pilot_frame.empty:
             financials = _merge_financial_enrichment(
