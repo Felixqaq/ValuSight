@@ -44,6 +44,12 @@ def _clean_text(value: Any) -> str | None:
     return text or None
 
 
+def _clean_optional_bool(value: Any) -> bool | None:
+    if value is None or pd.isna(value):
+        return None
+    return bool(value)
+
+
 def _derive_stock_id(row: pd.Series) -> str | None:
     stock_id = _clean_text(row.get("stock_id"))
     if stock_id is not None:
@@ -194,7 +200,7 @@ def _serialize_stock_row(row: pd.Series) -> dict[str, Any]:
         "margin_of_safety_label": row.get("margin_of_safety_label"),
         "altman_z_score": altman_z_score,
         "altman_zone": _clean_text(row.get("altman_zone")),
-        "is_contrarian": bool(row.get("is_contrarian")),
+        "is_contrarian": bool(_clean_optional_bool(row.get("is_contrarian"))),
         "contrarian_drop_pct": _clean_number(row.get("contrarian_drop_pct"), digits=2),
         "risk_tags": row.get("risk_tags") or [],
         "health_checks": row.get("health_checks") or [],
@@ -246,7 +252,7 @@ def _serialize_stock_row(row: pd.Series) -> dict[str, Any]:
             "eps_history_count": _clean_number(row.get("eps_history_count")),
             "eps_positive_years_5y": _clean_number(row.get("eps_positive_years_5y")),
             "eps_negative_years_5y": _clean_number(row.get("eps_negative_years_5y")),
-            "eps_stability_pass": row.get("eps_stability_pass"),
+            "eps_stability_pass": _clean_optional_bool(row.get("eps_stability_pass")),
         },
     }
 
@@ -284,7 +290,7 @@ def export_data(
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2),
+        json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False),
         encoding="utf-8",
     )
     return payload
