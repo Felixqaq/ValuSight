@@ -134,6 +134,9 @@ def main() -> None:
         else:
             LOGGER.warning("批次 %d 不存在（共 %d 批）", args.batch, len(batches))
 
+    if not CACHE_PATH.exists():
+        save_cache(load_cache())
+
 
 if __name__ == "__main__":
     main()
