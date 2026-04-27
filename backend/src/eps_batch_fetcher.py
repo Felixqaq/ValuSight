@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import sys
 import time
 from pathlib import Path
 
@@ -115,6 +116,10 @@ def main() -> None:
 
     universe = fetch_stock_universe()
     all_stock_ids = universe["stock_id"].dropna().tolist()
+    if not all_stock_ids:
+        LOGGER.error("股票清單為空（fetch_stock_universe 失敗或返回空結果），中止執行")
+        sys.exit(1)
+
     market_type_lookup = (
         universe.set_index("stock_id")["market_type"].to_dict()
         if "market_type" in universe.columns else {}
@@ -132,7 +137,8 @@ def main() -> None:
         if args.batch < len(batches):
             run_batch(args.batch, batches[args.batch], market_type_lookup)
         else:
-            LOGGER.warning("批次 %d 不存在（共 %d 批）", args.batch, len(batches))
+            LOGGER.error("批次 %d 超出範圍（共 %d 批），中止執行", args.batch, len(batches))
+            sys.exit(1)
 
     if not CACHE_PATH.exists():
         save_cache(load_cache())
