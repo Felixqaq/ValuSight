@@ -59,7 +59,7 @@ def save_cache(cache: dict) -> None:
 def fetch_batch_eps(stock_ids: list[str], market_type_lookup: dict[str, str]) -> dict:
     all_frames: list[pd.DataFrame] = []
     yf_count = 0
-    fm_count = 0
+    finmind_count = 0
 
     for stock_id in stock_ids:
         try:
@@ -68,24 +68,22 @@ def fetch_batch_eps(stock_ids: list[str], market_type_lookup: dict[str, str]) ->
             if not hist.empty:
                 all_frames.append(hist)
                 yf_count += 1
-                LOGGER.debug("%s: %d 年資料 (yfinance)", stock_id, len(hist))
-                continue
+            else:
+                finmind_hist = _fetch_finmind_eps_history_frame(stock_id)
+                if not finmind_hist.empty:
+                    all_frames.append(finmind_hist)
+                    finmind_count += 1
+                else:
+                    LOGGER.debug("%s: 無資料（yfinance & FinMind 均無回應）", stock_id)
         except Exception as exc:  # noqa: BLE001
-            LOGGER.warning("yfinance EPS history failed for %s: %s", stock_id, exc)
-
-        # FinMind fallback (handles TPEX .TWO stocks that yfinance doesn't cover)
-        try:
-            fm_hist = _fetch_finmind_eps_history_frame(stock_id)
-            if not fm_hist.empty:
-                all_frames.append(fm_hist)
-                fm_count += 1
-                LOGGER.debug("%s: %d 筆資料 (FinMind fallback)", stock_id, len(fm_hist))
-        except Exception as exc:  # noqa: BLE001
-            LOGGER.warning("FinMind EPS history failed for %s: %s", stock_id, exc)
+            LOGGER.warning("EPS history failed for %s: %s", stock_id, exc)
 
     LOGGER.info(
-        "資料來源摘要：yfinance %d + FinMind fallback %d = 共 %d / %d 支有資料",
-        yf_count, fm_count, yf_count + fm_count, len(stock_ids),
+        "EPS 資料收集完成：yfinance %d + FinMind fallback %d = 共 %d / %d 支有資料",
+        yf_count,
+        finmind_count,
+        len(all_frames),
+        len(stock_ids),
     )
 
     if not all_frames:
@@ -114,10 +112,12 @@ def run_batch(batch_num: int, stock_ids: list[str], market_type_lookup: dict[str
     LOGGER.info("Batch %d: 開始處理 %d 支股票", batch_num, len(stock_ids))
     batch_result = fetch_batch_eps(stock_ids, market_type_lookup)
 
-    if not batch_result:
+    if not batch_result and stock_ids:
         LOGGER.error(
-            "Batch %d: yfinance 與 FinMind 均無法取得任何資料（%d 支股票全數失敗）",
-            batch_num, len(stock_ids),
+            "Batch %d: 所有 %d 支股票均無 EPS 資料（yfinance 與 FinMind 均失敗），"
+            "可能為 API 速率限制或服務中斷",
+            batch_num,
+            len(stock_ids),
         )
         sys.exit(1)
 
@@ -142,7 +142,7 @@ def main() -> None:
     universe = fetch_stock_universe()
     all_stock_ids = universe["stock_id"].dropna().tolist()
     if not all_stock_ids:
-        LOGGER.error("fetch_stock_universe() 返回空清單，無法執行批次抓取")
+        LOGGER.error("無法取得股票清單（TWSE / TPEX API 均失敗），請確認網路連線與 API 狀態")
         sys.exit(1)
 
     market_type_lookup = (
@@ -159,10 +159,11 @@ def main() -> None:
                 LOGGER.info("等待 1 小時後執行下一批...")
                 time.sleep(3600)
     else:
-        if args.batch >= len(batches):
-            LOGGER.error("批次 %d 不存在（共 %d 批）", args.batch, len(batches))
+        if args.batch < len(batches):
+            run_batch(args.batch, batches[args.batch], market_type_lookup)
+        else:
+            LOGGER.error("批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期", args.batch, len(batches))
             sys.exit(1)
-        run_batch(args.batch, batches[args.batch], market_type_lookup)
 
     if not CACHE_PATH.exists():
         save_cache(load_cache())

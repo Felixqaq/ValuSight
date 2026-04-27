@@ -45,12 +45,16 @@ jobs:
           if [ -n "${{ github.event.inputs.batch }}" ]; then
             echo "num=${{ github.event.inputs.batch }}" >> "$GITHUB_OUTPUT"
           else
+            # Use the triggering cron expression (github.event.schedule) so the
+            # correct batch is always selected even when GitHub Actions delays a
+            # scheduled run past the next hour boundary.
             case "${{ github.event.schedule }}" in
               "0 16 * * *") echo "num=0" >> "$GITHUB_OUTPUT" ;;
               "0 17 * * *") echo "num=1" >> "$GITHUB_OUTPUT" ;;
               "0 18 * * *") echo "num=2" >> "$GITHUB_OUTPUT" ;;
               "0 19 * * *") echo "num=3" >> "$GITHUB_OUTPUT" ;;
               *)
+                # Fallback: derive from current Taipei hour (manual/re-run triggers)
                 HOUR=$(TZ=Asia/Taipei date +%-H)
                 case $HOUR in
                   0)  echo "num=0" >> "$GITHUB_OUTPUT" ;;
