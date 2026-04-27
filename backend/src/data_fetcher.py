@@ -689,7 +689,7 @@ def _fetch_yfinance_eps_history_frame(
     try:
         income = yf.Ticker(ticker_symbol).income_stmt  # annual, columns = dates newest first
     except Exception as exc:  # noqa: BLE001
-        LOGGER.debug("yfinance income_stmt unavailable for %s: %s", ticker_symbol, exc)
+        LOGGER.warning("yfinance income_stmt failed for %s: %s", ticker_symbol, exc)
         return pd.DataFrame()
 
     if income is None or income.empty:
@@ -1218,7 +1218,7 @@ def _fetch_finmind_eps_history_frame(
             session=request_session,
         )
     except Exception as exc:  # noqa: BLE001
-        LOGGER.debug("FinMind EPS history unavailable for %s: %s", normalized_stock_id, exc)
+        LOGGER.warning("FinMind EPS history unavailable for %s: %s", normalized_stock_id, exc)
         return pd.DataFrame()
 
     if raw.empty or "type" not in raw.columns:
