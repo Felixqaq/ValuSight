@@ -43,7 +43,7 @@ interface SlideOverPanelProps {
 }
 
 const DETAIL_WINDOW_CLASS =
-  "h-[calc(100vh-1rem)] w-[calc(100vw-1rem)] max-w-none gap-0 overflow-hidden rounded-[28px] border border-black/10 bg-[#f7f8fa] p-0 shadow-[0_24px_80px_rgba(15,23,42,0.24)] sm:h-[calc(100vh-2rem)] sm:w-[calc(100vw-2rem)] lg:h-[calc(100vh-3rem)] lg:w-[calc(100vw-3rem)] lg:max-w-[1180px] 2xl:max-w-[1280px]"
+  "h-[calc(100vh-1rem)] w-[calc(100vw-1rem)] max-w-none gap-0 overflow-hidden rounded-[28px] border border-black/10 bg-[#f7f8fa] p-0 shadow-[0_24px_80px_rgba(15,23,42,0.24)] dark:border-white/10 dark:bg-[#0d1218] sm:h-[calc(100vh-2rem)] sm:w-[calc(100vw-2rem)] lg:h-[calc(100vh-3rem)] lg:w-[calc(100vw-3rem)] lg:max-w-[1180px] 2xl:max-w-[1280px]"
 
 function getFallbackCompanyDetails(stock: StockRecord) {
   return stock.company_details ?? {
@@ -203,15 +203,15 @@ export function SlideOverPanel({
         className={DETAIL_WINDOW_CLASS}
       >
         <>
-          <div className="border-b border-[#e6e8ea] bg-background px-6 py-5 shadow-[0_1px_0_rgba(15,23,42,0.04)] sm:px-8 xl:px-10">
+          <div className="border-b border-[#e6e8ea] bg-background px-6 py-5 shadow-[0_1px_0_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-[#101720] sm:px-8 xl:px-10">
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Badge className="rounded-[4px] bg-emphasis px-2 py-1 text-[10px] font-bold tracking-[0.12em] text-white uppercase">
+                  <Badge className="rounded-[4px] bg-emphasis px-2 py-1 text-[10px] font-bold tracking-[0.12em] text-white uppercase dark:bg-white dark:text-[#10161f]">
                     {stock.exchange}
                   </Badge>
                   {hasFeaturedDetail ? (
-                    <Badge className="rounded-[4px] border border-black/5 bg-white px-2 py-1 text-[10px] font-bold tracking-[0.12em] text-[#45464d] uppercase shadow-none">
+                    <Badge className="rounded-[4px] border border-black/5 bg-white px-2 py-1 text-[10px] font-bold tracking-[0.12em] text-[#45464d] uppercase shadow-none dark:border-white/10 dark:bg-white/10 dark:text-slate-200">
                       Featured pilot
                     </Badge>
                   ) : null}
@@ -229,19 +229,19 @@ export function SlideOverPanel({
               <button
                 type="button"
                 onClick={() => onOpenChange(false)}
-                className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-white text-[#191c1e] transition hover:bg-[#eef2f6] dark:bg-card"
+                className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-white text-[#191c1e] transition hover:bg-[#eef2f6] dark:border-white/10 dark:bg-[#151b23] dark:text-white dark:hover:bg-[#1b2430]"
                 aria-label="關閉詳情面板"
               >
                 <X className="size-4" />
               </button>
             </div>
 
-            <div className="mt-4 space-y-3 border-t border-[#e6e8ea] pt-4">
+            <div className="mt-4 space-y-3 border-t border-[#e6e8ea] pt-4 dark:border-white/10">
               <div className="flex flex-wrap gap-2">
                 {heroStats.map((stat) => (
                   <div
                     key={stat.label}
-                    className="min-w-[132px] rounded-2xl border border-black/5 bg-[#f4f6f8] px-3 py-2"
+                    className="min-w-[132px] rounded-2xl border border-black/5 bg-[#f4f6f8] px-3 py-2 dark:border-white/10 dark:bg-[#151b23]"
                   >
                     <div className="text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
                       {stat.label}
@@ -262,7 +262,7 @@ export function SlideOverPanel({
                       key={section.id}
                       type="button"
                       onClick={() => handleSectionJump(section.id)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white px-3 py-1.5 text-[11px] font-semibold text-[#191c1e] transition hover:border-[#191c1e]/15 hover:bg-[#f8fafc]"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-black/5 bg-white px-3 py-1.5 text-[11px] font-semibold text-[#191c1e] transition hover:border-[#191c1e]/15 hover:bg-[#f8fafc] dark:border-white/10 dark:bg-[#151b23] dark:text-white dark:hover:border-white/20 dark:hover:bg-[#1b2430]"
                     >
                       <Icon className="size-3.5 text-muted-foreground" />
                       <span>{section.label}</span>
@@ -279,7 +279,7 @@ export function SlideOverPanel({
                 <div
                   key={section.id}
                   id={section.id}
-                  className="scroll-mt-6 rounded-[28px] border border-black/5 bg-white p-5 shadow-sm sm:p-6 xl:p-7"
+                  className="scroll-mt-6 rounded-[28px] border border-black/5 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#111820] sm:p-6 xl:p-7"
                 >
                   {section.content}
                 </div>
@@ -287,7 +287,7 @@ export function SlideOverPanel({
             </div>
           </div>
 
-          <div className="border-t border-[#e6e8ea] bg-background px-6 py-6 sm:px-8 xl:px-10">
+          <div className="border-t border-[#e6e8ea] bg-background px-6 py-6 dark:border-white/10 dark:bg-[#101720] sm:px-8 xl:px-10">
             <DetailFooter stock={stock} />
           </div>
         </>

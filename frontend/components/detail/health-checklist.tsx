@@ -17,7 +17,7 @@ export function HealthChecklist({ items }: HealthChecklistProps) {
         {items.map((item) => (
           <div
             key={item.label}
-            className="flex items-center gap-3 rounded-lg bg-card p-4 shadow-sm ring-1 ring-black/5"
+            className="flex items-center gap-3 rounded-lg bg-card p-4 shadow-sm ring-1 ring-black/5 dark:ring-white/10"
           >
             <div
               className={`flex size-6 shrink-0 items-center justify-center rounded-full ${

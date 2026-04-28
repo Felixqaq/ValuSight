@@ -38,8 +38,8 @@ function ChartTooltip({ active, label, payload, currency }: ChartTooltipProps) {
   )?.value
 
   return (
-    <div className="rounded-[4px] bg-white px-3 py-2 text-xs shadow-xl ring-1 ring-black/5">
-      <div className="mb-1 font-semibold text-[#191c1e]">{label}</div>
+    <div className="rounded-[4px] bg-white px-3 py-2 text-xs shadow-xl ring-1 ring-black/5 dark:bg-[#111820] dark:ring-white/10">
+      <div className="mb-1 font-semibold text-[#191c1e] dark:text-white">{label}</div>
       <div className="text-muted-foreground">
         市場價格: {typeof price === "number" ? formatPrice(price, currency) : "--"}
       </div>
@@ -57,12 +57,12 @@ export function PriceChart({ history, currency }: PriceChartProps) {
   return (
     <section className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="text-[11px] font-semibold tracking-[0.18em] text-[#45464d] uppercase">
+        <div className="text-[11px] font-semibold tracking-[0.18em] text-[#45464d] uppercase dark:text-slate-300">
           股價 VS 內在價值
         </div>
         <div className="flex items-center gap-4 text-[11px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
           <div className="flex items-center gap-2">
-            <span className="h-px w-6 bg-[#191c1e]" />
+            <span className="h-px w-6 bg-chart-price" />
             <span>市場價格</span>
           </div>
           <div className="flex items-center gap-2">
@@ -72,7 +72,7 @@ export function PriceChart({ history, currency }: PriceChartProps) {
         </div>
       </div>
 
-      <div className="h-64 rounded-xl bg-[rgba(242,244,246,0.5)] p-4">
+      <div className="h-64 rounded-xl bg-[rgba(242,244,246,0.5)] p-4 dark:bg-[#151b23]">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={history} margin={{ top: 12, right: 12, bottom: 0, left: 0 }}>
             <XAxis
@@ -89,10 +89,10 @@ export function PriceChart({ history, currency }: PriceChartProps) {
             <Line
               type="monotone"
               dataKey="price"
-              stroke="#191c1e"
+              stroke="var(--chart-price)"
               strokeWidth={2}
               dot={false}
-              activeDot={{ r: 4, fill: "#191c1e" }}
+              activeDot={{ r: 4, fill: "var(--chart-price)" }}
             />
             <Line
               type="monotone"

@@ -39,7 +39,7 @@ export function DetailFooter({ stock }: DetailFooterProps) {
       <Button
         type="button"
         onClick={handleWatchlistToggle}
-        className="h-12 w-full rounded-xl bg-[#191c1e] text-[14px] font-semibold tracking-[0.02em] text-white shadow-lg hover:opacity-90"
+        className="h-12 w-full rounded-xl bg-[#191c1e] text-[14px] font-semibold tracking-[0.02em] text-white shadow-lg hover:opacity-90 dark:bg-white dark:text-[#10161f] dark:hover:bg-white/90"
       >
         {isInWatchlist ? (
           <>

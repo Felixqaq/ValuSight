@@ -41,7 +41,7 @@ export function ValuationSummary({
 
   return (
     <section className="space-y-4">
-      <div className="text-[11px] font-semibold tracking-[0.18em] text-[#45464d] uppercase">
+      <div className="text-[11px] font-semibold tracking-[0.18em] text-[#45464d] uppercase dark:text-slate-300">
         估值摘要
       </div>
 
@@ -50,11 +50,11 @@ export function ValuationSummary({
           <div
             key={card.label}
             className={cn(
-              "rounded-lg bg-card p-5 shadow-sm ring-1 ring-black/5",
-              card.highlighted && "ring-2 ring-[#191c1e]"
+              "rounded-lg bg-card p-5 shadow-sm ring-1 ring-black/5 dark:ring-white/10",
+              card.highlighted && "ring-2 ring-[#191c1e] dark:ring-white"
             )}
           >
-            <div className="text-[10px] font-semibold tracking-[0.16em] text-[#45464d] uppercase">
+            <div className="text-[10px] font-semibold tracking-[0.16em] text-[#45464d] uppercase dark:text-slate-400">
               {card.label}
             </div>
             <div className="mt-4 font-heading text-[20px] font-bold text-[#191c1e] dark:text-white">
@@ -72,7 +72,7 @@ export function ValuationSummary({
         ))}
       </div>
 
-      <div className="flex items-center justify-between rounded-lg border border-black/5 bg-white/70 px-4 py-3 text-sm dark:bg-card/60">
+      <div className="flex items-center justify-between rounded-lg border border-black/5 bg-white/70 px-4 py-3 text-sm dark:border-white/10 dark:bg-card/60">
         <span className="text-muted-foreground">目前交易價格</span>
         <span className="font-heading text-[20px] font-bold text-[#191c1e] dark:text-white">
           {formatPrice(stock.close_price, stock.currency)}

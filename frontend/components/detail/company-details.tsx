@@ -79,7 +79,7 @@ export function CompanyDetails({ data }: CompanyDetailsProps) {
         {rows.map((row) => (
           <div
             key={row.label}
-            className="rounded-lg bg-card p-4 shadow-sm ring-1 ring-black/5"
+            className="rounded-lg bg-card p-4 shadow-sm ring-1 ring-black/5 dark:ring-white/10"
           >
             <div className="text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
               {row.label}

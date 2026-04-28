@@ -90,11 +90,11 @@ export function ValuationDetails({
         </p>
       </div>
 
-      <div className="rounded-xl bg-card p-5 shadow-sm ring-1 ring-black/5">
+      <div className="rounded-xl bg-card p-5 shadow-sm ring-1 ring-black/5 dark:ring-white/10">
         <div className="text-[11px] font-semibold tracking-[0.18em] text-muted-foreground uppercase">
           常態化價值公式
         </div>
-        <div className="mt-3 rounded-lg border border-black/5 bg-white/70 px-4 py-3 text-[14px] font-semibold text-[#191c1e] dark:bg-card/60 dark:text-white">
+        <div className="mt-3 rounded-lg border border-black/5 bg-white/70 px-4 py-3 text-[14px] font-semibold text-[#191c1e] dark:border-white/10 dark:bg-card/60 dark:text-white">
           {data.normalized_eps_formula}
         </div>
 
@@ -102,7 +102,7 @@ export function ValuationDetails({
           {normalizedRows.map((row) => (
             <div
               key={row.label}
-              className="rounded-lg border border-black/5 bg-white px-4 py-4 dark:bg-card/60"
+              className="rounded-lg border border-black/5 bg-white px-4 py-4 dark:border-white/10 dark:bg-card/60"
             >
               <div className="text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
                 {row.label}
@@ -116,11 +116,11 @@ export function ValuationDetails({
         </div>
       </div>
 
-      <div className="rounded-xl bg-card p-5 shadow-sm ring-1 ring-black/5">
+      <div className="rounded-xl bg-card p-5 shadow-sm ring-1 ring-black/5 dark:ring-white/10">
         <div className="text-[11px] font-semibold tracking-[0.18em] text-muted-foreground uppercase">
           NCAV 計算式
         </div>
-        <div className="mt-3 rounded-lg border border-black/5 bg-white/70 px-4 py-3 text-[14px] font-semibold text-[#191c1e] dark:bg-card/60 dark:text-white">
+        <div className="mt-3 rounded-lg border border-black/5 bg-white/70 px-4 py-3 text-[14px] font-semibold text-[#191c1e] dark:border-white/10 dark:bg-card/60 dark:text-white">
           {data.ncav_formula}
         </div>
 
@@ -128,7 +128,7 @@ export function ValuationDetails({
           {ncavRows.map((row) => (
             <div
               key={row.label}
-              className="rounded-lg border border-black/5 bg-white px-4 py-4 dark:bg-card/60"
+              className="rounded-lg border border-black/5 bg-white px-4 py-4 dark:border-white/10 dark:bg-card/60"
             >
               <div className="text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
                 {row.label}

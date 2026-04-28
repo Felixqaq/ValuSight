@@ -76,8 +76,8 @@ function RevenueTooltip({ active, payload }: RevenueTooltipProps) {
   }
 
   return (
-    <div className="rounded-2xl border border-black/5 bg-white px-3 py-3 text-xs shadow-xl">
-      <div className="font-semibold text-[#191c1e]">{point.label}</div>
+    <div className="rounded-2xl border border-black/5 bg-white px-3 py-3 text-xs shadow-xl dark:border-white/10 dark:bg-[#111820]">
+      <div className="font-semibold text-[#191c1e] dark:text-white">{point.label}</div>
       <div className="mt-1 text-muted-foreground">
         月營收 {formatRevenueValue(point.revenue)}
       </div>
@@ -140,11 +140,11 @@ export function MonthlyRevenue({ data }: MonthlyRevenueProps) {
       </div>
 
       <div className="grid gap-3 md:grid-cols-4">
-        <div className="rounded-2xl border border-black/5 bg-white px-4 py-4 shadow-sm md:col-span-2">
+        <div className="rounded-2xl border border-black/5 bg-white px-4 py-4 shadow-sm dark:border-white/10 dark:bg-card md:col-span-2">
           <div className="text-[10px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
             最新月營收
           </div>
-          <div className="mt-2 font-heading text-[24px] font-bold text-[#191c1e]">
+          <div className="mt-2 font-heading text-[24px] font-bold text-[#191c1e] dark:text-white">
             {formatRevenueValue(latestPoint?.revenue ?? null)}
           </div>
           <div className="mt-2 text-[12px] text-muted-foreground">
@@ -152,7 +152,7 @@ export function MonthlyRevenue({ data }: MonthlyRevenueProps) {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-black/5 bg-white px-4 py-4 shadow-sm">
+        <div className="rounded-2xl border border-black/5 bg-white px-4 py-4 shadow-sm dark:border-white/10 dark:bg-card">
           <div className="text-[10px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
             MoM
           </div>
@@ -169,11 +169,11 @@ export function MonthlyRevenue({ data }: MonthlyRevenueProps) {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-black/5 bg-white px-4 py-4 shadow-sm">
+        <div className="rounded-2xl border border-black/5 bg-white px-4 py-4 shadow-sm dark:border-white/10 dark:bg-card">
           <div className="text-[10px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
             近 3 月均值
           </div>
-          <div className="mt-2 font-heading text-[24px] font-bold text-[#191c1e]">
+          <div className="mt-2 font-heading text-[24px] font-bold text-[#191c1e] dark:text-white">
             {formatRevenueValue(latestThreeAverage)}
           </div>
           <div className="mt-2 text-[12px] text-muted-foreground">
@@ -183,18 +183,18 @@ export function MonthlyRevenue({ data }: MonthlyRevenueProps) {
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)]">
-        <div className="overflow-hidden rounded-[24px] border border-black/5 bg-card shadow-sm">
-          <div className="border-b border-black/5 bg-[linear-gradient(135deg,rgba(249,250,251,1),rgba(243,244,246,0.85))] px-5 py-4">
+        <div className="overflow-hidden rounded-[24px] border border-black/5 bg-card shadow-sm dark:border-white/10">
+          <div className="border-b border-black/5 bg-[linear-gradient(135deg,rgba(249,250,251,1),rgba(243,244,246,0.85))] px-5 py-4 dark:border-white/10 dark:bg-[#1a222d] dark:bg-none">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="font-heading text-[18px] font-bold tracking-[-0.02em] text-[#191c1e]">
+                <div className="font-heading text-[18px] font-bold tracking-[-0.02em] text-[#191c1e] dark:text-white">
                   近 15 個月營收走勢
                 </div>
                 <div className="mt-1 text-[13px] text-muted-foreground">
                   用區域圖先看趨勢，再搭配下方表格做數值核對。
                 </div>
               </div>
-              <div className="rounded-full border border-black/5 bg-white px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase shadow-sm">
+              <div className="rounded-full border border-black/5 bg-white px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase shadow-sm dark:border-white/10 dark:bg-white/10">
                 峰值 {peakPoint?.label ?? "—"}
               </div>
             </div>
@@ -205,8 +205,8 @@ export function MonthlyRevenue({ data }: MonthlyRevenueProps) {
               <AreaChart data={chartRows} margin={{ top: 12, right: 12, bottom: 0, left: 0 }}>
                 <defs>
                   <linearGradient id="monthlyRevenueFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#191c1e" stopOpacity={0.22} />
-                    <stop offset="95%" stopColor="#191c1e" stopOpacity={0.04} />
+                    <stop offset="5%" stopColor="var(--chart-price)" stopOpacity={0.22} />
+                    <stop offset="95%" stopColor="var(--chart-price)" stopOpacity={0.04} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid vertical={false} stroke="rgba(148,163,184,0.18)" />
@@ -228,40 +228,40 @@ export function MonthlyRevenue({ data }: MonthlyRevenueProps) {
                 <Area
                   type="monotone"
                   dataKey="revenue"
-                  stroke="#191c1e"
+                  stroke="var(--chart-price)"
                   strokeWidth={2}
                   fill="url(#monthlyRevenueFill)"
-                  activeDot={{ r: 4, fill: "#191c1e" }}
+                  activeDot={{ r: 4, fill: "var(--chart-price)" }}
                 />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="rounded-[24px] border border-black/5 bg-card p-5 shadow-sm">
+        <div className="rounded-[24px] border border-black/5 bg-card p-5 shadow-sm dark:border-white/10">
           <div className="text-[11px] font-semibold tracking-[0.18em] text-muted-foreground uppercase">
             快速讀法
           </div>
           <div className="mt-4 space-y-3 text-[14px] leading-7 text-muted-foreground">
             <p>
-              最新月份落在 <span className="font-semibold text-[#191c1e]">{latestPoint?.label ?? "—"}</span>，
-              單月營收 <span className="font-semibold text-[#191c1e]">{formatRevenueValue(latestPoint?.revenue ?? null)}</span>。
+              最新月份落在 <span className="font-semibold text-[#191c1e] dark:text-white">{latestPoint?.label ?? "—"}</span>，
+              單月營收 <span className="font-semibold text-[#191c1e] dark:text-white">{formatRevenueValue(latestPoint?.revenue ?? null)}</span>。
             </p>
             <p>
-              與上月相比 <span className="font-semibold text-[#191c1e]">{formatPercentChange(latestPoint?.momChange ?? null)}</span>，
-              最近三個月平均則為 <span className="font-semibold text-[#191c1e]">{formatRevenueValue(latestThreeAverage)}</span>。
+              與上月相比 <span className="font-semibold text-[#191c1e] dark:text-white">{formatPercentChange(latestPoint?.momChange ?? null)}</span>，
+              最近三個月平均則為 <span className="font-semibold text-[#191c1e] dark:text-white">{formatRevenueValue(latestThreeAverage)}</span>。
             </p>
             <p>
-              目前樣本中的最高月營收出現在 <span className="font-semibold text-[#191c1e]">{peakPoint?.label ?? "—"}</span>，
+              目前樣本中的最高月營收出現在 <span className="font-semibold text-[#191c1e] dark:text-white">{peakPoint?.label ?? "—"}</span>，
               可用來交叉對照最新一季損益與現金流是否同步改善。
             </p>
           </div>
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-[24px] border border-black/5 bg-card shadow-sm">
-        <div className="border-b border-black/5 bg-muted/30 px-5 py-4">
-          <div className="font-heading text-[18px] font-bold tracking-[-0.02em] text-[#191c1e]">
+      <div className="overflow-hidden rounded-[24px] border border-black/5 bg-card shadow-sm dark:border-white/10">
+        <div className="border-b border-black/5 bg-muted/30 px-5 py-4 dark:border-white/10">
+          <div className="font-heading text-[18px] font-bold tracking-[-0.02em] text-[#191c1e] dark:text-white">
             月營收明細
           </div>
           <div className="mt-1 text-[13px] text-muted-foreground">
@@ -289,8 +289,8 @@ export function MonthlyRevenue({ data }: MonthlyRevenueProps) {
                 <tr
                   key={row.date}
                   className={cn(
-                    "border-t border-black/5 transition hover:bg-muted/20",
-                    index === 0 && "bg-[#fcfcfd]"
+                    "border-t border-black/5 transition hover:bg-muted/20 dark:border-white/10",
+                    index === 0 && "bg-[#fcfcfd] dark:bg-[#1b2430]"
                   )}
                 >
                   <td className="px-4 py-3 font-medium text-[#191c1e] dark:text-white">

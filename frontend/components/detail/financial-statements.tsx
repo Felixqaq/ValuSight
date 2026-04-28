@@ -128,7 +128,7 @@ function MetricCard({
   latestPeriod: string
 }) {
   return (
-    <div className="rounded-2xl border border-black/5 bg-white px-4 py-4 shadow-sm">
+    <div className="rounded-2xl border border-black/5 bg-white px-4 py-4 shadow-sm dark:border-white/10 dark:bg-card">
       <div className="text-[10px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
         {label}
       </div>
@@ -162,8 +162,8 @@ function StatementTable({
   latestColumnIndex: number
 }) {
   return (
-    <div className="overflow-hidden rounded-[24px] border border-black/5 bg-card shadow-sm">
-      <div className="flex items-center justify-between border-b border-black/5 bg-[linear-gradient(135deg,rgba(249,250,251,1),rgba(243,244,246,0.85))] px-5 py-4">
+    <div className="overflow-hidden rounded-[24px] border border-black/5 bg-card shadow-sm dark:border-white/10">
+      <div className="flex items-center justify-between border-b border-black/5 bg-[linear-gradient(135deg,rgba(249,250,251,1),rgba(243,244,246,0.85))] px-5 py-4 dark:border-white/10 dark:bg-[#1a222d] dark:bg-none">
         <div>
           <h3 className="font-heading text-[18px] font-bold tracking-[-0.02em] text-[#191c1e] dark:text-white">
             {definition.table.title}
@@ -172,7 +172,7 @@ function StatementTable({
             {definition.description}
           </p>
         </div>
-        <div className="rounded-full border border-black/5 bg-white px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase shadow-sm">
+        <div className="rounded-full border border-black/5 bg-white px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase shadow-sm dark:border-white/10 dark:bg-white/10">
           {definition.chip}
         </div>
       </div>
@@ -181,7 +181,7 @@ function StatementTable({
         <table className="min-w-full border-collapse text-sm">
           <thead className="bg-muted/40">
             <tr>
-              <th className="sticky left-0 z-20 min-w-[220px] border-r border-black/5 bg-muted/70 px-4 py-3 text-left font-semibold text-muted-foreground backdrop-blur">
+              <th className="sticky left-0 z-20 min-w-[220px] border-r border-black/5 bg-muted/70 px-4 py-3 text-left font-semibold text-muted-foreground backdrop-blur dark:border-white/10">
                 項目
               </th>
               {definition.table.periods.map((period, index) => (
@@ -189,7 +189,8 @@ function StatementTable({
                   key={period}
                   className={cn(
                     "min-w-[128px] px-4 py-3 text-right font-semibold text-muted-foreground",
-                    index === latestColumnIndex && "bg-[#f8fafc] text-[#191c1e]"
+                    index === latestColumnIndex &&
+                      "bg-[#f8fafc] text-[#191c1e] dark:bg-[#1b2430] dark:text-white"
                   )}
                 >
                   {period}
@@ -199,8 +200,8 @@ function StatementTable({
           </thead>
           <tbody>
             {definition.table.rows.map((row: FinancialStatementRow) => (
-              <tr key={row.key} className="border-t border-black/5 align-top transition hover:bg-muted/20">
-                <td className="sticky left-0 z-10 border-r border-black/5 bg-card px-4 py-3 font-medium text-[#191c1e] dark:text-white">
+              <tr key={row.key} className="border-t border-black/5 align-top transition hover:bg-muted/20 dark:border-white/10">
+                <td className="sticky left-0 z-10 border-r border-black/5 bg-card px-4 py-3 font-medium text-[#191c1e] dark:border-white/10 dark:text-white">
                   {row.label}
                 </td>
                 {row.values.map((value, index) => (
@@ -209,7 +210,8 @@ function StatementTable({
                     className={cn(
                       "px-4 py-3 text-right text-muted-foreground",
                       value !== null && value < 0 && "text-negative",
-                      index === latestColumnIndex && "bg-[#fcfcfd] font-semibold text-[#191c1e]"
+                      index === latestColumnIndex &&
+                        "bg-[#fcfcfd] font-semibold text-[#191c1e] dark:bg-[#1b2430] dark:text-white"
                     )}
                   >
                     {formatMaybeNumber(value, row.key === "EPS" ? 2 : 0)}
@@ -299,10 +301,10 @@ export function FinancialStatements({ data }: FinancialStatementsProps) {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold tracking-[0.16em] uppercase">
-            <span className="rounded-full border border-black/5 bg-white px-3 py-1 text-muted-foreground shadow-sm">
+            <span className="rounded-full border border-black/5 bg-white px-3 py-1 text-muted-foreground shadow-sm dark:border-white/10 dark:bg-white/10">
               最新期 {currentStatement.table.periods[latestColumnIndex]}
             </span>
-            <span className="rounded-full border border-black/5 bg-white px-3 py-1 text-muted-foreground shadow-sm">
+            <span className="rounded-full border border-black/5 bg-white px-3 py-1 text-muted-foreground shadow-sm dark:border-white/10 dark:bg-white/10">
               共 {currentStatement.table.periods.length} 個季度
             </span>
           </div>
@@ -317,8 +319,8 @@ export function FinancialStatements({ data }: FinancialStatementsProps) {
               className={cn(
                 "inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[12px] font-semibold transition",
                 statement.key === currentStatement.key
-                  ? "border-[#191c1e] bg-[#191c1e] text-white shadow-sm"
-                  : "border-black/5 bg-white text-[#191c1e] hover:border-[#191c1e]/15"
+                  ? "border-[#191c1e] bg-[#191c1e] text-white shadow-sm dark:border-white dark:bg-white dark:text-[#10161f]"
+                  : "border-black/5 bg-white text-[#191c1e] hover:border-[#191c1e]/15 dark:border-white/10 dark:bg-[#151b23] dark:text-white dark:hover:border-white/20"
               )}
             >
               <span>{statement.label}</span>
@@ -326,7 +328,7 @@ export function FinancialStatements({ data }: FinancialStatementsProps) {
                 className={cn(
                   "rounded-full px-2 py-0.5 text-[10px] tracking-[0.12em] uppercase",
                   statement.key === currentStatement.key
-                    ? "bg-white/15 text-white"
+                    ? "bg-white/15 text-white dark:bg-[#10161f]/10 dark:text-[#10161f]"
                     : "bg-muted text-muted-foreground"
                 )}
               >
