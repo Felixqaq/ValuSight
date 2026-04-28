@@ -124,7 +124,7 @@ npm run build
 | --- | --- | --- |
 | **Nightly Pages Deployment** | Daily schedule (18:07 TST) / Manual | Runs full pipeline → builds frontend → deploys to GitHub Pages |
 | **Vercel Production Deployment** | Push to `main` (frontend changes) | Deploys frontend to Vercel |
-| **Continuous Integration** | Push / PR to `master` | Runs backend tests + frontend lint & build |
+| **Continuous Integration** | Push / PR to `master` | Runs backend tests + frontend lint & build; successful `master` pushes deploy <https://felixqaq.github.io/ValuSight/> |
 | **Run Data Pipeline** | Manual | Runs pipeline in selected mode and uploads artifact |
 
 ---
