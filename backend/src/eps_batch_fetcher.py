@@ -162,8 +162,12 @@ def main() -> None:
         if args.batch < len(batches):
             run_batch(args.batch, batches[args.batch], market_type_lookup)
         else:
-            LOGGER.error("批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期", args.batch, len(batches))
-            sys.exit(1)
+            LOGGER.warning(
+                "批次 %d 不存在（共 %d 批）：股票清單可能因上游 API（TWSE/TPEX）暫時失敗而縮減，"
+                "本批次無股票需處理，跳過（exit 0）",
+                args.batch,
+                len(batches),
+            )
 
     if not CACHE_PATH.exists():
         save_cache(load_cache())
