@@ -1,12 +1,12 @@
 """
-Fetch yfinance EPS history for all stocks in 4 batches (~490 stocks each).
+Fetch yfinance EPS history for all stocks in 4 batches (stock universe divided evenly).
 Results are cached to data/eps_history_cache.json for use by the main pipeline.
 
 Usage:
-  python -m src.eps_batch_fetcher --batch 0   # stocks 0–489   (run at 0:00)
-  python -m src.eps_batch_fetcher --batch 1   # stocks 490–979 (run at 1:00)
-  python -m src.eps_batch_fetcher --batch 2   # stocks 980–1469(run at 2:00)
-  python -m src.eps_batch_fetcher --batch 3   # stocks 1470+   (run at 3:00)
+  python -m src.eps_batch_fetcher --batch 0   # 1st quarter of stocks  (run at 0:00)
+  python -m src.eps_batch_fetcher --batch 1   # 2nd quarter of stocks  (run at 1:00)
+  python -m src.eps_batch_fetcher --batch 2   # 3rd quarter of stocks  (run at 2:00)
+  python -m src.eps_batch_fetcher --batch 3   # 4th quarter of stocks  (run at 3:00)
   python -m src.eps_batch_fetcher --all       # run all 4 batches with 1hr sleep between
 
 GitHub Actions cron (UTC+8 → UTC):
@@ -14,6 +14,11 @@ GitHub Actions cron (UTC+8 → UTC):
   0 17 * * *  batch 1  (01:00 Taipei)
   0 18 * * *  batch 2  (02:00 Taipei)
   0 19 * * *  batch 3  (03:00 Taipei)
+
+NUM_BATCHES must match the number of cron schedules in eps-batch-fetcher.yml.
+The universe is always split into exactly NUM_BATCHES chunks so a transient TWSE
+API failure that returns fewer stocks never causes a valid batch index to be
+out of range.
 """
 from __future__ import annotations
 
@@ -40,7 +45,18 @@ from src.data_fetcher import (
 
 LOGGER = logging.getLogger(__name__)
 CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "eps_history_cache.json"
-BATCH_SIZE = 490
+NUM_BATCHES = 4  # must match number of cron schedules in eps-batch-fetcher.yml
+
+
+def _split_universe(all_stock_ids: list[str], n: int) -> list[list[str]]:
+    """Split stock list into exactly n batches, distributing remainder evenly."""
+    k, rem = divmod(len(all_stock_ids), n)
+    result, start = [], 0
+    for i in range(n):
+        end = start + k + (1 if i < rem else 0)
+        result.append(all_stock_ids[start:end])
+        start = end
+    return result
 
 
 def load_cache() -> dict:
@@ -149,21 +165,27 @@ def main() -> None:
         universe.set_index("stock_id")["market_type"].to_dict()
         if "market_type" in universe.columns else {}
     )
-    batches = [all_stock_ids[i : i + BATCH_SIZE] for i in range(0, len(all_stock_ids), BATCH_SIZE)]
+    batches = _split_universe(all_stock_ids, NUM_BATCHES)
     LOGGER.info("全市場 %d 支股票，分 %d 批", len(all_stock_ids), len(batches))
 
     if args.all:
         for i, batch in enumerate(batches):
+            if not batch:
+                LOGGER.info("Batch %d: 空批次，略過", i)
+                continue
             run_batch(i, batch, market_type_lookup)
             if i < len(batches) - 1:
                 LOGGER.info("等待 1 小時後執行下一批...")
                 time.sleep(3600)
     else:
-        if args.batch < len(batches):
-            run_batch(args.batch, batches[args.batch], market_type_lookup)
+        batch_stocks = batches[args.batch]
+        if not batch_stocks:
+            LOGGER.warning(
+                "Batch %d: 空批次（股票總數 %d 不足 %d 批平均分配），略過",
+                args.batch, len(all_stock_ids), NUM_BATCHES,
+            )
         else:
-            LOGGER.error("批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期", args.batch, len(batches))
-            sys.exit(1)
+            run_batch(args.batch, batch_stocks, market_type_lookup)
 
     if not CACHE_PATH.exists():
         save_cache(load_cache())
