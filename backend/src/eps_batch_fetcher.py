@@ -41,6 +41,11 @@ from src.data_fetcher import (
 LOGGER = logging.getLogger(__name__)
 CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "eps_history_cache.json"
 BATCH_SIZE = 490
+# If the fetched universe drops below this count it most likely means one of
+# the exchange APIs (TWSE / TPEX) returned an empty response.  We still
+# process whatever we have, but we emit a clear warning so operators can tell
+# the difference from a healthy run.
+MIN_EXPECTED_UNIVERSE = 1_500
 
 
 def load_cache() -> dict:
@@ -152,6 +157,14 @@ def main() -> None:
     batches = [all_stock_ids[i : i + BATCH_SIZE] for i in range(0, len(all_stock_ids), BATCH_SIZE)]
     LOGGER.info("全市場 %d 支股票，分 %d 批", len(all_stock_ids), len(batches))
 
+    if len(all_stock_ids) < MIN_EXPECTED_UNIVERSE:
+        LOGGER.warning(
+            "股票清單僅 %d 支，低於預期下限 %d 支。"
+            "可能是某交易所 API（TWSE / TPEX）暫時無回應，本次僅處理已取得的股票。",
+            len(all_stock_ids),
+            MIN_EXPECTED_UNIVERSE,
+        )
+
     if args.all:
         for i, batch in enumerate(batches):
             run_batch(i, batch, market_type_lookup)
@@ -162,8 +175,19 @@ def main() -> None:
         if args.batch < len(batches):
             run_batch(args.batch, batches[args.batch], market_type_lookup)
         else:
-            LOGGER.error("批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期", args.batch, len(batches))
-            sys.exit(1)
+            # The requested batch doesn't exist.  This happens when a stock-universe
+            # API returned an empty response and the universe shrank to fewer batches
+            # than the number of scheduled cron jobs.  The earlier batches already
+            # processed every available stock, so there is nothing left to do here.
+            # Treat this as a no-op rather than an error so that a transient API
+            # outage doesn't permanently fail a scheduled CI run.
+            LOGGER.warning(
+                "批次 %d 不存在（共 %d 批，全市場 %d 支股票）。"
+                "可能是某來源 API 暫時無回應導致股票清單縮減，本批次略過。",
+                args.batch,
+                len(batches),
+                len(all_stock_ids),
+            )
 
     if not CACHE_PATH.exists():
         save_cache(load_cache())
