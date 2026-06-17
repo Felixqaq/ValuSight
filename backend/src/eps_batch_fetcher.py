@@ -162,8 +162,15 @@ def main() -> None:
         if args.batch < len(batches):
             run_batch(args.batch, batches[args.batch], market_type_lookup)
         else:
-            LOGGER.error("批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期", args.batch, len(batches))
-            sys.exit(1)
+            # A source (e.g. TWSE OpenAPI) may have transiently failed in
+            # fetch_stock_universe(), shrinking the universe and therefore the
+            # batch count below what the cron schedule expects. Skip rather than
+            # fail the job — the next successful run will cover these stocks.
+            LOGGER.warning(
+                "批次 %d 不存在（共 %d 批，可能因部分交易所 API 暫時失敗導致股票清單不完整），本次跳過",
+                args.batch,
+                len(batches),
+            )
 
     if not CACHE_PATH.exists():
         save_cache(load_cache())
