@@ -81,6 +81,54 @@ def test_fetch_stock_universe_merges_official_sources_and_filters_non_common_sto
     assert universe["shares_issued"].tolist() == [1000, 2000]
 
 
+def test_fetch_stock_universe_survives_a_source_outage_longer_than_the_default_retry_budget(
+    monkeypatch,
+) -> None:
+    monkeypatch.setattr("src.data_fetcher.time.sleep", lambda _: None)
+
+    twse_frame = pd.DataFrame(
+        [
+            {
+                "公司代號": "1101",
+                "公司名稱": "台泥",
+                "產業別": "水泥工業",
+                "已發行普通股數或TDR原股發行股數": "1,000",
+            }
+        ]
+    )
+    tpex_frame = pd.DataFrame(
+        [
+            {
+                "SecuritiesCompanyCode": "6488",
+                "CompanyName": "環球晶",
+                "SecuritiesIndustryCode": "半導體業",
+                "IssueShares": "2,000",
+            }
+        ]
+    )
+
+    attempts = {"count": 0}
+
+    def flaky_fetch_openapi_dataset(base_url, path, session=None):
+        if path == "/opendata/t187ap03_L":
+            attempts["count"] += 1
+            # Fails more times than RETRY_DELAYS_SECONDS (3 attempts) allows, but
+            # within STOCK_UNIVERSE_RETRY_DELAYS_SECONDS' larger budget.
+            if attempts["count"] < 4:
+                raise RuntimeError("Expecting value: line 1 column 1 (char 0)")
+            return twse_frame
+        return tpex_frame
+
+    monkeypatch.setattr(
+        "src.data_fetcher._fetch_openapi_dataset", flaky_fetch_openapi_dataset
+    )
+
+    universe = fetch_stock_universe()
+
+    assert attempts["count"] == 4
+    assert universe["stock_id"].tolist() == ["1101", "6488"]
+
+
 def test_fetch_financials_normalizes_liability_columns_and_annualizes_eps(monkeypatch) -> None:
     universe = pd.DataFrame(
         [

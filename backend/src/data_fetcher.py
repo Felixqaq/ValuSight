@@ -21,6 +21,11 @@ TPEX_OPENAPI_URL = "https://www.tpex.org.tw/openapi/v1"
 FINMIND_API_URL = "https://api.finmindtrade.com/api/v4/data"
 INSECURE_OPENAPI_HOSTS = frozenset({"openapi.twse.com.tw", "www.tpex.org.tw"})
 RETRY_DELAYS_SECONDS: tuple[float, ...] = (1.0, 2.0, 4.0)
+# The full stock universe must be consistent across the day's separate batch-fetcher
+# runs (see eps_batch_fetcher.py), so a dropped source desyncs the batch count and
+# breaks every later batch index for that day. TWSE's OpenAPI occasionally returns an
+# empty body for a few seconds, which is longer than RETRY_DELAYS_SECONDS rides out.
+STOCK_UNIVERSE_RETRY_DELAYS_SECONDS: tuple[float, ...] = (1.0, 2.0, 4.0, 8.0, 16.0)
 DEFAULT_PRICE_BATCH_SIZE = 100
 DEFAULT_HISTORY_BATCH_SIZE = 50
 DEFAULT_REQUEST_TIMEOUT_SECONDS = 30
@@ -1417,10 +1422,14 @@ def fetch_stock_universe(
 
     for source in STOCK_UNIVERSE_ENDPOINTS:
         try:
-            raw = _fetch_openapi_dataset(
-                source["base_url"],
-                source["path"],
-                session=request_session,
+            raw = _retry_call(
+                lambda source=source: _fetch_openapi_dataset(
+                    source["base_url"],
+                    source["path"],
+                    session=request_session,
+                ),
+                operation_name=f"stock universe {source['path']}",
+                retry_delays=STOCK_UNIVERSE_RETRY_DELAYS_SECONDS,
             )
         except Exception as exc:  # noqa: BLE001
             LOGGER.warning("Failed to fetch stock universe from %s: %s", source["path"], exc)
