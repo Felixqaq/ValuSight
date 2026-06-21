@@ -41,6 +41,10 @@ from src.data_fetcher import (
 LOGGER = logging.getLogger(__name__)
 CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "eps_history_cache.json"
 BATCH_SIZE = 490
+# Below this, TWSE or TPEX most likely failed to load and fetch_stock_universe()
+# silently dropped that exchange (see data_fetcher.fetch_stock_universe).
+MIN_EXPECTED_STOCKS = BATCH_SIZE * 3
+UNIVERSE_RETRY_DELAYS_SECONDS: tuple[float, ...] = (30.0, 60.0)
 
 
 def load_cache() -> dict:
@@ -108,6 +112,32 @@ def fetch_batch_eps(stock_ids: list[str], market_type_lookup: dict[str, str]) ->
     return result
 
 
+def fetch_full_universe() -> pd.DataFrame:
+    """Fetch the stock universe, retrying if TWSE or TPEX appears to have failed.
+
+    A transient OpenAPI hiccup on one exchange makes fetch_stock_universe() return
+    a partial universe (e.g. TPEX-only), which shrinks the batch count and causes
+    later cron-scheduled batch indices to look "non-existent". Retrying with a
+    longer backoff than the per-request retries gives the upstream API more time
+    to recover before we commit to a (possibly too-small) batch split.
+    """
+    universe = fetch_stock_universe()
+    for attempt, delay in enumerate(UNIVERSE_RETRY_DELAYS_SECONDS, start=1):
+        if len(universe) >= MIN_EXPECTED_STOCKS:
+            break
+        LOGGER.warning(
+            "股票清單僅 %d 支（預期 ≥ %d），可能是 TWSE/TPEX 其中一端暫時失敗，%.0f 秒後重試 (%d/%d)",
+            len(universe),
+            MIN_EXPECTED_STOCKS,
+            delay,
+            attempt,
+            len(UNIVERSE_RETRY_DELAYS_SECONDS),
+        )
+        time.sleep(delay)
+        universe = fetch_stock_universe()
+    return universe
+
+
 def run_batch(batch_num: int, stock_ids: list[str], market_type_lookup: dict[str, str]) -> None:
     LOGGER.info("Batch %d: 開始處理 %d 支股票", batch_num, len(stock_ids))
     batch_result = fetch_batch_eps(stock_ids, market_type_lookup)
@@ -139,7 +169,7 @@ def main() -> None:
     group.add_argument("--all", action="store_true", help="依序執行全部 4 批，每批間隔 1 小時")
     args = parser.parse_args()
 
-    universe = fetch_stock_universe()
+    universe = fetch_full_universe()
     all_stock_ids = universe["stock_id"].dropna().tolist()
     if not all_stock_ids:
         LOGGER.error("無法取得股票清單（TWSE / TPEX API 均失敗），請確認網路連線與 API 狀態")
