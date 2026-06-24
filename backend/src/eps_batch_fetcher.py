@@ -42,6 +42,32 @@ LOGGER = logging.getLogger(__name__)
 CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "eps_history_cache.json"
 BATCH_SIZE = 490
 
+# TWSE/TPEX OpenAPI occasionally returns an empty body for a few seconds, which
+# drops that exchange's stocks from fetch_stock_universe() and shrinks the
+# batch count below what the day's other cron-triggered batches expect (e.g.
+# batch 2 stops existing once the universe shrinks from ~1970 to ~890 stocks).
+# 1500 sits comfortably between a single-exchange fallback (~890) and the full
+# market (~1970), so it reliably flags a partial fetch without false-triggering
+# on normal listing/delisting drift.
+MIN_EXPECTED_UNIVERSE_SIZE = 1500
+UNIVERSE_RETRY_DELAYS_SECONDS: tuple[float, ...] = (10.0, 30.0, 60.0)
+
+
+def fetch_full_stock_universe() -> pd.DataFrame:
+    universe = fetch_stock_universe()
+    for delay in UNIVERSE_RETRY_DELAYS_SECONDS:
+        if len(universe) >= MIN_EXPECTED_UNIVERSE_SIZE:
+            return universe
+        LOGGER.warning(
+            "股票清單僅 %d 支，低於預期下限 %d（可能為交易所 OpenAPI 暫時性錯誤），%.0f 秒後重試...",
+            len(universe),
+            MIN_EXPECTED_UNIVERSE_SIZE,
+            delay,
+        )
+        time.sleep(delay)
+        universe = fetch_stock_universe()
+    return universe
+
 
 def load_cache() -> dict:
     if CACHE_PATH.exists():
@@ -139,7 +165,7 @@ def main() -> None:
     group.add_argument("--all", action="store_true", help="依序執行全部 4 批，每批間隔 1 小時")
     args = parser.parse_args()
 
-    universe = fetch_stock_universe()
+    universe = fetch_full_stock_universe()
     all_stock_ids = universe["stock_id"].dropna().tolist()
     if not all_stock_ids:
         LOGGER.error("無法取得股票清單（TWSE / TPEX API 均失敗），請確認網路連線與 API 狀態")
