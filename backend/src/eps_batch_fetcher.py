@@ -162,8 +162,11 @@ def main() -> None:
         if args.batch < len(batches):
             run_batch(args.batch, batches[args.batch], market_type_lookup)
         else:
-            LOGGER.error("批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期", args.batch, len(batches))
-            sys.exit(1)
+            LOGGER.warning(
+                "批次 %d 無股票可處理（目前共 %d 批，可能為股票清單來源暫時性失敗），本次略過",
+                args.batch,
+                len(batches),
+            )
 
     if not CACHE_PATH.exists():
         save_cache(load_cache())
