@@ -1,12 +1,18 @@
 """
-Fetch yfinance EPS history for all stocks in 4 batches (~490 stocks each).
+Fetch yfinance EPS history for all stocks, split evenly into 4 batches.
 Results are cached to data/eps_history_cache.json for use by the main pipeline.
 
+The stock universe is divided into exactly 4 batches each run, sized
+dynamically from however many stocks were actually fetched that run
+(total // 4, rounded up). This keeps batch indices 0-3 always valid even
+when the universe size drifts (market growth, or a degraded fetch when one
+of the TWSE/TPEX sources is temporarily unavailable).
+
 Usage:
-  python -m src.eps_batch_fetcher --batch 0   # stocks 0–489   (run at 0:00)
-  python -m src.eps_batch_fetcher --batch 1   # stocks 490–979 (run at 1:00)
-  python -m src.eps_batch_fetcher --batch 2   # stocks 980–1469(run at 2:00)
-  python -m src.eps_batch_fetcher --batch 3   # stocks 1470+   (run at 3:00)
+  python -m src.eps_batch_fetcher --batch 0   # 1st quarter of the universe (run at 0:00)
+  python -m src.eps_batch_fetcher --batch 1   # 2nd quarter (run at 1:00)
+  python -m src.eps_batch_fetcher --batch 2   # 3rd quarter (run at 2:00)
+  python -m src.eps_batch_fetcher --batch 3   # 4th quarter (run at 3:00)
   python -m src.eps_batch_fetcher --all       # run all 4 batches with 1hr sleep between
 
 GitHub Actions cron (UTC+8 → UTC):
@@ -20,6 +26,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import math
 import sys
 import time
 from pathlib import Path
@@ -40,7 +47,7 @@ from src.data_fetcher import (
 
 LOGGER = logging.getLogger(__name__)
 CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "eps_history_cache.json"
-BATCH_SIZE = 490
+BATCH_COUNT = 4
 
 
 def load_cache() -> dict:
@@ -108,6 +115,13 @@ def fetch_batch_eps(stock_ids: list[str], market_type_lookup: dict[str, str]) ->
     return result
 
 
+def split_into_batches(stock_ids: list[str], batch_count: int = BATCH_COUNT) -> list[list[str]]:
+    if not stock_ids:
+        return []
+    batch_size = math.ceil(len(stock_ids) / batch_count)
+    return [stock_ids[i : i + batch_size] for i in range(0, len(stock_ids), batch_size)]
+
+
 def run_batch(batch_num: int, stock_ids: list[str], market_type_lookup: dict[str, str]) -> None:
     LOGGER.info("Batch %d: 開始處理 %d 支股票", batch_num, len(stock_ids))
     batch_result = fetch_batch_eps(stock_ids, market_type_lookup)
@@ -149,7 +163,7 @@ def main() -> None:
         universe.set_index("stock_id")["market_type"].to_dict()
         if "market_type" in universe.columns else {}
     )
-    batches = [all_stock_ids[i : i + BATCH_SIZE] for i in range(0, len(all_stock_ids), BATCH_SIZE)]
+    batches = split_into_batches(all_stock_ids)
     LOGGER.info("全市場 %d 支股票，分 %d 批", len(all_stock_ids), len(batches))
 
     if args.all:
