@@ -162,8 +162,19 @@ def main() -> None:
         if args.batch < len(batches):
             run_batch(args.batch, batches[args.batch], market_type_lookup)
         else:
-            LOGGER.error("批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期", args.batch, len(batches))
-            sys.exit(1)
+            # A missing batch index almost always means one of the TWSE/TPEX
+            # stock-universe endpoints failed upstream (e.g. returned an empty
+            # body), shrinking the universe and producing fewer batches than
+            # the 4 the cron schedule expects. The already-fetched batches
+            # were still cached, and the next hourly run will retry with a
+            # (hopefully) complete universe, so this is a transient skip
+            # rather than a fatal error worth failing the workflow over.
+            LOGGER.warning(
+                "批次 %d 不存在（共 %d 批，預期 4 批），可能是 TWSE/TPEX 股票清單 API 暫時失敗導致股票數不足，"
+                "本次批次跳過，下次排程將自動重試",
+                args.batch,
+                len(batches),
+            )
 
     if not CACHE_PATH.exists():
         save_cache(load_cache())
