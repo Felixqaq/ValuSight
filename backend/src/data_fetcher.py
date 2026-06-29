@@ -44,6 +44,7 @@ FINMIND_FALLBACK_FIELDS: tuple[str, ...] = (
 )
 
 EPS_CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "eps_history_cache.json"
+STOCK_UNIVERSE_CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "stock_universe_cache.json"
 
 COMMON_STOCK_ID_PATTERN = re.compile(r"[1-9]\d{3}")
 NULL_LIKE_STRINGS = frozenset(
@@ -1408,12 +1409,31 @@ def _load_eps_history_cache() -> pd.DataFrame:
     return pd.DataFrame(rows, columns=["stock_id", "eps_year_2", "eps_year_3", "eps_year_4", "eps_year_5"])
 
 
+def _load_stock_universe_cache() -> pd.DataFrame:
+    if not STOCK_UNIVERSE_CACHE_PATH.exists():
+        return pd.DataFrame(columns=UNIVERSE_COLUMNS)
+    try:
+        with open(STOCK_UNIVERSE_CACHE_PATH) as f:
+            records = json.load(f)
+    except Exception as exc:  # noqa: BLE001
+        LOGGER.warning("Failed to load stock universe cache: %s", exc)
+        return pd.DataFrame(columns=UNIVERSE_COLUMNS)
+    return pd.DataFrame(records, columns=UNIVERSE_COLUMNS)
+
+
+def _save_stock_universe_cache(universe: pd.DataFrame) -> None:
+    STOCK_UNIVERSE_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with open(STOCK_UNIVERSE_CACHE_PATH, "w", encoding="utf-8") as f:
+        json.dump(universe[UNIVERSE_COLUMNS].to_dict("records"), f, ensure_ascii=False, indent=2)
+
+
 def fetch_stock_universe(
     *,
     session: requests.Session | None = None,
 ) -> pd.DataFrame:
     request_session = session or requests.Session()
     universe_frames: list[pd.DataFrame] = []
+    cached_universe: pd.DataFrame | None = None
 
     for source in STOCK_UNIVERSE_ENDPOINTS:
         try:
@@ -1424,6 +1444,16 @@ def fetch_stock_universe(
             )
         except Exception as exc:  # noqa: BLE001
             LOGGER.warning("Failed to fetch stock universe from %s: %s", source["path"], exc)
+            if cached_universe is None:
+                cached_universe = _load_stock_universe_cache()
+            fallback = cached_universe[cached_universe["exchange"] == source["exchange"]]
+            if not fallback.empty:
+                LOGGER.warning(
+                    "Falling back to cached %s universe (%d stocks) from a previous successful fetch",
+                    source["exchange"],
+                    len(fallback),
+                )
+                universe_frames.append(fallback)
             continue
         universe_frames.append(_normalize_stock_universe_frame(raw, source=source))
 
@@ -1432,6 +1462,7 @@ def fetch_stock_universe(
 
     universe = pd.concat(universe_frames, ignore_index=True)
     universe = universe.drop_duplicates(subset=["stock_id"]).sort_values("stock_id").reset_index(drop=True)
+    _save_stock_universe_cache(universe)
     return universe
 
 

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+
 import pandas as pd
 import pytest
 
@@ -30,8 +32,11 @@ def test_retry_call_retries_until_success(monkeypatch) -> None:
 
 
 def test_fetch_stock_universe_merges_official_sources_and_filters_non_common_stocks(
-    monkeypatch,
+    monkeypatch, tmp_path
 ) -> None:
+    monkeypatch.setattr(
+        "src.data_fetcher.STOCK_UNIVERSE_CACHE_PATH", tmp_path / "stock_universe_cache.json"
+    )
     datasets = {
         "/opendata/t187ap03_L": pd.DataFrame(
             [
@@ -79,6 +84,55 @@ def test_fetch_stock_universe_merges_official_sources_and_filters_non_common_sto
     assert universe["exchange"].tolist() == ["TWSE", "TPEX"]
     assert universe["sector"].tolist() == ["水泥工業", "半導體業"]
     assert universe["shares_issued"].tolist() == [1000, 2000]
+
+
+def test_fetch_stock_universe_falls_back_to_cache_when_a_source_fails(
+    monkeypatch, tmp_path
+) -> None:
+    cache_path = tmp_path / "stock_universe_cache.json"
+    cache_path.write_text(
+        json.dumps(
+            [
+                {
+                    "stock_id": "6488",
+                    "stock_name": "環球晶",
+                    "sector": "半導體業",
+                    "market_type": "tpex",
+                    "exchange": "TPEX",
+                    "ticker": "6488.TWO",
+                    "shares_issued": 2000,
+                }
+            ]
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr("src.data_fetcher.STOCK_UNIVERSE_CACHE_PATH", cache_path)
+
+    twse_dataset = pd.DataFrame(
+        [
+            {
+                "公司代號": "1101",
+                "公司名稱": "台泥",
+                "產業別": "水泥工業",
+                "已發行普通股數或TDR原股發行股數": "1,000",
+            }
+        ]
+    )
+
+    def fake_fetch(base_url: str, path: str, session=None):
+        if path == "/opendata/t187ap03_L":
+            return twse_dataset
+        raise RuntimeError("520 Server Error")
+
+    monkeypatch.setattr("src.data_fetcher._fetch_openapi_dataset", fake_fetch)
+
+    universe = fetch_stock_universe()
+
+    assert universe["stock_id"].tolist() == ["1101", "6488"]
+    assert universe["exchange"].tolist() == ["TWSE", "TPEX"]
+
+    saved_cache = json.loads(cache_path.read_text(encoding="utf-8"))
+    assert {row["stock_id"] for row in saved_cache} == {"1101", "6488"}
 
 
 def test_fetch_financials_normalizes_liability_columns_and_annualizes_eps(monkeypatch) -> None:
