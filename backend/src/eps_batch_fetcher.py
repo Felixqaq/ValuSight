@@ -1,12 +1,12 @@
 """
-Fetch yfinance EPS history for all stocks in 4 batches (~490 stocks each).
+Fetch yfinance EPS history for all stocks in 4 batches.
 Results are cached to data/eps_history_cache.json for use by the main pipeline.
 
 Usage:
-  python -m src.eps_batch_fetcher --batch 0   # stocks 0–489   (run at 0:00)
-  python -m src.eps_batch_fetcher --batch 1   # stocks 490–979 (run at 1:00)
-  python -m src.eps_batch_fetcher --batch 2   # stocks 980–1469(run at 2:00)
-  python -m src.eps_batch_fetcher --batch 3   # stocks 1470+   (run at 3:00)
+  python -m src.eps_batch_fetcher --batch 0   # 1st quarter of stocks (run at 0:00)
+  python -m src.eps_batch_fetcher --batch 1   # 2nd quarter of stocks (run at 1:00)
+  python -m src.eps_batch_fetcher --batch 2   # 3rd quarter of stocks (run at 2:00)
+  python -m src.eps_batch_fetcher --batch 3   # 4th quarter of stocks (run at 3:00)
   python -m src.eps_batch_fetcher --all       # run all 4 batches with 1hr sleep between
 
 GitHub Actions cron (UTC+8 → UTC):
@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import math
 import sys
 import time
 from pathlib import Path
@@ -40,7 +41,7 @@ from src.data_fetcher import (
 
 LOGGER = logging.getLogger(__name__)
 CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "eps_history_cache.json"
-BATCH_SIZE = 490
+NUM_BATCHES = 4
 
 
 def load_cache() -> dict:
@@ -149,8 +150,9 @@ def main() -> None:
         universe.set_index("stock_id")["market_type"].to_dict()
         if "market_type" in universe.columns else {}
     )
-    batches = [all_stock_ids[i : i + BATCH_SIZE] for i in range(0, len(all_stock_ids), BATCH_SIZE)]
-    LOGGER.info("全市場 %d 支股票，分 %d 批", len(all_stock_ids), len(batches))
+    batch_size = max(1, math.ceil(len(all_stock_ids) / NUM_BATCHES))
+    batches = [all_stock_ids[i : i + batch_size] for i in range(0, len(all_stock_ids), batch_size)]
+    LOGGER.info("全市場 %d 支股票，每批約 %d 支，共 %d 批", len(all_stock_ids), batch_size, len(batches))
 
     if args.all:
         for i, batch in enumerate(batches):
@@ -162,8 +164,18 @@ def main() -> None:
         if args.batch < len(batches):
             run_batch(args.batch, batches[args.batch], market_type_lookup)
         else:
-            LOGGER.error("批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期", args.batch, len(batches))
-            sys.exit(1)
+            # When the stock universe API returns fewer stocks than expected (e.g. due to
+            # a transient TWSE/TPEX outage), the batch count may be smaller than NUM_BATCHES.
+            # Treat this as a graceful no-op rather than a hard failure so the workflow
+            # does not get flagged as broken for a temporary API issue.
+            LOGGER.warning(
+                "批次 %d 不存在（全市場僅取得 %d 支股票，共 %d 批）。"
+                "TWSE / TPEX API 可能暫時異常，本批次略過。",
+                args.batch,
+                len(all_stock_ids),
+                len(batches),
+            )
+            sys.exit(0)
 
     if not CACHE_PATH.exists():
         save_cache(load_cache())
