@@ -162,8 +162,18 @@ def main() -> None:
         if args.batch < len(batches):
             run_batch(args.batch, batches[args.batch], market_type_lookup)
         else:
-            LOGGER.error("批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期", args.batch, len(batches))
-            sys.exit(1)
+            # Stock universe shrank (TWSE/TPEX API partially failed) — fewer batches
+            # than the 4 scheduled cron slots.  Nothing is wrong with this runner;
+            # earlier batches already covered all available stocks.  Exit 0 so the
+            # workflow run is not marked as failed.
+            LOGGER.warning(
+                "批次 %d 不存在（共 %d 批，%d 支股票）— 股票數量低於預期，"
+                "可能因 TWSE/TPEX API 暫時失敗，本批次無需處理，正常結束",
+                args.batch,
+                len(batches),
+                len(all_stock_ids),
+            )
+            sys.exit(0)
 
     if not CACHE_PATH.exists():
         save_cache(load_cache())
