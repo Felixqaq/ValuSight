@@ -41,6 +41,10 @@ from src.data_fetcher import (
 LOGGER = logging.getLogger(__name__)
 CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "eps_history_cache.json"
 BATCH_SIZE = 490
+# Total scheduled batches; used to detect a shrunken stock universe caused by transient
+# API failures (e.g. TWSE/TPEX returning 520 or empty JSON).
+NUM_BATCHES = 4
+MIN_EXPECTED_STOCKS = BATCH_SIZE * NUM_BATCHES  # ~1960 for a full TWSE + TPEX universe
 
 
 def load_cache() -> dict:
@@ -161,8 +165,26 @@ def main() -> None:
     else:
         if args.batch < len(batches):
             run_batch(args.batch, batches[args.batch], market_type_lookup)
+        elif len(all_stock_ids) < MIN_EXPECTED_STOCKS:
+            # The stock universe is smaller than expected, which means one or more external
+            # APIs (TWSE / TPEX) returned an empty or error response during this run.
+            # Higher-numbered batches simply don't exist for the shrunken list, so exit
+            # gracefully (code 0) rather than failing CI — the next scheduled run will
+            # pick up the missing stocks once the APIs recover.
+            LOGGER.warning(
+                "批次 %d 不存在（共 %d 批，股票 %d 支）。"
+                "股票數量低於預期 %d 支，推測為外部 API 暫時失敗，本次略過此批次",
+                args.batch,
+                len(batches),
+                len(all_stock_ids),
+                MIN_EXPECTED_STOCKS,
+            )
         else:
-            LOGGER.error("批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期", args.batch, len(batches))
+            LOGGER.error(
+                "批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期",
+                args.batch,
+                len(batches),
+            )
             sys.exit(1)
 
     if not CACHE_PATH.exists():
