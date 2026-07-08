@@ -1414,6 +1414,7 @@ def fetch_stock_universe(
 ) -> pd.DataFrame:
     request_session = session or requests.Session()
     universe_frames: list[pd.DataFrame] = []
+    failed_exchanges: list[str] = []
 
     for source in STOCK_UNIVERSE_ENDPOINTS:
         try:
@@ -1424,6 +1425,7 @@ def fetch_stock_universe(
             )
         except Exception as exc:  # noqa: BLE001
             LOGGER.warning("Failed to fetch stock universe from %s: %s", source["path"], exc)
+            failed_exchanges.append(source["exchange"])
             continue
         universe_frames.append(_normalize_stock_universe_frame(raw, source=source))
 
@@ -1432,6 +1434,14 @@ def fetch_stock_universe(
 
     universe = pd.concat(universe_frames, ignore_index=True)
     universe = universe.drop_duplicates(subset=["stock_id"]).sort_values("stock_id").reset_index(drop=True)
+
+    if failed_exchanges:
+        LOGGER.warning(
+            "股票清單不完整：%s 交易所資料取得失敗，本次僅取得 %d 支股票",
+            ", ".join(failed_exchanges),
+            len(universe),
+        )
+
     return universe
 
 
