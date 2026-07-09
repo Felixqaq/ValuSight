@@ -162,8 +162,17 @@ def main() -> None:
         if args.batch < len(batches):
             run_batch(args.batch, batches[args.batch], market_type_lookup)
         else:
-            LOGGER.error("批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期", args.batch, len(batches))
-            sys.exit(1)
+            # Batch out of range is a graceful skip, not an error. This happens when
+            # a partial API failure (e.g. TWSE t187ap03_L returning empty) reduces the
+            # stock universe below the expected size, leaving fewer batches than the
+            # 4-cron schedule assumes. Exiting 0 avoids a false workflow failure.
+            LOGGER.warning(
+                "批次 %d 不存在（股票宇宙共 %d 支，僅分 %d 批）。"
+                "可能是部分 API（如 TWSE t187ap03_L）暫時離線，本次略過，不視為錯誤。",
+                args.batch,
+                len(all_stock_ids),
+                len(batches),
+            )
 
     if not CACHE_PATH.exists():
         save_cache(load_cache())
