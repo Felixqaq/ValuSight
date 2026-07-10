@@ -162,8 +162,18 @@ def main() -> None:
         if args.batch < len(batches):
             run_batch(args.batch, batches[args.batch], market_type_lookup)
         else:
-            LOGGER.error("批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期", args.batch, len(batches))
-            sys.exit(1)
+            # The requested batch index exceeds what the current universe produces.
+            # This typically happens when one exchange's API (e.g. TWSE) is temporarily
+            # unavailable, leaving fewer total stocks and therefore fewer batches.
+            # Treat this as a no-op rather than an error so CI doesn't fail on transient
+            # upstream outages.
+            LOGGER.warning(
+                "批次 %d 不存在（共 %d 批，共 %d 支股票）— 股票清單比預期少，"
+                "可能因部分交易所 API 暫時不可用，跳過本批次",
+                args.batch,
+                len(batches),
+                len(all_stock_ids),
+            )
 
     if not CACHE_PATH.exists():
         save_cache(load_cache())

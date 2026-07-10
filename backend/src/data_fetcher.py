@@ -310,6 +310,8 @@ def _fetch_openapi_dataset(
                 verify=verify_tls,
             )
         response.raise_for_status()
+        if not response.text.strip():
+            raise RuntimeError(f"Empty response body from {path}")
         payload = response.json()
         if isinstance(payload, list):
             return pd.DataFrame(payload)
