@@ -162,8 +162,16 @@ def main() -> None:
         if args.batch < len(batches):
             run_batch(args.batch, batches[args.batch], market_type_lookup)
         else:
-            LOGGER.error("批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期", args.batch, len(batches))
-            sys.exit(1)
+            # Stock universe returned fewer stocks than expected (likely a transient API
+            # failure upstream). This batch has no work to do — exit cleanly so the
+            # workflow doesn't show a false failure while the real issue is already
+            # logged as a WARNING by fetch_stock_universe.
+            LOGGER.warning(
+                "批次 %d 不存在（共 %d 批）：股票數量少於預期，可能是上游 API 暫時失敗。"
+                "本次無需處理，待下次排程補抓。",
+                args.batch,
+                len(batches),
+            )
 
     if not CACHE_PATH.exists():
         save_cache(load_cache())
