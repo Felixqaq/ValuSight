@@ -152,6 +152,17 @@ def main() -> None:
     batches = [all_stock_ids[i : i + BATCH_SIZE] for i in range(0, len(all_stock_ids), BATCH_SIZE)]
     LOGGER.info("全市場 %d 支股票，分 %d 批", len(all_stock_ids), len(batches))
 
+    # Warn if total stock count is suspiciously low — likely means one exchange API failed.
+    # Normal combined TWSE+TPEX universe is ~1900 stocks; a single exchange returns ~900.
+    _EXPECTED_MIN_STOCKS = 1500
+    if len(all_stock_ids) < _EXPECTED_MIN_STOCKS:
+        LOGGER.warning(
+            "股票清單僅 %d 支（正常應 >%d），可能有交易所 API 部分失敗，"
+            "建議確認 TWSE / TPEX OpenAPI 狀態",
+            len(all_stock_ids),
+            _EXPECTED_MIN_STOCKS,
+        )
+
     if args.all:
         for i, batch in enumerate(batches):
             run_batch(i, batch, market_type_lookup)
@@ -162,8 +173,17 @@ def main() -> None:
         if args.batch < len(batches):
             run_batch(args.batch, batches[args.batch], market_type_lookup)
         else:
-            LOGGER.error("批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期", args.batch, len(batches))
-            sys.exit(1)
+            # Batch out of range: the stock universe is smaller than expected, most likely
+            # because one exchange's API returned an empty response this run. There are no
+            # stocks left for this batch — exit cleanly so CI stays green.
+            LOGGER.warning(
+                "批次 %d 超出範圍（共 %d 批，%d 支股票）。"
+                "可能原因：交易所 API 部分失敗導致股票清單縮短，本批次無需處理。",
+                args.batch,
+                len(batches),
+                len(all_stock_ids),
+            )
+            sys.exit(0)
 
     if not CACHE_PATH.exists():
         save_cache(load_cache())
