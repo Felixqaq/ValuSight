@@ -41,6 +41,10 @@ from src.data_fetcher import (
 LOGGER = logging.getLogger(__name__)
 CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "eps_history_cache.json"
 BATCH_SIZE = 490
+# When both TWSE (~1069) and TPEX (~891) are healthy the total is ~1960 stocks.
+# If either API fails the total drops below this threshold, signalling a transient
+# upstream outage rather than a genuine misconfiguration.
+MIN_EXPECTED_STOCKS = 1500
 
 
 def load_cache() -> dict:
@@ -161,6 +165,20 @@ def main() -> None:
     else:
         if args.batch < len(batches):
             run_batch(args.batch, batches[args.batch], market_type_lookup)
+        elif len(all_stock_ids) < MIN_EXPECTED_STOCKS:
+            # Stock count is below the expected minimum, which means at least one
+            # upstream API (TWSE or TPEX) returned an empty response.  The batch
+            # simply doesn't exist because the universe was truncated — this is a
+            # transient outage, not a code bug.  Exit cleanly so the workflow run
+            # is not marked as failed.
+            LOGGER.warning(
+                "批次 %d 超出範圍（共 %d 批，%d 支股票）。"
+                "股票數量低於預期最小值 %d，可能為上游 API 暫時失敗，跳過此批次。",
+                args.batch,
+                len(batches),
+                len(all_stock_ids),
+                MIN_EXPECTED_STOCKS,
+            )
         else:
             LOGGER.error("批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期", args.batch, len(batches))
             sys.exit(1)
