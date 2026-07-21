@@ -162,8 +162,17 @@ def main() -> None:
         if args.batch < len(batches):
             run_batch(args.batch, batches[args.batch], market_type_lookup)
         else:
-            LOGGER.error("批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期", args.batch, len(batches))
-            sys.exit(1)
+            # When external APIs return fewer stocks than usual (e.g. TWSE/TPEX downtime),
+            # the total batch count shrinks.  Exit 0 so the workflow doesn't fail on a
+            # transient infrastructure problem; a warning is sufficient.
+            LOGGER.warning(
+                "批次 %d 不存在（股票清單僅 %d 支，共 %d 批）。"
+                "可能因 TWSE/TPEX API 暫時故障導致股票數量低於預期，本次略過。",
+                args.batch,
+                len(all_stock_ids),
+                len(batches),
+            )
+            sys.exit(0)
 
     if not CACHE_PATH.exists():
         save_cache(load_cache())
