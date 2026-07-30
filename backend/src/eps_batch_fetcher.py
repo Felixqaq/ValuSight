@@ -152,6 +152,16 @@ def main() -> None:
     batches = [all_stock_ids[i : i + BATCH_SIZE] for i in range(0, len(all_stock_ids), BATCH_SIZE)]
     LOGGER.info("全市場 %d 支股票，分 %d 批", len(all_stock_ids), len(batches))
 
+    # Warn when the universe is unexpectedly small (e.g. one exchange API was down).
+    # With TWSE (~1700) + TPEX (~900) a healthy universe exceeds 1500 stocks.
+    MIN_EXPECTED_STOCKS = 1500
+    if len(all_stock_ids) < MIN_EXPECTED_STOCKS:
+        LOGGER.warning(
+            "股票數量 %d 低於預期 %d，部分交易所 API 可能暫時無法存取",
+            len(all_stock_ids),
+            MIN_EXPECTED_STOCKS,
+        )
+
     if args.all:
         for i, batch in enumerate(batches):
             run_batch(i, batch, market_type_lookup)
@@ -162,8 +172,19 @@ def main() -> None:
         if args.batch < len(batches):
             run_batch(args.batch, batches[args.batch], market_type_lookup)
         else:
-            LOGGER.error("批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期", args.batch, len(batches))
-            sys.exit(1)
+            # This batch slot is beyond the current universe size, likely because one
+            # exchange API was temporarily unavailable and returned fewer stocks than
+            # usual.  Earlier batches already covered the available data, so treat
+            # this as a no-op rather than a hard failure to avoid breaking the
+            # GitHub Actions run.
+            LOGGER.warning(
+                "批次 %d 超出範圍（共 %d 批，%d 支股票）"
+                "——可能為交易所 API 暫時中斷，本次略過此批次",
+                args.batch,
+                len(batches),
+                len(all_stock_ids),
+            )
+            sys.exit(0)
 
     if not CACHE_PATH.exists():
         save_cache(load_cache())
