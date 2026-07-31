@@ -162,8 +162,20 @@ def main() -> None:
         if args.batch < len(batches):
             run_batch(args.batch, batches[args.batch], market_type_lookup)
         else:
-            LOGGER.error("批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期", args.batch, len(batches))
-            sys.exit(1)
+            # When the stock universe is smaller than expected (e.g., one exchange API was
+            # temporarily unavailable), later batch numbers may not exist. Treat this as a
+            # graceful skip rather than a hard failure so a transient outage on one source
+            # doesn't mark the entire workflow run as failed.
+            min_expected = BATCH_SIZE * (args.batch + 1)
+            LOGGER.warning(
+                "批次 %d 不存在（全市場僅 %d 支股票，共分 %d 批；本批次需至少 %d 支）。"
+                "疑似部分資料來源（如 TWSE OpenAPI）暫時無法取得，本批次略過。",
+                args.batch,
+                len(all_stock_ids),
+                len(batches),
+                min_expected,
+            )
+            sys.exit(0)
 
     if not CACHE_PATH.exists():
         save_cache(load_cache())
