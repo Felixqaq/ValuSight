@@ -145,6 +145,14 @@ def main() -> None:
         LOGGER.error("無法取得股票清單（TWSE / TPEX API 均失敗），請確認網路連線與 API 狀態")
         sys.exit(1)
 
+    MIN_EXPECTED_STOCKS = 1500
+    if len(all_stock_ids) < MIN_EXPECTED_STOCKS:
+        LOGGER.warning(
+            "股票宇宙僅有 %d 支（預期 ≥ %d），可能有 TWSE 或 TPEX API 暫時失敗，部分批次可能跳過",
+            len(all_stock_ids),
+            MIN_EXPECTED_STOCKS,
+        )
+
     market_type_lookup = (
         universe.set_index("stock_id")["market_type"].to_dict()
         if "market_type" in universe.columns else {}
@@ -162,8 +170,12 @@ def main() -> None:
         if args.batch < len(batches):
             run_batch(args.batch, batches[args.batch], market_type_lookup)
         else:
-            LOGGER.error("批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期", args.batch, len(batches))
-            sys.exit(1)
+            LOGGER.warning(
+                "批次 %d 不存在（共 %d 批 / %d 支股票），股票宇宙因 TWSE/TPEX API 暫時失敗而縮小；本批次跳過",
+                args.batch,
+                len(batches),
+                len(all_stock_ids),
+            )
 
     if not CACHE_PATH.exists():
         save_cache(load_cache())
