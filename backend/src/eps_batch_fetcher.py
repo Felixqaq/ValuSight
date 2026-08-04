@@ -145,6 +145,16 @@ def main() -> None:
         LOGGER.error("無法取得股票清單（TWSE / TPEX API 均失敗），請確認網路連線與 API 狀態")
         sys.exit(1)
 
+    # Warn when the universe is suspiciously small — likely because one exchange's
+    # API timed out.  A typical full universe is ~1960 stocks (TWSE ~1070 + TPEX ~890).
+    EXPECTED_MIN_UNIVERSE = 1500
+    if len(all_stock_ids) < EXPECTED_MIN_UNIVERSE:
+        LOGGER.warning(
+            "股票清單僅 %d 支（預期至少 %d 支），可能因 TWSE 或 TPEX API 暫時失敗導致清單不完整",
+            len(all_stock_ids),
+            EXPECTED_MIN_UNIVERSE,
+        )
+
     market_type_lookup = (
         universe.set_index("stock_id")["market_type"].to_dict()
         if "market_type" in universe.columns else {}
@@ -162,8 +172,17 @@ def main() -> None:
         if args.batch < len(batches):
             run_batch(args.batch, batches[args.batch], market_type_lookup)
         else:
-            LOGGER.error("批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期", args.batch, len(batches))
-            sys.exit(1)
+            # Batch index is beyond available range.  This is a known-good
+            # outcome when an upstream exchange API partially fails: the
+            # reduced universe produces fewer batches than the 4 scheduled
+            # crons expect.  Treat it as a no-op (exit 0) so the workflow
+            # does not show as failed due to a transient external outage.
+            LOGGER.warning(
+                "批次 %d 不存在（共 %d 批）—— 可能因 TWSE API 超時導致股票清單不完整，本次跳過",
+                args.batch,
+                len(batches),
+            )
+            sys.exit(0)
 
     if not CACHE_PATH.exists():
         save_cache(load_cache())
