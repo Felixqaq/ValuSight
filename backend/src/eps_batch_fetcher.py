@@ -40,6 +40,7 @@ from src.data_fetcher import (
 
 LOGGER = logging.getLogger(__name__)
 CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "eps_history_cache.json"
+UNIVERSE_CACHE_PATH = Path(__file__).resolve().parent.parent / "data" / "stock_universe_cache.json"
 BATCH_SIZE = 490
 
 
@@ -54,6 +55,27 @@ def save_cache(cache: dict) -> None:
     CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(CACHE_PATH, "w", encoding="utf-8") as f:
         json.dump(cache, f, ensure_ascii=False, indent=2)
+
+
+def _save_universe_cache(universe: "pd.DataFrame") -> None:
+    UNIVERSE_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    records = universe[["stock_id", "market_type"]].to_dict(orient="records")
+    with open(UNIVERSE_CACHE_PATH, "w", encoding="utf-8") as f:
+        json.dump(records, f, ensure_ascii=False)
+
+
+def _load_universe_cache() -> tuple[list[str], dict[str, str]]:
+    if not UNIVERSE_CACHE_PATH.exists():
+        return [], {}
+    try:
+        with open(UNIVERSE_CACHE_PATH) as f:
+            records = json.load(f)
+        stock_ids = [r["stock_id"] for r in records if r.get("stock_id")]
+        market_type_lookup = {r["stock_id"]: r.get("market_type", "") for r in records if r.get("stock_id")}
+        return stock_ids, market_type_lookup
+    except Exception as exc:  # noqa: BLE001
+        LOGGER.warning("無法載入股票清單快取: %s", exc)
+        return [], {}
 
 
 def fetch_batch_eps(stock_ids: list[str], market_type_lookup: dict[str, str]) -> dict:
@@ -141,14 +163,19 @@ def main() -> None:
 
     universe = fetch_stock_universe()
     all_stock_ids = universe["stock_id"].dropna().tolist()
-    if not all_stock_ids:
-        LOGGER.error("無法取得股票清單（TWSE / TPEX API 均失敗），請確認網路連線與 API 狀態")
-        sys.exit(1)
-
-    market_type_lookup = (
-        universe.set_index("stock_id")["market_type"].to_dict()
-        if "market_type" in universe.columns else {}
-    )
+    if all_stock_ids:
+        market_type_lookup = (
+            universe.set_index("stock_id")["market_type"].to_dict()
+            if "market_type" in universe.columns else {}
+        )
+        _save_universe_cache(universe[["stock_id", "market_type"]] if "market_type" in universe.columns else universe.assign(market_type=""))
+    else:
+        LOGGER.warning("TWSE / TPEX API 均失敗，嘗試從本地快取載入股票清單")
+        all_stock_ids, market_type_lookup = _load_universe_cache()
+        if not all_stock_ids:
+            LOGGER.error("無法取得股票清單（TWSE / TPEX API 均失敗，且本地快取不存在），請確認網路連線與 API 狀態")
+            sys.exit(1)
+        LOGGER.info("使用本地快取股票清單：%d 支股票", len(all_stock_ids))
     batches = [all_stock_ids[i : i + BATCH_SIZE] for i in range(0, len(all_stock_ids), BATCH_SIZE)]
     LOGGER.info("全市場 %d 支股票，分 %d 批", len(all_stock_ids), len(batches))
 
