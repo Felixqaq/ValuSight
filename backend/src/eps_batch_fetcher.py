@@ -142,8 +142,18 @@ def main() -> None:
     universe = fetch_stock_universe()
     all_stock_ids = universe["stock_id"].dropna().tolist()
     if not all_stock_ids:
-        LOGGER.error("無法取得股票清單（TWSE / TPEX API 均失敗），請確認網路連線與 API 狀態")
-        sys.exit(1)
+        # TWSE / TPEX APIs are temporarily down — fall back to cached stock IDs so
+        # the batch can still refresh EPS data for previously known stocks.
+        cached = load_cache()
+        if cached:
+            LOGGER.warning(
+                "TWSE / TPEX API 均失敗，使用上次快取的 %d 支股票清單繼續執行",
+                len(cached),
+            )
+            all_stock_ids = sorted(cached.keys())
+        else:
+            LOGGER.error("無法取得股票清單（TWSE / TPEX API 均失敗），且無快取可用，請確認網路連線與 API 狀態")
+            sys.exit(1)
 
     market_type_lookup = (
         universe.set_index("stock_id")["market_type"].to_dict()
