@@ -152,6 +152,15 @@ def main() -> None:
     batches = [all_stock_ids[i : i + BATCH_SIZE] for i in range(0, len(all_stock_ids), BATCH_SIZE)]
     LOGGER.info("全市場 %d 支股票，分 %d 批", len(all_stock_ids), len(batches))
 
+    # Warn when the universe looks suspiciously small (likely a partial API failure).
+    MIN_EXPECTED_STOCKS = 1500
+    if len(all_stock_ids) < MIN_EXPECTED_STOCKS:
+        LOGGER.warning(
+            "股票清單僅 %d 支（預期 >= %d），可能因上游 API（如 TPEX）暫時失效導致資料不完整",
+            len(all_stock_ids),
+            MIN_EXPECTED_STOCKS,
+        )
+
     if args.all:
         for i, batch in enumerate(batches):
             run_batch(i, batch, market_type_lookup)
@@ -162,8 +171,16 @@ def main() -> None:
         if args.batch < len(batches):
             run_batch(args.batch, batches[args.batch], market_type_lookup)
         else:
-            LOGGER.error("批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期", args.batch, len(batches))
-            sys.exit(1)
+            # This batch index doesn't exist because the stock universe is smaller than
+            # usual (e.g. TPEX API was temporarily down). Skip gracefully so the workflow
+            # doesn't fail — the missing stocks will be picked up in the next daily run.
+            LOGGER.warning(
+                "批次 %d 不存在（共 %d 批，%d 支股票）；"
+                "上游 API 暫時無法存取導致股票清單不完整，此批次略過",
+                args.batch,
+                len(batches),
+                len(all_stock_ids),
+            )
 
     if not CACHE_PATH.exists():
         save_cache(load_cache())
