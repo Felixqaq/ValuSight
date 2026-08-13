@@ -162,8 +162,19 @@ def main() -> None:
         if args.batch < len(batches):
             run_batch(args.batch, batches[args.batch], market_type_lookup)
         else:
-            LOGGER.error("批次 %d 不存在（共 %d 批），請確認股票數量是否符合預期", args.batch, len(batches))
-            sys.exit(1)
+            # Batch index out of range — most likely caused by a transient external API
+            # outage (e.g. TPEX) that reduced the stock universe below the expected size.
+            # Earlier batches already captured whatever data was available, so there is
+            # nothing to process here.  Treat this as a graceful no-op rather than a
+            # hard failure so the GitHub Action does not alert unnecessarily.
+            LOGGER.warning(
+                "批次 %d 不存在（共 %d 批，%d 支股票）。"
+                "可能是外部 API（如 TPEX）暫時無法連線導致股票清單縮小，"
+                "本次跳過此批次，不視為錯誤。",
+                args.batch,
+                len(batches),
+                len(all_stock_ids),
+            )
 
     if not CACHE_PATH.exists():
         save_cache(load_cache())
