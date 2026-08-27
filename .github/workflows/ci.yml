@@ -106,6 +106,28 @@ jobs:
             echo "Preserved latest deployed data from ${data_url}"
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Use latest deployed social snapshot
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        env:
+          PAGES_BASE_PATH: ${{ steps.base_path.outputs.value }}
+        run: |
+          set -uo pipefail
+
+          social_url="https://${GITHUB_REPOSITORY_OWNER}.github.io${PAGES_BASE_PATH}/social.json"
+          temp_file="$(mktemp)"
+
+          echo "Downloading latest deployed social snapshot from ${social_url}"
+          if curl --fail --location --silent --show-error --retry 3 --retry-delay 5 \
+            "${social_url}" \
+            --output "${temp_file}" \
+            && node -e "JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8'))" "${temp_file}"; then
+            mv "${temp_file}" public/social.json
+            echo "Preserved social snapshot from ${social_url}" >> "$GITHUB_STEP_SUMMARY"
+          else
+            # The social snapshot is optional; the page renders an empty state without it.
+            echo "No deployed social snapshot yet; building without one." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Build frontend
         env:
           GITHUB_PAGES: "true"

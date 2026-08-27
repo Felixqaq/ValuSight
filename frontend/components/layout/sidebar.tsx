@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
   Download,
+  Flame,
   LayoutDashboard,
   Settings,
 } from "lucide-react"
@@ -15,6 +16,11 @@ const primaryNavigationItems = [
     href: "/",
     label: "市場總覽",
     icon: LayoutDashboard,
+  },
+  {
+    href: "/social",
+    label: "社群熱度",
+    icon: Flame,
   },
 ]
 

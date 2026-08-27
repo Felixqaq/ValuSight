@@ -1,0 +1,430 @@
+{
+  "version": "2026-08",
+  "note": "Curated product -> company mapping used to turn community chatter into investable tickers. Keywords are matched case-insensitively; ASCII keywords require token boundaries, CJK keywords match as substrings.",
+  "products": [
+    {
+      "id": "nvidia-geforce",
+      "product": "NVIDIA GeForce RTX",
+      "category": "消費級 GPU",
+      "company": "NVIDIA Corporation",
+      "ticker": "NVDA",
+      "exchange": "NASDAQ",
+      "keywords": ["rtx 5090", "rtx 5080", "rtx 5070", "rtx 4090", "geforce", "dlss", "nvidia gpu"],
+      "tw_supply_chain": [
+        { "stock_id": "2330", "name": "台積電", "role": "先進製程代工" },
+        { "stock_id": "2357", "name": "華碩", "role": "顯示卡品牌" },
+        { "stock_id": "2377", "name": "微星", "role": "顯示卡品牌" }
+      ]
+    },
+    {
+      "id": "nvidia-datacenter",
+      "product": "NVIDIA 資料中心 GPU（Blackwell / H100）",
+      "category": "AI 加速運算",
+      "company": "NVIDIA Corporation",
+      "ticker": "NVDA",
+      "exchange": "NASDAQ",
+      "keywords": ["blackwell", "gb200", "h100", "h200", "b200", "cuda", "nvlink", "dgx"],
+      "tw_supply_chain": [
+        { "stock_id": "2330", "name": "台積電", "role": "先進製程代工" },
+        { "stock_id": "2317", "name": "鴻海", "role": "AI 伺服器組裝" },
+        { "stock_id": "3231", "name": "緯創", "role": "AI 伺服器組裝" }
+      ]
+    },
+    {
+      "id": "openai-chatgpt",
+      "product": "ChatGPT",
+      "category": "生成式 AI 助理",
+      "company": "OpenAI",
+      "ticker": null,
+      "exchange": null,
+      "keywords": ["chatgpt", "gpt-5", "gpt-4o", "openai", "sora", "codex cli"],
+      "tw_supply_chain": []
+    },
+    {
+      "id": "anthropic-claude",
+      "product": "Claude",
+      "category": "生成式 AI 助理",
+      "company": "Anthropic",
+      "ticker": null,
+      "exchange": null,
+      "keywords": ["claude code", "claude opus", "claude sonnet", "anthropic"],
+      "tw_supply_chain": []
+    },
+    {
+      "id": "google-gemini",
+      "product": "Gemini",
+      "category": "生成式 AI 助理",
+      "company": "Alphabet Inc.",
+      "ticker": "GOOGL",
+      "exchange": "NASDAQ",
+      "keywords": ["gemini", "google ai studio", "veo 3", "nano banana"],
+      "tw_supply_chain": [{ "stock_id": "2330", "name": "台積電", "role": "TPU 代工" }]
+    },
+    {
+      "id": "google-pixel",
+      "product": "Google Pixel",
+      "category": "智慧型手機",
+      "company": "Alphabet Inc.",
+      "ticker": "GOOGL",
+      "exchange": "NASDAQ",
+      "keywords": ["pixel 10", "pixel 9", "pixel fold", "tensor g5"],
+      "tw_supply_chain": [{ "stock_id": "2330", "name": "台積電", "role": "Tensor 晶片代工" }]
+    },
+    {
+      "id": "microsoft-copilot",
+      "product": "Microsoft Copilot",
+      "category": "企業 AI 生產力",
+      "company": "Microsoft Corporation",
+      "ticker": "MSFT",
+      "exchange": "NASDAQ",
+      "keywords": ["copilot", "github copilot", "m365 copilot", "azure openai"],
+      "tw_supply_chain": []
+    },
+    {
+      "id": "meta-llama",
+      "product": "Llama 開源模型",
+      "category": "開源大型語言模型",
+      "company": "Meta Platforms, Inc.",
+      "ticker": "META",
+      "exchange": "NASDAQ",
+      "keywords": ["llama 3", "llama 4", "llama.cpp", "meta ai"],
+      "tw_supply_chain": []
+    },
+    {
+      "id": "meta-rayban",
+      "product": "Ray-Ban Meta 智慧眼鏡",
+      "category": "智慧穿戴",
+      "company": "Meta Platforms, Inc.",
+      "ticker": "META",
+      "exchange": "NASDAQ",
+      "keywords": ["ray-ban meta", "meta glasses", "orion glasses", "quest 3"],
+      "tw_supply_chain": [{ "stock_id": "2317", "name": "鴻海", "role": "頭戴裝置代工" }]
+    },
+    {
+      "id": "apple-iphone",
+      "product": "iPhone",
+      "category": "智慧型手機",
+      "company": "Apple Inc.",
+      "ticker": "AAPL",
+      "exchange": "NASDAQ",
+      "keywords": ["iphone", "apple intelligence", "ios 26"],
+      "tw_supply_chain": [
+        { "stock_id": "2330", "name": "台積電", "role": "A 系列晶片代工" },
+        { "stock_id": "2317", "name": "鴻海", "role": "整機組裝" },
+        { "stock_id": "3008", "name": "大立光", "role": "光學鏡頭" }
+      ]
+    },
+    {
+      "id": "apple-mac",
+      "product": "Mac / Apple Silicon",
+      "category": "個人電腦",
+      "company": "Apple Inc.",
+      "ticker": "AAPL",
+      "exchange": "NASDAQ",
+      "keywords": ["macbook", "mac mini", "mac studio", "m4 max", "m5 pro", "apple silicon"],
+      "tw_supply_chain": [{ "stock_id": "2330", "name": "台積電", "role": "M 系列晶片代工" }]
+    },
+    {
+      "id": "apple-wearables",
+      "product": "AirPods / Apple Watch / Vision Pro",
+      "category": "智慧穿戴",
+      "company": "Apple Inc.",
+      "ticker": "AAPL",
+      "exchange": "NASDAQ",
+      "keywords": ["airpods", "apple watch", "vision pro", "airpods pro"],
+      "tw_supply_chain": [{ "stock_id": "3008", "name": "大立光", "role": "光學元件" }]
+    },
+    {
+      "id": "amd-ryzen",
+      "product": "AMD Ryzen / Radeon",
+      "category": "處理器與 GPU",
+      "company": "Advanced Micro Devices, Inc.",
+      "ticker": "AMD",
+      "exchange": "NASDAQ",
+      "keywords": ["ryzen", "radeon", "x3d", "threadripper", "mi300", "mi350", "rocm"],
+      "tw_supply_chain": [
+        { "stock_id": "2330", "name": "台積電", "role": "晶片代工" },
+        { "stock_id": "2376", "name": "技嘉", "role": "主機板 / 伺服器" }
+      ]
+    },
+    {
+      "id": "intel-core",
+      "product": "Intel Core Ultra / Arc",
+      "category": "處理器與 GPU",
+      "company": "Intel Corporation",
+      "ticker": "INTC",
+      "exchange": "NASDAQ",
+      "keywords": ["core ultra", "intel arc", "arrow lake", "panther lake", "lunar lake"],
+      "tw_supply_chain": [{ "stock_id": "2357", "name": "華碩", "role": "主機板 / 筆電" }]
+    },
+    {
+      "id": "tsmc-foundry",
+      "product": "台積電先進製程（N3 / N2）",
+      "category": "晶圓代工",
+      "company": "台灣積體電路製造股份有限公司",
+      "ticker": "2330.TW",
+      "exchange": "TWSE",
+      "keywords": ["tsmc", "台積電", "n2 process", "2nm", "3nm", "cowos"],
+      "tw_supply_chain": [
+        { "stock_id": "2330", "name": "台積電", "role": "本尊" },
+        { "stock_id": "3711", "name": "日月光投控", "role": "封測" }
+      ]
+    },
+    {
+      "id": "asus-rog",
+      "product": "ASUS ROG 電競裝置",
+      "category": "電競硬體",
+      "company": "華碩電腦股份有限公司",
+      "ticker": "2357.TW",
+      "exchange": "TWSE",
+      "keywords": ["rog ally", "rog strix", "zenbook", "華碩", "asus rog"],
+      "tw_supply_chain": [{ "stock_id": "2357", "name": "華碩", "role": "本尊" }]
+    },
+    {
+      "id": "acer-notebook",
+      "product": "Acer 筆電 / 電競",
+      "category": "個人電腦",
+      "company": "宏碁股份有限公司",
+      "ticker": "2353.TW",
+      "exchange": "TWSE",
+      "keywords": ["acer", "predator helios", "宏碁", "swift go"],
+      "tw_supply_chain": [{ "stock_id": "2353", "name": "宏碁", "role": "本尊" }]
+    },
+    {
+      "id": "samsung-galaxy",
+      "product": "Samsung Galaxy",
+      "category": "智慧型手機",
+      "company": "Samsung Electronics Co., Ltd.",
+      "ticker": "005930.KS",
+      "exchange": "KRX",
+      "keywords": ["galaxy s25", "galaxy s26", "galaxy z fold", "galaxy z flip", "one ui"],
+      "tw_supply_chain": [{ "stock_id": "3008", "name": "大立光", "role": "光學鏡頭" }]
+    },
+    {
+      "id": "sony-playstation",
+      "product": "PlayStation 5 / PS Portal",
+      "category": "遊戲主機",
+      "company": "Sony Group Corporation",
+      "ticker": "6758.T",
+      "exchange": "TSE",
+      "keywords": ["ps5", "playstation", "ps portal", "dualsense"],
+      "tw_supply_chain": [{ "stock_id": "2317", "name": "鴻海", "role": "主機組裝" }]
+    },
+    {
+      "id": "nintendo-switch",
+      "product": "Nintendo Switch 2",
+      "category": "遊戲主機",
+      "company": "Nintendo Co., Ltd.",
+      "ticker": "7974.T",
+      "exchange": "TSE",
+      "keywords": ["switch 2", "nintendo switch", "joy-con", "任天堂"],
+      "tw_supply_chain": []
+    },
+    {
+      "id": "valve-steam",
+      "product": "Steam Deck / SteamOS",
+      "category": "掌上型遊戲機",
+      "company": "Valve Corporation",
+      "ticker": null,
+      "exchange": null,
+      "keywords": ["steam deck", "steamos", "proton ge"],
+      "tw_supply_chain": [{ "stock_id": "2357", "name": "華碩", "role": "同級競品供應鏈" }]
+    },
+    {
+      "id": "tesla-ev",
+      "product": "Tesla 電動車 / FSD",
+      "category": "電動車",
+      "company": "Tesla, Inc.",
+      "ticker": "TSLA",
+      "exchange": "NASDAQ",
+      "keywords": ["model 3", "model y", "cybertruck", "fsd beta", "tesla fsd", "特斯拉"],
+      "tw_supply_chain": [
+        { "stock_id": "2317", "name": "鴻海", "role": "電動車代工 / 零組件" },
+        { "stock_id": "2308", "name": "台達電", "role": "車用電源" }
+      ]
+    },
+    {
+      "id": "byd-ev",
+      "product": "BYD 電動車",
+      "category": "電動車",
+      "company": "BYD Company Limited",
+      "ticker": "1211.HK",
+      "exchange": "HKEX",
+      "keywords": ["byd atto", "byd seal", "比亞迪", "byd dolphin"],
+      "tw_supply_chain": []
+    },
+    {
+      "id": "anker-charging",
+      "product": "Anker 充電 / 儲能",
+      "category": "消費電子配件",
+      "company": "Anker Innovations",
+      "ticker": "300866.SZ",
+      "exchange": "SZSE",
+      "keywords": ["anker", "soundcore", "eufy", "anker solix"],
+      "tw_supply_chain": []
+    },
+    {
+      "id": "dji-drone",
+      "product": "DJI 空拍機 / Osmo",
+      "category": "影像裝置",
+      "company": "DJI (大疆創新)",
+      "ticker": null,
+      "exchange": null,
+      "keywords": ["dji mini", "osmo pocket", "dji air", "空拍機"],
+      "tw_supply_chain": []
+    },
+    {
+      "id": "garmin-wearable",
+      "product": "Garmin 運動手錶",
+      "category": "智慧穿戴",
+      "company": "Garmin Ltd.",
+      "ticker": "GRMN",
+      "exchange": "NYSE",
+      "keywords": ["garmin", "fenix 8", "forerunner", "instinct 3"],
+      "tw_supply_chain": [{ "stock_id": "2308", "name": "台達電", "role": "電源零組件" }]
+    },
+    {
+      "id": "spotify-audio",
+      "product": "Spotify",
+      "category": "訂閱串流",
+      "company": "Spotify Technology S.A.",
+      "ticker": "SPOT",
+      "exchange": "NYSE",
+      "keywords": ["spotify", "spotify wrapped"],
+      "tw_supply_chain": []
+    },
+    {
+      "id": "netflix-streaming",
+      "product": "Netflix",
+      "category": "訂閱串流",
+      "company": "Netflix, Inc.",
+      "ticker": "NFLX",
+      "exchange": "NASDAQ",
+      "keywords": ["netflix"],
+      "tw_supply_chain": []
+    },
+    {
+      "id": "duolingo-app",
+      "product": "Duolingo",
+      "category": "訂閱應用",
+      "company": "Duolingo, Inc.",
+      "ticker": "DUOL",
+      "exchange": "NASDAQ",
+      "keywords": ["duolingo"],
+      "tw_supply_chain": []
+    },
+    {
+      "id": "cloudflare-dev",
+      "product": "Cloudflare Workers / Tunnel",
+      "category": "開發者基礎建設",
+      "company": "Cloudflare, Inc.",
+      "ticker": "NET",
+      "exchange": "NYSE",
+      "keywords": ["cloudflare workers", "cloudflare tunnel", "cloudflare r2", "wrangler"],
+      "tw_supply_chain": []
+    },
+    {
+      "id": "mongodb-db",
+      "product": "MongoDB Atlas",
+      "category": "開發者基礎建設",
+      "company": "MongoDB, Inc.",
+      "ticker": "MDB",
+      "exchange": "NASDAQ",
+      "keywords": ["mongodb", "mongo atlas"],
+      "tw_supply_chain": []
+    },
+    {
+      "id": "datadog-observability",
+      "product": "Datadog",
+      "category": "開發者基礎建設",
+      "company": "Datadog, Inc.",
+      "ticker": "DDOG",
+      "exchange": "NASDAQ",
+      "keywords": ["datadog"],
+      "tw_supply_chain": []
+    },
+    {
+      "id": "notion-workspace",
+      "product": "Notion",
+      "category": "生產力工具",
+      "company": "Notion Labs, Inc.",
+      "ticker": null,
+      "exchange": null,
+      "keywords": ["notion ai", "notion database", "notion workspace"],
+      "tw_supply_chain": []
+    },
+    {
+      "id": "cursor-editor",
+      "product": "Cursor 編輯器",
+      "category": "AI 開發工具",
+      "company": "Anysphere",
+      "ticker": null,
+      "exchange": null,
+      "keywords": ["cursor ide", "cursor editor", "cursor composer"],
+      "tw_supply_chain": []
+    },
+    {
+      "id": "figma-design",
+      "product": "Figma",
+      "category": "設計工具",
+      "company": "Figma, Inc.",
+      "ticker": "FIG",
+      "exchange": "NYSE",
+      "keywords": ["figma", "figjam"],
+      "tw_supply_chain": []
+    },
+    {
+      "id": "broadcom-networking",
+      "product": "Broadcom Tomahawk / VMware",
+      "category": "網通與企業軟體",
+      "company": "Broadcom Inc.",
+      "ticker": "AVGO",
+      "exchange": "NASDAQ",
+      "keywords": ["tomahawk 6", "broadcom", "vmware esxi", "vcf 9"],
+      "tw_supply_chain": [
+        { "stock_id": "2330", "name": "台積電", "role": "ASIC 代工" },
+        { "stock_id": "2345", "name": "智邦", "role": "交換器製造" }
+      ]
+    },
+    {
+      "id": "asml-litho",
+      "product": "ASML EUV 曝光機",
+      "category": "半導體設備",
+      "company": "ASML Holding N.V.",
+      "ticker": "ASML",
+      "exchange": "NASDAQ",
+      "keywords": ["asml", "euv", "high-na"],
+      "tw_supply_chain": [{ "stock_id": "2330", "name": "台積電", "role": "主要客戶" }]
+    },
+    {
+      "id": "arm-ip",
+      "product": "Arm 架構授權",
+      "category": "半導體 IP",
+      "company": "Arm Holdings plc",
+      "ticker": "ARM",
+      "exchange": "NASDAQ",
+      "keywords": ["arm cortex", "armv9", "arm neoverse"],
+      "tw_supply_chain": [{ "stock_id": "3443", "name": "創意", "role": "ASIC 設計服務" }]
+    },
+    {
+      "id": "mediatek-dimensity",
+      "product": "聯發科天璣晶片",
+      "category": "行動晶片",
+      "company": "聯發科技股份有限公司",
+      "ticker": "2454.TW",
+      "exchange": "TWSE",
+      "keywords": ["dimensity", "天璣", "mediatek", "聯發科"],
+      "tw_supply_chain": [{ "stock_id": "2454", "name": "聯發科", "role": "本尊" }]
+    },
+    {
+      "id": "qualcomm-snapdragon",
+      "product": "Qualcomm Snapdragon",
+      "category": "行動晶片",
+      "company": "QUALCOMM Incorporated",
+      "ticker": "QCOM",
+      "exchange": "NASDAQ",
+      "keywords": ["snapdragon", "snapdragon x elite", "oryon"],
+      "tw_supply_chain": [{ "stock_id": "2330", "name": "台積電", "role": "晶片代工" }]
+    }
+  ]
+}

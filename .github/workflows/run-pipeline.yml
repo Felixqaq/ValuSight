@@ -11,6 +11,7 @@ on:
           - full_market
           - full_market_with_detail
           - single_stock_detail
+          - social_trends
       stock_id:
         description: "Stock id for featured detail or single-stock detail, e.g. 2330"
         required: false
@@ -53,6 +54,10 @@ jobs:
 
               OUTPUT_PATH="output/full-market-with-detail-${TARGET_STOCK_ID}.json"
               uv run python -m src.main --featured-stock-id "$TARGET_STOCK_ID" --output "$OUTPUT_PATH"
+              ;;
+            social_trends)
+              OUTPUT_PATH="output/social.json"
+              uv run python -m src.social_main --output "$OUTPUT_PATH"
               ;;
             single_stock_detail)
               if [ -z "$TARGET_STOCK_ID" ]; then

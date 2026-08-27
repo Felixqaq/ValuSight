@@ -32,6 +32,29 @@ Python data pipeline for ValuSight.
   - sector `17` fallback for missing financial fields
   - optional detailed statements and monthly revenue for a single featured stock
 
+## Social trend pipeline
+
+A second, independent pipeline (`src.social_main`) answers "what is the community using
+right now, and is the company behind it worth buying?".  Full design notes live in
+[`../docs/SOCIAL_TRENDS.md`](../docs/SOCIAL_TRENDS.md).
+
+- sources:
+  - Hacker News (Algolia search API), Reddit public listings, PTT board indexes
+  - discussion boards only; links to news domains and press-style titles are dropped
+    before scoring, and the excluded count is reported in the snapshot meta
+- product mapping:
+  - `data/product_catalog.json` maps product keywords to company, ticker and TW supply chain
+- scoring:
+  - buzz score blends recent mentions, engagement, momentum (recent vs baseline window)
+    and how many distinct communities are talking
+  - `is_breakout` marks products whose discussion rate at least doubled
+- company verdict:
+  - `yfinance` fundamentals scored on valuation, cash flow, growth, quality and price position
+  - unlisted issuers return "未上市，無法直接買進"; thin data returns "資料不足，暫不評價"
+- output:
+  - `output/social.json`, with TW supply-chain names flagged when they also pass the
+    value screener in `output/data.json`
+
 ## Common commands
 
 Run the default export:
@@ -51,6 +74,13 @@ Generate a financial-sector smoke snapshot:
 
 ```bash
 uv run python -m src.main --stock-id 2882 --featured-stock-id 2882 --output output/pilot-2882.json
+```
+
+Collect community product trends and grade the companies behind them:
+
+```bash
+uv run python -m src.social_main                   # output/social.json
+uv run python -m src.social_main --skip-valuation  # buzz only, no fundamentals calls
 ```
 
 ## Verification

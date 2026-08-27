@@ -69,8 +69,35 @@ jobs:
             uv run python -m src.main
           fi
 
+      - name: Generate nightly social snapshot
+        working-directory: backend
+        continue-on-error: true
+        run: uv run python -m src.social_main
+
       - name: Sync backend snapshot into frontend
         run: cp backend/output/data.json frontend/public/data.json
+
+      - name: Sync social snapshot into frontend
+        env:
+          PAGES_BASE_PATH: ${{ steps.base_path.outputs.value }}
+        run: |
+          set -uo pipefail
+
+          if [ -f backend/output/social.json ]; then
+            cp backend/output/social.json frontend/public/social.json
+            exit 0
+          fi
+
+          # Collection failed (rate limit, outage): keep the previously deployed
+          # snapshot instead of shipping an empty social page.
+          social_url="https://${GITHUB_REPOSITORY_OWNER}.github.io${PAGES_BASE_PATH}/social.json"
+          if curl --fail --location --silent --show-error --retry 3 --retry-delay 5 \
+            "${social_url}" --output frontend/public/social.json; then
+            echo "Reused previously deployed social snapshot from ${social_url}"
+          else
+            rm -f frontend/public/social.json
+            echo "No social snapshot available; the social page renders its empty state."
+          fi
 
       - name: Install frontend dependencies
         working-directory: frontend
