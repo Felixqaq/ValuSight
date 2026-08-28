@@ -4,6 +4,8 @@ import pandas as pd
 import pytest
 
 from src.data_fetcher import (
+    FinMindRateLimitError,
+    _fetch_finmind_dataset,
     _limit_frame_to_latest_dates,
     _retry_call,
     fetch_financials,
@@ -27,6 +29,45 @@ def test_retry_call_retries_until_success(monkeypatch) -> None:
 
     assert result == "ok"
     assert attempts["count"] == 3
+
+
+def test_retry_call_does_not_retry_finmind_rate_limit(monkeypatch) -> None:
+    attempts = {"count": 0}
+    monkeypatch.setattr("src.data_fetcher.time.sleep", lambda _: None)
+
+    def rate_limited_operation() -> str:
+        attempts["count"] += 1
+        raise FinMindRateLimitError("quota exhausted")
+
+    with pytest.raises(FinMindRateLimitError):
+        _retry_call(rate_limited_operation, operation_name="finmind")
+
+    assert attempts["count"] == 1
+
+
+def test_fetch_finmind_dataset_raises_rate_limit_error_on_non_200_status(monkeypatch) -> None:
+    class _FakeResponse:
+        def raise_for_status(self) -> None:
+            return None
+
+        def json(self) -> dict:
+            return {
+                "msg": "Data cannot be downloaded, threshold of API request time reached.",
+                "status": 402,
+                "data": [],
+            }
+
+    class _FakeSession:
+        def get(self, *args, **kwargs) -> _FakeResponse:
+            return _FakeResponse()
+
+    with pytest.raises(FinMindRateLimitError):
+        _fetch_finmind_dataset(
+            "TaiwanStockFinancialStatements",
+            data_id="2330",
+            start_date="2020-01-01",
+            session=_FakeSession(),
+        )
 
 
 def test_fetch_stock_universe_merges_official_sources_and_filters_non_common_stocks(

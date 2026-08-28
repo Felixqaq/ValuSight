@@ -25,12 +25,14 @@ import time
 from pathlib import Path
 
 import pandas as pd
+import requests
 from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 from src.data_fetcher import (
     DEFAULT_FINANCIAL_HISTORY_YEARS,
+    FinMindRateLimitError,
     _build_eps_history_slots,
     _fetch_finmind_eps_history_frame,
     _fetch_yfinance_eps_history_frame,
@@ -60,6 +62,8 @@ def fetch_batch_eps(stock_ids: list[str], market_type_lookup: dict[str, str]) ->
     all_frames: list[pd.DataFrame] = []
     yf_count = 0
     finmind_count = 0
+    finmind_session = requests.Session()
+    finmind_rate_limited = False
 
     for stock_id in stock_ids:
         try:
@@ -68,8 +72,19 @@ def fetch_batch_eps(stock_ids: list[str], market_type_lookup: dict[str, str]) ->
             if not hist.empty:
                 all_frames.append(hist)
                 yf_count += 1
+            elif finmind_rate_limited:
+                LOGGER.debug("%s: 無資料（yfinance 無回應，FinMind 已達速率限制暫停使用）", stock_id)
             else:
-                finmind_hist = _fetch_finmind_eps_history_frame(stock_id)
+                try:
+                    finmind_hist = _fetch_finmind_eps_history_frame(
+                        stock_id, session=finmind_session
+                    )
+                except FinMindRateLimitError as exc:
+                    finmind_rate_limited = True
+                    LOGGER.error(
+                        "FinMind API 已達速率限制，批次剩餘股票將跳過 FinMind fallback：%s", exc
+                    )
+                    continue
                 if not finmind_hist.empty:
                     all_frames.append(finmind_hist)
                     finmind_count += 1
@@ -79,11 +94,12 @@ def fetch_batch_eps(stock_ids: list[str], market_type_lookup: dict[str, str]) ->
             LOGGER.warning("EPS history failed for %s: %s", stock_id, exc)
 
     LOGGER.info(
-        "EPS 資料收集完成：yfinance %d + FinMind fallback %d = 共 %d / %d 支有資料",
+        "EPS 資料收集完成：yfinance %d + FinMind fallback %d = 共 %d / %d 支有資料%s",
         yf_count,
         finmind_count,
         len(all_frames),
         len(stock_ids),
+        "（FinMind 速率限制中斷）" if finmind_rate_limited else "",
     )
 
     if not all_frames:

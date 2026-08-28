@@ -16,6 +16,16 @@ import yfinance as yf
 
 LOGGER = logging.getLogger(__name__)
 
+
+class FinMindRateLimitError(RuntimeError):
+    """Raised when FinMind reports its API request quota has been exhausted.
+
+    Retrying immediately never helps (the quota resets on FinMind's side, not
+    in the next few seconds), so callers should stop calling FinMind rather
+    than burn through _retry_call's attempts for every remaining stock.
+    """
+
+
 TWSE_OPENAPI_URL = "https://openapi.twse.com.tw/v1"
 TPEX_OPENAPI_URL = "https://www.tpex.org.tw/openapi/v1"
 FINMIND_API_URL = "https://api.finmindtrade.com/api/v4/data"
@@ -164,6 +174,10 @@ def _retry_call(
     for attempt, delay in enumerate(retry_delays, start=1):
         try:
             return operation()
+        except FinMindRateLimitError:
+            # A quota exhaustion won't clear within the next few seconds —
+            # retrying just delays the inevitable failure for every caller.
+            raise
         except Exception as exc:  # noqa: BLE001
             last_error = exc
             if attempt == len(retry_delays):
@@ -348,6 +362,11 @@ def _fetch_finmind_dataset(
         )
         response.raise_for_status()
         payload = response.json()
+        if isinstance(payload, dict) and payload.get("status") not in (200, None):
+            raise FinMindRateLimitError(
+                f"FinMind API request limit reached for {dataset} "
+                f"(status={payload.get('status')}): {payload.get('msg')}"
+            )
         data = payload.get("data")
         if not isinstance(data, list):
             raise RuntimeError(
@@ -1217,6 +1236,8 @@ def _fetch_finmind_eps_history_frame(
             start_date=start_date,
             session=request_session,
         )
+    except FinMindRateLimitError:
+        raise
     except Exception as exc:  # noqa: BLE001
         LOGGER.warning("FinMind EPS history unavailable for %s: %s", normalized_stock_id, exc)
         return pd.DataFrame()
