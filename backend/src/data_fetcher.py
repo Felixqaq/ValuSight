@@ -686,8 +686,12 @@ def _fetch_yfinance_eps_history_frame(
     market_type: str | None = None,
 ) -> pd.DataFrame:
     ticker_symbol = _build_yfinance_ticker(stock_id, market_type)
+
+    def _fetch_income():
+        return yf.Ticker(ticker_symbol).income_stmt
+
     try:
-        income = yf.Ticker(ticker_symbol).income_stmt  # annual, columns = dates newest first
+        income = _retry_call(_fetch_income, operation_name=f"yfinance income_stmt for {ticker_symbol}")
     except Exception as exc:  # noqa: BLE001
         LOGGER.warning("yfinance income_stmt failed for %s: %s", ticker_symbol, exc)
         return pd.DataFrame()
@@ -728,11 +732,13 @@ def _fetch_yfinance_financial_snapshot(
     market_type: str | None = None,
 ) -> pd.DataFrame:
     ticker_symbol = _build_yfinance_ticker(stock_id, market_type)
-    try:
+
+    def _fetch_financials():
         t = yf.Ticker(ticker_symbol)
-        income = t.income_stmt
-        balance = t.balance_sheet
-        cashflow = t.cash_flow
+        return t.income_stmt, t.balance_sheet, t.cash_flow
+
+    try:
+        income, balance, cashflow = _retry_call(_fetch_financials, operation_name=f"yfinance financials for {ticker_symbol}")
     except Exception as exc:  # noqa: BLE001
         LOGGER.debug("yfinance financials unavailable for %s: %s", ticker_symbol, exc)
         return _empty_financial_snapshot_frame()
@@ -746,11 +752,13 @@ def _fetch_yfinance_pilot_financial_detail(
     market_type: str | None = None,
 ) -> pd.DataFrame:
     ticker_symbol = _build_yfinance_ticker(stock_id, market_type)
-    try:
+
+    def _fetch_financials():
         t = yf.Ticker(ticker_symbol)
-        income = t.income_stmt
-        balance = t.balance_sheet
-        cashflow = t.cash_flow
+        return t.income_stmt, t.balance_sheet, t.cash_flow
+
+    try:
+        income, balance, cashflow = _retry_call(_fetch_financials, operation_name=f"yfinance pilot financials for {ticker_symbol}")
     except Exception as exc:  # noqa: BLE001
         LOGGER.warning("yfinance pilot financials unavailable for %s: %s", ticker_symbol, exc)
         return _empty_financial_snapshot_frame(include_detail_columns=True)
