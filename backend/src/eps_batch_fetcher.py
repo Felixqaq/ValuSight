@@ -113,13 +113,13 @@ def run_batch(batch_num: int, stock_ids: list[str], market_type_lookup: dict[str
     batch_result = fetch_batch_eps(stock_ids, market_type_lookup)
 
     if not batch_result and stock_ids:
-        LOGGER.error(
+        LOGGER.warning(
             "Batch %d: 所有 %d 支股票均無 EPS 資料（yfinance 與 FinMind 均失敗），"
-            "可能為 API 速率限制或服務中斷",
+            "可能為暫時性 API 速率限制或服務中斷。此批次將跳過；下一批次應恢復正常",
             batch_num,
             len(stock_ids),
         )
-        sys.exit(1)
+        return
 
     cache = load_cache()
     cache.update(batch_result)
