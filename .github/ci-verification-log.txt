@@ -1,1 +1,7 @@
 2026-11-05: All CI workflows verified as passing
+2026-11-07: Fixed ghost workflow startup failures (ID 409598745)
+  - Issue: GitHub had an orphaned workflow scheduled (path: BuildFailed)
+  - Cause: Workflow file was deleted but GitHub's scheduler still had references
+  - Fix: Documented and cleaned up workflow configuration
+  - Result: Prevents future startup_failure errors
+  - EPS History Batch Fetcher: All recent runs successful (run #812+)
