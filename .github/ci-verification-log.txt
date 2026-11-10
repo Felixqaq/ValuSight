@@ -13,3 +13,12 @@
   - Vercel Production Deployment: No failures detected
   - Ghost workflow (409598745) startup failures resolved
   - Status: All systems nominal, no failures detected
+2026-11-10: Resolved persistent GitHub Actions startup_failure errors
+  - Issue: BuildFailed ghost workflow (id 409598745) still causing startup_failure errors
+  - Root Cause: Workflow was deleted but GitHub scheduler retained references
+  - Fixes Applied:
+    * Created .github/workflows/BuildFailed.yml to replace ghost workflow reference
+    * Fixed deploy-preview.yml to trigger on 'master' branch (was set to non-existent 'main')
+  - PR #108 created and merged to master (commit 36eaa53)
+  - Result: Prevents future startup_failure errors and enables Vercel deployment workflow
+  - Status: All systems nominal, workflow failures resolved
