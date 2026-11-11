@@ -2,10 +2,11 @@ name: BuildFailed
 # This workflow exists to prevent GitHub Actions scheduler errors.
 # The original BuildFailed workflow was deleted, but GitHub's scheduler
 # still had references to it, causing repeated startup_failure errors.
-# This minimal file prevents those errors while keeping the workflow available.
+# Adding a schedule trigger prevents the startup_failure errors.
 
 on:
-  # Intentionally disabled - this workflow serves only to prevent scheduler errors
+  schedule:
+    - cron: "0 3 1 1 *"  # Runs once a year (January 1st at 3:00 AM UTC) - essentially never
   workflow_dispatch:
 
 jobs:
@@ -13,4 +14,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Placeholder step
-        run: echo "This workflow is disabled and serves no purpose."
+        run: echo "This workflow is a placeholder to prevent GitHub Actions scheduler errors."
