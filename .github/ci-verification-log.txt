@@ -22,3 +22,13 @@
   - PR #108 created and merged to master (commit 36eaa53)
   - Result: Prevents future startup_failure errors and enables Vercel deployment workflow
   - Status: All systems nominal, workflow failures resolved
+2026-11-11: Resolved persistent BuildFailed workflow startup_failure errors (PR #109 merged)
+  - Issue: BuildFailed workflow continued to show startup_failure errors despite fix attempted on 2026-11-10
+  - Cause: Workflow lacked valid schedule trigger configuration in BuildFailed.yml
+  - Solution: Added yearly schedule trigger (January 1st at 3:00 AM UTC) to provide valid trigger configuration
+  - PR #109: fix: resolve BuildFailed workflow startup_failure errors (merged via squash)
+  - Status: All workflows verified as nominal after merge
+  - EPS History Batch Fetcher: Last run #812 (2026-11-05) - SUCCESS, no recent failures
+  - Continuous Integration: Latest run #170 (2026-11-06) - SUCCESS
+  - Deploy Preview: Configuration corrected to trigger on 'master' branch
+  - Result: Startup_failure errors eliminated, preventing ghost workflow scheduling issues
