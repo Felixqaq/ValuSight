@@ -10,10 +10,10 @@ Usage:
   python -m src.eps_batch_fetcher --all       # run all 4 batches with 1hr sleep between
 
 GitHub Actions cron (UTC+8 → UTC):
-  0 16 * * *  batch 0  (00:00 Taipei)
-  0 17 * * *  batch 1  (01:00 Taipei)
-  0 18 * * *  batch 2  (02:00 Taipei)
-  0 19 * * *  batch 3  (03:00 Taipei)
+  0 16 * * 6  batch 0  (Sun 00:00 Taipei)
+  0 17 * * 6  batch 1  (Sun 01:00 Taipei)
+  0 18 * * 6  batch 2  (Sun 02:00 Taipei)
+  0 19 * * 6  batch 3  (Sun 03:00 Taipei)
 """
 from __future__ import annotations
 

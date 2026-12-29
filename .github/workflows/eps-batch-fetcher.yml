@@ -2,10 +2,10 @@ name: EPS History Batch Fetcher
 
 on:
   schedule:
-    - cron: "0 16 * * *"   # 00:00 Asia/Taipei — batch 0 (~490 stocks)
-    - cron: "0 17 * * *"   # 01:00 Asia/Taipei — batch 1 (~490 stocks)
-    - cron: "0 18 * * *"   # 02:00 Asia/Taipei — batch 2 (~490 stocks)
-    - cron: "0 19 * * *"   # 03:00 Asia/Taipei — batch 3 (~490 stocks)
+    - cron: "0 16 * * 6"   # Sun 00:00 Asia/Taipei — batch 0 (~490 stocks)
+    - cron: "0 17 * * 6"   # Sun 01:00 Asia/Taipei — batch 1 (~490 stocks)
+    - cron: "0 18 * * 6"   # Sun 02:00 Asia/Taipei — batch 2 (~490 stocks)
+    - cron: "0 19 * * 6"   # Sun 03:00 Asia/Taipei — batch 3 (~490 stocks)
   workflow_dispatch:
     inputs:
       batch:
@@ -49,10 +49,10 @@ jobs:
             # correct batch is always selected even when GitHub Actions delays a
             # scheduled run past the next hour boundary.
             case "${{ github.event.schedule }}" in
-              "0 16 * * *") echo "num=0" >> "$GITHUB_OUTPUT" ;;
-              "0 17 * * *") echo "num=1" >> "$GITHUB_OUTPUT" ;;
-              "0 18 * * *") echo "num=2" >> "$GITHUB_OUTPUT" ;;
-              "0 19 * * *") echo "num=3" >> "$GITHUB_OUTPUT" ;;
+              "0 16 * * 6") echo "num=0" >> "$GITHUB_OUTPUT" ;;
+              "0 17 * * 6") echo "num=1" >> "$GITHUB_OUTPUT" ;;
+              "0 18 * * 6") echo "num=2" >> "$GITHUB_OUTPUT" ;;
+              "0 19 * * 6") echo "num=3" >> "$GITHUB_OUTPUT" ;;
               *)
                 # Fallback: derive from current Taipei hour (manual/re-run triggers)
                 HOUR=$(TZ=Asia/Taipei date +%-H)
